@@ -10,6 +10,7 @@ O **Kanban Pro** é a versão avançada do Kanban, com quadros, etapas, cards, r
 * [Quadros](quadros.md)
 * [Etapas (Colunas)](etapas-colunas.md)
 * [Cards](cards.md)
+* [Modelos de Checklist](modelos-de-checklist.md)
 * [Filtros e Busca](filtros-e-busca.md)
 * [Rótulos](rotulos.md)
 * [KanbanPro no Fluxo do Bot](kanbanpro-no-fluxo-do-bot.md)

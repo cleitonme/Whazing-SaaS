@@ -52,6 +52,8 @@ Crie uma lista de tarefas dentro do card. Cada item pode ter:
 
 Uma barra de progresso mostra automaticamente o percentual concluído.
 
+> 💡 Não quer digitar as mesmas atividades em todo card? Use **[Modelos de Checklist](modelos-de-checklist.md)**: crie a lista uma vez e aplique no card pelo botão **Selecionar modelo**.
+
 #### Aba Comentários
 
 Escreva mensagens internas sobre o card. Você pode:

@@ -251,7 +251,9 @@ Conexão direta com a **WhatsApp Business Platform da Meta**.
 ⚠️ Exige acesso ao **Facebook Developers** e geração de **Token Permanente**.
 
 👉 Manual: [API Oficial do WhatsApp (Meta)](api-oficial/api-oficial-do-whatsapp-meta.md)\
-👉 Dúvidas: [API Oficial — FAQ Completo](api-oficial/api-oficial-do-whatsapp-faq-completo.md)
+👉 Dúvidas: [API Oficial — FAQ Completo](api-oficial/api-oficial-do-whatsapp-faq-completo.md)\
+👉 Canal conectado: [Status, eventos da conta e exclusão](api-oficial/gerenciar-canal-waba.md)\
+👉 Coexistência: [Sincronização com o WhatsApp Business](api-oficial/sincronizacao-whatsapp-business-coexistencia.md)
 
 ### 5.2 Instagram
 

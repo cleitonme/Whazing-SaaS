@@ -1,7 +1,9 @@
 # Relatórios
 
 O Kanban Pro tem três relatórios gerenciais disponíveis para **admin** e **supervisor**.\
-Acesse em **Relatórios → KanbanPro**.
+Acesse em **Relatórios → Kanban Pro**.
+
+> 💡 Os relatórios do **Kanban CRM** (funil de contatos) ficam em outra seção: veja [Kanban CRM](../relatorios/kanban-crm.md).
 
 ***
 

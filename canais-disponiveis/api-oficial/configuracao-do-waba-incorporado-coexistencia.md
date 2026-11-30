@@ -178,3 +178,11 @@ Para usar **Coexistência**, selecione a opção:
 ***
 
 🎉 **Pronto!** Seu WABA Incorporado estará configurado e pronto para uso no Whazing.
+
+***
+
+## 👣 Próximos passos
+
+* [Sincronização com o WhatsApp Business (Coexistência)](sincronizacao-whatsapp-business-coexistencia.md) — importe contatos e histórico de mensagens do aplicativo;
+* [Gerenciar o canal WABA](gerenciar-canal-waba.md) — status, eventos da conta e exclusão do canal;
+* [Modo Híbrido](../modo-hibrido.md) — use a API Oficial e a Não Oficial no mesmo número.

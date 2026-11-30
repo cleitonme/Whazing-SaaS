@@ -23,3 +23,9 @@ Cada mensagem enviada pela API Oficial tem custo pela Meta. O Whazing oferece re
 * [**Concatenador de Mensagens**](concatenador-de-mensagens.md) — junta as mensagens enviadas em sequência pelo atendente em uma só;
 * [**Chat externo por link**](chat-externo-por-link.md) — o cliente continua a conversa por uma página web parecida com o WhatsApp, sem mensagem oficial;
 * [**Franquia mensal grátis**](franquia-mensal-gratis.md) — entenda as mensagens grátis que cada número recebe por mês e como acompanhar o uso.
+
+## 🔧 Depois de conectar
+
+* [**Gerenciar o canal WABA**](gerenciar-canal-waba.md) — status do canal, eventos da conta enviados pela Meta e por que a exclusão pode ficar bloqueada;
+* [**Sincronização com o WhatsApp Business (Coexistência)**](sincronizacao-whatsapp-business-coexistencia.md) — importação de contatos e histórico de mensagens, janela de 24h e uma solicitação por conexão;
+* [**Custos da API Oficial**](../../funcionalidades/relatorios/custos-whatsapp.md) — gasto por canal, franquia mensal grátis e calculadora de migração.

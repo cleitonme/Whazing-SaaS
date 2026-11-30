@@ -99,59 +99,9 @@ Mostra **quanto cada produto do catálogo saiu em faturas e orçamentos** no per
 
 > ℹ️ Este relatório vem das **cobranças** (faturas e orçamentos). Ele **não** é o mesmo relatório de vendas da IA.
 
-### 📍 Onde encontrar
+**Onde encontrar:** menu **Relatórios** → seção **Financeiro** → cartão **Produtos em faturas e orçamentos**.
 
-Menu **Relatórios** → seção **Financeiro** → cartão **Produtos em faturas e orçamentos**.
-
-### 🔎 Filtros
-
-| Filtro | O que faz |
-| --- | --- |
-| **Início** e **Final** | Período analisado (vem preenchido com o mês atual) |
-| **Situação** | **Rascunho**, **Orçamento**, **Em aberto**, **Pago** ou **Cancelado** |
-
-### 🔢 Cartões de totais
-
-| Cartão | O que mostra |
-| --- | --- |
-| **Produtos no período** | Quantos produtos diferentes foram usados |
-| **Total faturado** | Soma dos valores dos itens no período |
-| **Total pago** | Parte já paga |
-
-### 📋 Colunas
-
-| Coluna | O que mostra |
-| --- | --- |
-| **Produto** | Nome do produto |
-| **Código** | SKU do produto |
-| **Categoria** | Categoria cadastrada |
-| **Qtd.** | Quantidade usada |
-| **Qtd. paga** | Quantidade em documentos pagos |
-| **Faturado** | Valor total dos itens |
-| **Pago** | Valor já pago |
-| **Documentos** | Quantidade de faturas/orçamentos em que o produto aparece |
-| **Último uso** | Data do uso mais recente |
-
-As colunas **Produto**, **Qtd.**, **Faturado** e **Documentos** podem ser ordenadas.
-
-### 🔍 Ver os documentos de um produto
-
-Clique na seta ao lado do produto para abrir o **histórico** com os documentos em que ele foi usado:
-
-* número do documento;
-* cliente;
-* situação (com **vencida** e **expirado** quando for o caso);
-* quantidade;
-* valor;
-* data de criação.
-
-> 💡 O histórico é carregado na hora, apenas para o produto que você abrir.
-
-### 📤 Exportar para Excel
-
-O botão de exportação gera uma planilha com **todas as páginas do filtro atual**.
-
-> 💡 Se nenhum produto do catálogo foi usado no período, a tabela mostra **"Nenhum produto do catálogo foi usado no período."**
+📖 Os filtros, os totais, as colunas, o histórico por produto e a exportação estão detalhados em **[Relatórios de cobranças — Produtos em faturas e orçamentos](../cobrancas/relatorios-de-cobrancas.md#-produtos-em-faturas-e-orçamentos)**.
 
 ---
 

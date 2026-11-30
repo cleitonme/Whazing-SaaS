@@ -124,6 +124,39 @@ Assim, o template ficará disponível para envio.
 
 ***
 
+## 📣 Templates de marketing: o padrão da Meta
+
+A Meta trata os templates de **Marketing** de forma mais rígida do que os de utilidade e autenticação. Antes de enviar um template promocional, confira:
+
+### Opt-out obrigatório
+
+Todo template de **Marketing** precisa oferecer uma forma clara de o cliente **sair da lista**. Na prática:
+
+* uma instrução no **rodapé** (ex.: _"Para não receber mais, responda SAIR"_), ou
+* um botão de **resposta rápida** de descadastro.
+
+O editor do Whazing avisa quando um template de Marketing **não tem rodapé**:
+
+> _"Templates de Marketing devem incluir mecanismo explícito de opt-out (ex.: instrução no rodapé ou botão QUICK_REPLY para descadastro)."_
+
+O rodapé do template aceita até **60 caracteres**.
+
+### Alertas de conteúdo promocional
+
+O editor também analisa o texto e avisa quando encontra expressões típicas de promoção — inclusive em templates que **não** estão marcados como Marketing:
+
+| Aviso | O que significa |
+| --- | --- |
+| **Termos promocionais de alto risco** | O conteúdo pode ser **recategorizado como Marketing** pela Meta |
+| **Possível conteúdo promocional** | Vale revisar se a mensagem não caracteriza Marketing |
+| **Expressões sensíveis** | Confirme se o contexto está ligado a uma transação ativa (ex.: preço especial dentro de uma cobrança) |
+
+> ⚠️ Os avisos do editor são um **apoio**, não uma garantia. Quem define a categoria final do template e aprova (ou rejeita) o conteúdo é a **Meta**.
+
+> 💡 Sempre utilize **Tipo de variável: Número** nas variáveis (`{{1}}`, `{{2}}`). Variável com nome costuma ser rejeitada.
+
+***
+
 ## 🔗 Ferramenta para ajudar a criar templates
 
 Você pode usar o site abaixo para gerar ideias e estruturar seus templates:

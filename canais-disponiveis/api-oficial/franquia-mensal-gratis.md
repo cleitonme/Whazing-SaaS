@@ -52,7 +52,7 @@ No relatório, cada canal conectado mostra:
 * **Reduza o desperdício** com os recursos de economia:
   * [Concatenador de Mensagens](concatenador-de-mensagens.md) — junta mensagens enviadas em sequência;
   * [Chat externo por link](chat-externo-por-link.md) — continua a conversa por uma página web, sem mensagem oficial;
-* **Analise o mês** no [Relatório de custos do WhatsApp Oficial](../../funcionalidades/relatorios/) para entender para onde o consumo vai.
+* **Analise o mês** no [Relatório de custos do WhatsApp Oficial](../../funcionalidades/relatorios/custos-whatsapp.md) para entender para onde o consumo vai.
 
 ***
 

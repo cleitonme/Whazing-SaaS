@@ -221,6 +221,25 @@ Nova opção disponível no atendimento:
 
 ## 📊 Relatórios de Follow-up
 
+Para acompanhar os envios, acesse **Relatórios → seção Marketing → Relatório dos followups**.
+
+O relatório mostra as **mensagens agendadas** e as que **já foram enviadas**, com o modelo de follow-up e o contato de cada envio.
+
+### O que conferir
+
+* **Mensagens agendadas** — o que ainda vai sair e para quem. Se uma mensagem deveria ter saído e continua agendada, confira a **janela de envio permitida**;
+* **Mensagens enviadas** — o que já foi disparado. Use para confirmar se o cliente recebeu o acompanhamento;
+* **Modelo** — qual sequência de follow-up gerou aquele envio;
+* **Contato** — quem recebeu ou vai receber.
+
+### Quando um follow-up é cancelado
+
+Se a opção **"Cancelar Follow-up ao responder"** estiver ativada no modelo, uma resposta do cliente **cancela as próximas etapas pendentes**. Nesse caso, o envio deixa de aparecer como agendado.
+
+> 💡 Envios fora da janela permitida são **reprogramados** para o próximo horário válido (por exemplo, uma mensagem calculada para 21h sai às 08h do dia seguinte). O relatório mostra a data reprogramada.
+
+O relatório na prática:
+
 Para acompanhar os envios, acesse os relatórios:
 
 <figure><img src="../../.gitbook/assets/image (13) (1).png" alt=""><figcaption></figcaption></figure>
