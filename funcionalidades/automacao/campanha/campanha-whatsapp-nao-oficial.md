@@ -35,7 +35,7 @@ O WhatsApp **não gosta** de envio em massa e pode **bloquear seu número**. Na 
 * A tela só aparece para **admin** e **supervisor**.
 * O recurso é vendido como **adicional nos planos** — se o seu plano não inclui, a tela mostra como contratar.
 
-> 💡 As campanhas **criadas no modelo antigo** continuam disponíveis: na tela nova, clique em **"Campanhas anteriores"** para abri-las (veja [Campanhas (modelo anterior)](./)).
+> 💡 As campanhas **criadas no modelo antigo** continuam disponíveis: na tela nova, clique em **"Campanhas anteriores"** (botão no topo) para abri-las. Veja [Campanhas do modelo anterior](campanhas-modelo-anterior.md).
 
 ***
 
@@ -126,6 +126,18 @@ A tela mostra três números de relance:
 
 Clique em **"Adicionar contatos"** para escolher quem recebe (dá para filtrar) e, se a campanha já foi salva, em **"Ver lista completa"** para conferir e remover quem quiser.
 
+#### 👥 Adicionar grupos
+
+Além de contatos, a tela permite incluir **grupos de WhatsApp** já importados na conexão do canal:
+
+1. Clique em **"Adicionar grupos"**.
+2. Busque pelo **nome ou número** do grupo.
+3. Marque os grupos desejados (há **Selecionar todos** e **Limpar seleção**) e confirme em **Adicionar grupos**.
+
+Os grupos aparecem na mesma lista dos contatos, com a coluna **Tipo** indicando **Grupo** ou **Contato**. O grupo entra como **um único alvo da lista** — a campanha envia para o grupo, não para os participantes um por um.
+
+> ⚠️ Se nenhum grupo aparecer, a própria tela avisa: **"Nenhum grupo encontrado. Importe os grupos na conexão de WhatsApp antes."** A importação dos grupos acontece na conexão do canal, fora desta tela.
+
 ### 4️⃣ Ritmo de envio
 
 Aqui você define **a velocidade e os limites** do envio:
@@ -191,4 +203,4 @@ Na tela da campanha, clique no botão **📊 Acompanhar**:
 
 ***
 
-* 📄 Campanhas criadas no **modelo anterior** continuam na tela antiga: veja [Campanhas (modelo anterior)](./).
+* 📄 Campanhas criadas no **modelo anterior** continuam na tela antiga: veja [Campanhas do modelo anterior](campanhas-modelo-anterior.md).

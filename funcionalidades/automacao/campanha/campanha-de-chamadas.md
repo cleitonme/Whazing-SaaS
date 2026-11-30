@@ -1,5 +1,7 @@
 # 📞 Campanha de Chamadas (áudio)
 
+> 📌 Esta é uma campanha de **ligação**, não de mensagem: faz parte do módulo [Campanhas](README.md), mas o contato **não recebe texto** — recebe uma chamada com áudio gravado.
+
 Este módulo faz **ligações de voz pelo WhatsApp** para uma lista de contatos e, quando a pessoa atende, **toca um áudio gravado**. Não existe conversa: a chamada apenas reproduz a gravação e encerra.
 
 > ⚠️ **Disponível somente no WhatsApp Plus.** A própria tela informa: _"Funciona apenas em canais do tipo WhatsApp Plus."_
@@ -445,5 +447,6 @@ O frontend **não informa** um limite máximo de contatos. O que existe é o lim
 
 * [Campanhas de mensagem (WhatsApp não oficial)](campanha-whatsapp-nao-oficial.md)
 * [Campanhas (visão geral)](README.md)
+* [Relatórios e acompanhamento](relatorios-e-acompanhamento.md)
 * [WhatsApp API PLUS](../../../canais-disponiveis/whatsapp-api-nao-oficial/whatsapp_api_plus/README.md)
 * [Adicionais do SaaS](../../../modulo-saas/criacao-de-planos-financeiro/adicionais.md)

@@ -1,5 +1,7 @@
 # Formulários
 
+> ℹ️ **Formulários não enviam campanhas.** Eles são páginas de captação: recebem respostas, criam **leads** e, quando vinculados a um **Tracking Link**, contam cada envio como uma **conversão** desse link. Quem envia mensagem em massa são as [Campanhas](README.md).
+
 Você pode disponibilizar o formulário de duas maneiras:
 
 * 🌐 Incorporado diretamente em um site;

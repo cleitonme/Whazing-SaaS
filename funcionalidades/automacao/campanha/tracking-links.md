@@ -16,6 +16,34 @@ No menu do Whazing, acesse:
 
 ***
 
+## 🔗 Usar Tracking Links nas campanhas
+
+O Tracking Link é um **link curto com origem identificada**. Ele pode ser colocado em qualquer campanha do Whazing:
+
+* **WhatsApp não oficial** (modelo novo ou anterior) — cole o link no texto da mensagem;
+* **WhatsApp Oficial** — use o link em um template (no texto ou em um botão de URL já aprovado);
+* **E-mail** — coloque o link no corpo do e-mail;
+* **SMS** — cole o link na mensagem (lembre que o link ocupa caracteres e pode aumentar o número de partes);
+* **Materiais fora do sistema** — Instagram, anúncios, QR Code, panfleto.
+
+### Como fazer
+
+1. Crie o link em **Campanhas → Tracking Links → Novo link**.
+2. No cadastro, preencha **Origem**, **Canal**, **Campanha** e **Conteúdo**. Esses campos são **texto livre**: servem para **agrupar e filtrar** os resultados no relatório (ex.: origem `instagram`, canal `whatsapp`, campanha `promocao-agosto`).
+3. Copie o link (botão **copiar link**) ou baixe o **QR Code**.
+4. Cole o link na mensagem da campanha.
+
+> 💡 Preencha **Origem**, **Canal** e **Campanha** sempre do mesmo jeito (sem variações de escrita). Assim os filtros do relatório agrupam tudo corretamente.
+
+### O que acontece quando a pessoa clica
+
+* **Destino WhatsApp:** a pessoa cai na conversa com o código `[tk:...]` na mensagem — o sistema identifica a origem do contato;
+* **Destino Website:** o clique é registrado e a pessoa é redirecionada para a página. A conversão (lead) é medida pelo **Formulário** vinculado ao link.
+
+> ⚠️ **Importante:** o link enviado na campanha **não cria sozinho** a conversa nem o atendimento. Ele registra o **clique**; a conversa/atendimento depende de a pessoa realmente iniciar o atendimento (destino WhatsApp) ou enviar o formulário (destino Website). Por isso o funil mostra **cliques**, depois **conversas** e depois **atendimentos**.
+
+***
+
 ## 🎯 Para que serve?
 
 Imagine que você divulgue seu WhatsApp em vários lugares:
@@ -414,6 +442,14 @@ Entre eles:
 * País.
 
 Isso permite fazer análises mais detalhadas das campanhas.
+
+### 🧰 Recursos do relatório
+
+* **Filtros salvos** — salve uma combinação de filtros com um nome e reutilize depois (útil para acompanhar a mesma campanha toda semana).
+* **Escolher colunas** — mostre ou esconda colunas conforme o que você precisa analisar.
+* **Mapa de cliques** — botão para abrir o mapa com a localização dos cliques.
+* **Mapa de calor** — visão de **hora × dia da semana**, para achar os períodos de maior movimento.
+* **Exportação** — o relatório permite exportar em **Excel**, **CSV** e **PDF**.
 
 ***
 
