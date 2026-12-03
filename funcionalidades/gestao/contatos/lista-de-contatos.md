@@ -63,7 +63,7 @@ Na coluna de ações, cada ícone faz uma coisa:
 | WebChat | Indica que o contato veio do chat do site. |
 | SMS | Abre o atendimento por SMS. Aparece apenas se a empresa tiver um canal de SMS. |
 | E-mail | Abre o atendimento por e-mail. Aparece quando o contato tem e-mail cadastrado — inclusive os contatos importados **só com e-mail**. |
-| 📁 Pasta | Abre os [Arquivos do Contato](arquivos-do-contato.md). |
+| 📁 Pasta | Abre os [Arquivos do Contato](arquivos-do-contato.md) em uma grade, com visualizar, baixar, editar a descrição e excluir cada arquivo. |
 | 🖼️ Imagens | Abre o [Histórico de Mídias](historico-de-midias-por-contato.md). |
 | ✏️ Lápis | Abre o [Modal de Edição de Contatos](modal-de-edicao-de-contatos.md). |
 | 🗑️ Lixeira | Exclui o contato. Disponível apenas para administradores e supervisores, e o sistema pede confirmação. |
