@@ -21,6 +21,8 @@ O Whazing atende por **três famílias de canais**. Entender isso resolve 90% da
 > 🔒 Precisa esconder um canal dos demais usuários? Veja [Canal Privado](canal-privado.md).
 >
 > 📵 Quer recusar chamadas de voz automaticamente? Veja [Bloquear Chamadas do WhatsApp](bloquear-chamadas.md).
+>
+> 🔎 Tem muitos canais e quer filtrar a lista, ou revisar as configurações avançadas do canal? Veja [Tela de Canais e Configurações Avançadas](tela-de-canais-e-configuracoes.md).
 
 ***
 
@@ -365,4 +367,4 @@ Canal de **SMS** com integração à [Witi](https://witi.me/).
 * [Instagram direto](conexao-direta-meta/instagram.md) · [Facebook direto](conexao-direta-meta/facebook.md)
 * [Telegram (bot oficial)](telegram.md) · [WebChat](webchat.md)
 * [📧 E-mail](email.md) · [SMS](sms.md)
-* [Canal Privado](canal-privado.md) · [Bloquear Chamadas do WhatsApp](bloquear-chamadas.md)
+* [Canal Privado](canal-privado.md) · [Bloquear Chamadas do WhatsApp](bloquear-chamadas.md) · [Tela de Canais e Configurações Avançadas](tela-de-canais-e-configuracoes.md)

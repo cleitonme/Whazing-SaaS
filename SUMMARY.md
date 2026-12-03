@@ -97,6 +97,7 @@
 ## Canais Disponíveis
 
 * [Canais Disponíveis](canais-disponiveis/canais-disponiveis.md "Canais Disponíveis")
+* [Tela de Canais e Configurações Avançadas](canais-disponiveis/tela-de-canais-e-configuracoes.md)
 * [WhatsApp não oficial (QR Code)](canais-disponiveis/whatsapp-api-nao-oficial/README.md)
   * [WhatsApp Wuzapi (WhatsMeow)](canais-disponiveis/whatsapp-api-nao-oficial/whatsapp-wuzapi/README.md)
     * [WuzAPI não conecta ou não lê o QR Code](canais-disponiveis/whatsapp-api-nao-oficial/whatsapp-wuzapi/wuzapi-nao-conecta-ou-nao-ler-qrcode.md)
