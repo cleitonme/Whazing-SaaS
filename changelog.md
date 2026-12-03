@@ -1,5 +1,40 @@
 # Changelog e Atualizações
 
+## 🚀 Versão 3.2.1 BETA
+
+### 🔧 Correções e Melhorias Gerais
+
+- **Webhook:** correção no recebimento de eventos de mensagens enviadas diretamente pelo WhatsApp, fora da plataforma.
+- **Cópias de atendimentos por e-mail:** removida a inclusão de anotações internas no conteúdo enviado por padrão. A inclusão poderá ser habilitada nas configurações.
+- **Wacalls:** adicionada opção para importar sessões Web.
+- **Modal de contatos:** reorganização das abas e agrupamento de informações para simplificar a navegação e reduzir a quantidade de abas.
+- **Planos e canais Wacalls:** os limites de canais deixam de utilizar valores fixos, permitindo maior flexibilidade na configuração dos planos.
+- **Armazenamento S3:** implementação de novas tentativas automáticas (retry) em caso de falhas de conexão ou erros de rede.
+- **Arquivos do contato:** melhorias no gerenciamento e na visualização dos arquivos vinculados aos contatos.
+- **Relatório de alterações:** melhorias na identificação das configurações modificadas, deixando mais claro qual configuração foi alterada.
+- **API:** novos endpoints para gerenciamento e manipulação de etiquetas.
+- **Regras de automação:** nova opção para executar ações em tickets pendentes e aguardando atendimento humano.
+- **Histórico de tarefas:** adicionado histórico de movimentações das tarefas.
+- **Configuração de canais:** nova opção para pausar as integrações quando uma mensagem for enviada diretamente pelo celular.
+- **Tela de canais:** adicionado filtro para facilitar a localização e o gerenciamento dos canais.
+- **Chatbot:** melhorias na edição e conexão entre blocos, incluindo a possibilidade de alterar o bloco inicial do fluxo.
+
+
+### 🛍️ Módulo de Catálogo
+
+- **Importação de produtos:** adicionada possibilidade de importar produtos utilizando planilhas.
+- **Recepção Inteligente:** melhorias na identificação de produtos escolhidos pelos clientes, evitando associações incorretas quando existem produtos com nomes semelhantes.
+
+### 🎫 Atendimento e Chat Interno
+
+- **Envio de arquivos:** novo layout para envio de arquivos tanto na tela de atendimento quanto no chat interno, proporcionando uma experiência mais organizada e intuitiva.
+- **Encaminhamento:** adicionada opção de incluir uma mensagem ao encaminhar mensagens da tela atendimento para outros usuários ou equipes.
+
+### 🔄 Outros ajustes
+
+- Outras melhorias, correções e ajustes internos não documentados nesta versão.
+
+
 ## 🚀 Versão 3.2.0 BETA
 
 ## 🔐 Segurança e Monitoramento
