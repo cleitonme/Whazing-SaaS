@@ -133,6 +133,95 @@ Isso pode ajudar a evitar que atendimentos fiquem parados com um único atendent
 
 ***
 
+## 🕒 Avisar quem aguarda na fila (Tickets pendentes)
+
+Esse modelo serve para agir em **Tickets que estão Pendentes** — o cliente já foi recebido pelo sistema, já está em uma fila de atendimento, mas **nenhum atendente humano abriu o atendimento ainda**.
+
+É o caso clássico de fila cheia: o cliente está esperando e você quer avisá-lo de que será atendido, sem precisar de alguém digitando a mensagem.
+
+### O que ele faz
+
+Depois do tempo configurado, o sistema envia uma mensagem ao cliente que está esperando na fila.
+
+#### Exemplo
+
+O cliente cai na fila **Suporte**.
+
+Nenhum atendente abre o atendimento.
+
+Depois de **5 minutos**, o sistema envia:
+
+> "Nossos atendentes estão em atendimento no momento.
+> Aguarde, em instantes você será atendido(a)."
+
+O Ticket **continua Pendente**: a mensagem é só um aviso. O atendimento segue na fila, esperando alguém assumir.
+
+### Quando usar
+
+* Quando a fila costuma acumular e você quer tranquilizar quem está esperando;
+* Quando quer avisar o cliente **antes** de qualquer atendente abrir a conversa;
+* Quando quer reduzir a sensação de "ninguém me respondeu".
+
+### Como configurar
+
+1. Acesse **Configurações de Atendimento → Regras de Automação**;
+2. Clique em **Nova automação**;
+3. Escolha o modelo **Avisar quem aguarda na fila**;
+4. Dê um **Nome** para a regra (obrigatório);
+5. Se quiser, escreva uma **Descrição**;
+6. Deixe **Ativa** ligado;
+7. Em **Aplicar em**, escolha a **Fila** e/ou o **Canal**. Se deixar em branco, vale para todas as filas e todos os canais;
+8. Em **Quando**, preencha o **Tempo** em minutos (o padrão é **5 minutos**);
+9. Em **Então**, ajuste a **Mensagem de aviso** que o cliente vai receber;
+10. Confira o **Resumo da automação**;
+11. Clique em **Salvar**.
+
+> 💡 A regra aparece no filtro **Inatividade e Pendência** da lista, e o cartão mostra "X min aguardando atendente na fila".
+
+### O que significa cada campo
+
+#### Tempo
+
+É quanto tempo o cliente precisa ficar **esperando na fila** para o aviso ser enviado.
+
+> ⚠️ A contagem começa quando o Ticket **entra na fila** (ou já nasce pendente nela) — **não** conta a partir da última mensagem. Se o cliente mandar outra mensagem enquanto espera, a contagem **não reinicia**.
+
+#### Fila e Canal
+
+Limitam onde a regra vale. Vazio significa todas as filas / todos os canais.
+
+#### Mensagem de aviso
+
+É o texto enviado ao cliente. Já vem preenchido com uma sugestão e pode ser alterado. As variáveis disponíveis são as mesmas da ação "Enviar mensagem".
+
+### O que acontece depois do aviso
+
+* O Ticket **continua Pendente**: a regra não abre, não fecha e não transfere o atendimento sozinha;
+* Se um atendente **abrir o atendimento** antes do prazo, o aviso é **cancelado** e não é enviado;
+* Se o Ticket for **fechado** ou voltar para um **bot/IA** antes do prazo, o aviso também é cancelado;
+* Se o cliente mandar **mais mensagens**, o aviso **continua valendo** e não é reiniciado. Só uma mensagem **do atendente** cancela o aviso;
+* A verificação roda **a cada 5 minutos**, então o aviso pode sair até 5 minutos depois do prazo. Prefira tempos múltiplos de 5;
+* O aviso é enviado **uma vez** por período de espera. Se o cliente voltar para a fila depois (por exemplo, o atendimento foi devolvido para a fila), uma nova espera é contada.
+
+> 💡 Mesmo que a distribuição automática já tenha indicado um responsável, o cliente continua esperando e a regra vale. O que encerra a espera é o atendente **abrir** o atendimento.
+
+### Em que Tickets a regra não age
+
+* Tickets **Abertos** (já em atendimento) ou **Fechados**;
+* Conversas em **grupo**;
+* Tickets **sem fila** definida;
+* Tickets que estão sendo conduzidos por **bot, IA, integração, Typebot, fluxo de conversa, resposta automática ou chat externo** — nesses casos o cliente não está esperando um humano.
+
+### Quero fazer mais do que avisar
+
+No modelo pronto, a automação **só envia a mensagem**.
+
+Se você precisar de outra ação (transferir para outra fila, adicionar etiqueta, alterar status), ligue o **Modo avançado** e edite os passos. O gatilho continua sendo a espera na fila.
+
+> 💡 Use com cuidado: mudar o status ou transferir tira o Ticket da espera, e a regra deixa de valer para ele.
+
+***
+
 ## 🔄 Transferir sem atendente
 
 Esse modelo permite transferir automaticamente o Ticket quando **não houver atendente online na fila**.
@@ -151,6 +240,10 @@ A automação pode transferir automaticamente para:
 
 Isso ajuda a evitar que clientes fiquem esperando em uma fila sem atendentes disponíveis.
 
+> 💡 O modelo já vem com **30 minutos** no campo **Aguardar** antes de transferir. Se a fila destino também estiver sem atendente online, a regra não fica repetindo o aviso.
+
+> 💡 A regra também revisa Tickets que **já estão esperando** na fila sem responsável (pendentes ou abertos), e não só os que acabaram de entrar. Se a fila voltar a ter atendente online antes da transferência, ela é cancelada.
+
 ***
 
 ## 💬 Avisar cliente — sem encerrar
@@ -167,6 +260,8 @@ Após determinado período sem resposta, o sistema envia:
 
 O Ticket permanece aberto.
 
+> 💡 O modelo já vem com **60 minutos** no gatilho, sem espera extra antes de enviar. O Ticket só é fechado se outra regra fizer isso.
+
 ***
 
 ## 🛠️ Regra avançada
@@ -177,16 +272,16 @@ Se nenhum dos modelos prontos atender sua necessidade, utilize:
 
 Ela permite criar uma automação completamente personalizada.
 
-Você pode definir:
+> 💡 O **Modo avançado** não troca o gatilho: o "quando" vem do modelo escolhido em **Nova automação**. Ele libera:
 
-* Quando a regra será executada;
-* Fila;
-* Canal;
-* Prioridade;
-* Tempo de espera;
-* Condições adicionais;
-* Várias ações;
-* Tempo individual para cada ação.
+* **Prioridade**;
+* **Condições adicionais**;
+* **Várias ações** em sequência;
+* **Tempo individual** para cada ação.
+
+A **Fila** e o **Canal** ficam disponíveis também no modo simples.
+
+> 💡 Ao editar uma regra que já existe, ela sempre abre no **Modo avançado**, para não perder nenhum passo configurado.
 
 ***
 
@@ -252,13 +347,15 @@ Você pode criar uma regra que funcione somente:
 
 ## 🔢 Prioridade
 
-Defina a prioridade da automação.
-
-O valor padrão é:
+O campo **Prioridade** aparece no **Modo avançado**. O valor padrão é:
 
 **0**
 
-Quando existem várias regras, a prioridade ajuda a organizar a ordem de processamento.
+Quando mais de uma regra serve para o mesmo Ticket, o sistema escolhe **uma** delas nesta ordem:
+
+1. A **mais específica** vence: canal + fila > só canal > só fila > regra global (sem canal e sem fila);
+2. Em empate, vence a de **maior prioridade**;
+3. Se ainda empatar, vence a **regra mais antiga**.
 
 > 💡 Recomendamos utilizar nomes claros e prioridades organizadas quando houver muitas regras.
 
@@ -266,21 +363,71 @@ Quando existem várias regras, a prioridade ajuda a organizar a ordem de process
 
 ## ⏱️ Quando
 
-A automação precisa definir quando deve ser executada.
+Toda automação precisa definir **quando** deve ser executada. Esse é o "gatilho" da regra: ele vem junto com o modelo escolhido em **Nova automação** e aparece logo abaixo do título **Quando**.
 
-Um dos gatilhos disponíveis é:
+Hoje existem quatro gatilhos.
 
-**Cliente não responder por**
+### Cliente não responder por
 
-Informe o tempo desejado.
+Espera o cliente parar de responder por um tempo.
 
 #### Exemplo
 
 **120 minutos**
 
-Nesse caso, a regra poderá ser aplicada quando o cliente não responder durante o período configurado.
+> ⚠️ Vale apenas para Tickets **abertos** em que o atendente **já respondeu** e está esperando o cliente. Tickets pendentes aguardando um atendente **não** entram aqui.
 
-> ⚠️ Essa condição considera Tickets abertos nos quais o atendente já respondeu e está aguardando o cliente. Tickets pendentes aguardando um atendente não entram nessa condição.
+### Atendente não responder por
+
+Espera o atendente demorar para responder depois que o cliente falou.
+
+#### Exemplo
+
+**30 minutos**
+
+> ⚠️ Vale apenas para Tickets **abertos** em que o cliente respondeu e o atendente ainda não respondeu. Tickets que já estão pendentes **não** são afetados.
+
+### Cliente aguardando atendente na fila por
+
+Espera o cliente ficar na fila sem que um atendente humano abra o atendimento.
+
+#### Exemplo
+
+**5 minutos**
+
+> ⚠️ Vale apenas para Tickets **pendentes**, com fila definida e sem bot/IA conduzindo a conversa. Veja a seção "Avisar quem aguarda na fila (Tickets pendentes)".
+
+### Nenhum atendente online nesta fila
+
+Dispara quando a fila **não tem atendente online**.
+
+> 💡 Aqui não existe tempo no gatilho: o tempo usado é o **Aguardar** do passo (veja "Tempo de cada ação"). A regra também revisa Tickets que já estavam esperando na fila, não apenas os que acabaram de entrar.
+
+### Sobre o tempo do gatilho
+
+* O valor é sempre em **minutos**;
+* A verificação roda **a cada 5 minutos**, então o horário é **aproximado** — prefira tempos múltiplos de 5;
+* O atraso do **primeiro passo** soma em cima desse tempo.
+
+#### Exemplo
+
+**120 minutos** no gatilho + **30 minutos** de espera no primeiro passo = a ação acontece por volta de **150 minutos**.
+
+***
+
+## 🔁 Repetir até
+
+Nos gatilhos por tempo de **inatividade** e de **pendência do atendente**, aparece o campo **Repetir até**.
+
+Ele define **quantas vezes** a regra pode disparar de novo para o mesmo atendimento enquanto o cliente não responde. O padrão é **1** (dispara uma só vez) e o limite é **20**.
+
+#### Como funciona
+
+* A cada repetição, o sistema espera novamente o tempo definido no gatilho;
+* A contagem zera assim que o cliente responde;
+* Quando o valor é maior que 1, o cartão da regra mostra "repete até Xx".
+
+> 💡 Esse campo **não aparece** no gatilho "Cliente aguardando atendente na fila": ali o aviso é enviado uma única vez por período de espera.
 
 ***
 
@@ -295,7 +442,20 @@ As condições disponíveis incluem:
 * Status do Ticket;
 * Dia da semana;
 * Horário;
-* Origem do Ticket;
+* Origem do Ticket.
+
+> ⚠️ Não existem mais condições de **etiqueta** nem de **quantidade mínima de mensagens** nesta tela. Elas não são avaliadas pelos gatilhos, e o sistema recusa salvar uma regra com elas. Se você encontrar uma regra antiga com essas condições, remova-as para que a regra volte a disparar.
+
+### Como as condições se combinam
+
+* Condições do **mesmo tipo** funcionam como **OU**. Dois dias da semana marcados = vale em qualquer um deles;
+* Condições de **tipos diferentes** funcionam como **E**: todas precisam ser verdadeiras ao mesmo tempo.
+
+#### Exemplo
+
+Dia da semana **Sábado** + Dia da semana **Domingo** + Horário **08:00–18:00**
+
+A regra vale no sábado **ou** no domingo, mas somente entre 08:00 e 18:00.
 
 ***
 
@@ -308,6 +468,12 @@ Exemplo:
 **Status: Aberto**
 
 A regra somente será executada para Tickets abertos.
+
+As opções mostradas dependem do gatilho:
+
+* **Cliente não responder** e **Atendente não responder** — só aparece **Aberto**;
+* **Cliente aguardando atendente na fila** — só aparece **Pendente**;
+* **Nenhum atendente online** — aparecem **Aberto** e **Pendente**.
 
 ***
 
@@ -323,6 +489,8 @@ ou outro dia disponível.
 
 Isso é útil quando o comportamento deve ser diferente durante finais de semana.
 
+> 💡 Para valer em mais de um dia, adicione uma condição para cada dia.
+
 ***
 
 ## 🕐 Horário
@@ -334,6 +502,8 @@ Exemplo:
 **08:00 até 18:00**
 
 A regra somente será executada dentro desse período.
+
+> ⚠️ O horário de início precisa ser menor que o de fim. Intervalos que atravessam a meia-noite (por exemplo, **22:00–06:00**) não são avaliados — nesse caso, use a regra sem esse filtro ou divida o período em duas regras.
 
 #### Exemplo prático
 
@@ -351,6 +521,13 @@ Exemplo:
 
 Isso permite criar comportamentos diferentes dependendo da origem registrada no Ticket.
 
+As opções são:
+
+* **Direto**;
+* **Anúncio (Meta Ads)**;
+* **Tracking Link**;
+* **Desconhecida**.
+
 
 ## ➕ Combinar várias condições
 
@@ -366,8 +543,6 @@ Por exemplo:
 
 **Origem:** Direto
 
-**Quantidade mínima:** 1 mensagem
-
 Isso significa que a regra somente será executada quando as condições configuradas forem atendidas.
 
 ***
@@ -378,6 +553,8 @@ Depois de definir as condições, você escolhe o que o sistema deve fazer.
 
 É possível adicionar **várias ações na mesma automação**.
 
+No **modo simples**, a regra tem no máximo dois passos: o **aviso ao cliente** (opcional) e **uma ação final**. No **modo avançado**, você adiciona quantos passos quiser.
+
 Entre as ações disponíveis estão:
 
 * Enviar mensagem;
@@ -387,7 +564,10 @@ Entre as ações disponíveis estão:
 * Remover atendente;
 * Adicionar etiqueta;
 * Remover etiqueta;
-* Enviar mensagem no chat interno.
+* Enviar mensagem no chat interno;
+* **Apenas registrar** — não altera o atendimento; serve para deixar o passo registrado no Histórico de Automações.
+
+Em todas as ações, o **Resumo da automação** mostra o detalhe escolhido — qual fila, qual etiqueta, qual status ou um trecho da mensagem.
 
 ***
 
@@ -419,6 +599,8 @@ Número do protocolo.
 
 Saudação.
 
+> 💡 Em canais do tipo **e-mail** ou **SMS** a ação "Enviar mensagem" é ignorada pela automação e aparece como **ignorada** no Histórico.
+
 #### Exemplo
 
 Você pode configurar:
@@ -436,6 +618,8 @@ Exemplo:
 **Status: Fechado**
 
 Isso pode ser utilizado depois de um período de inatividade.
+
+> 💡 Ao escolher **Pendente**, o atendente atual é removido e o Ticket volta para a fila.
 
 ***
 
@@ -458,6 +642,8 @@ Exemplo:
 ↓
 
 **Fila destino:** Comercial
+
+> 💡 Ao transferir, o atendente atual é removido e o Ticket passa a aguardar na nova fila.
 
 ***
 
@@ -513,29 +699,50 @@ A mensagem pode ser enviada internamente para os responsáveis.
 
 ## ⏱️ Tempo de cada ação
 
-Cada ação pode ter um atraso antes de acontecer.
+Cada passo da automação pode ter um tempo de espera antes de acontecer.
 
-Isso permite criar sequências como:
+No **modo simples**, esse tempo aparece como **Aguardar** (em minutos) ao lado da ação final — e também ao lado do aviso, quando ele existe.
 
-* enviar mensagem agora;
-* aguardar um pouco;
-* depois fechar o Ticket ou mudar outra coisa.
+No **modo avançado**, cada passo tem o campo **Depois de** (em minutos). O primeiro passo aparece **sem atraso** (o campo fica desativado); nos demais, o tempo conta **a partir da execução do passo anterior**, não do disparo da regra.
 
-### Tempo zero: executa na próxima verificação
+### Os dois tempos
 
-Você pode configurar o atraso como **0 minutos**.
+É importante não confundir:
 
-Nesse caso, a ação não fica esperando um tempo extra antes de executar — ela é lançada na próxima verificação da regra.
+1. **Tempo do gatilho** — quanto tempo o sistema espera para a regra "entrar em ação" (por exemplo, 120 minutos sem resposta do cliente);
+2. **Aguardar / Depois de** — quanto tempo o sistema espera, depois disso, antes de executar aquele passo.
 
-Isso é útil quando você quer:
+Os tempos se **somam**.
 
-* enviar o aviso logo;
-* fechar o Ticketlogo;
-* executar a próxima ação com o menor atraso possível.
+#### Exemplo
 
-> ⚠️ Tempo 0 não quer dizer que a ação acontece no mesmo instante exato do relógio. Quer dizer que você não adicionou um atraso configurado antes dela.
+Gatilho: **Cliente não responder por 120 minutos**
 
-> 💡 Antes, em alguns casos, a ação podia parecer que esperava um tempo padrão mesmo sem você ter pedido. Agora, se você quer que algo aconteça na próxima verificação, basta configurar com tempo 0.
+Aguardar (ação final): **30 minutos**
+
+Resultado: a automação começa aos 120 minutos e a ação final acontece por volta dos 150 minutos.
+
+> 💡 Os modelos prontos já vêm com **30 minutos** de espera antes da ação final. Se você não quer essa espera, altere o campo para **0**.
+
+### Tempo zero: executa na mesma verificação
+
+Você pode configurar o tempo como **0 minutos**.
+
+Nesse caso, o passo **não espera** um tempo extra: é executado **na mesma verificação** em que o passo anterior aconteceu (ou no mesmo ciclo do disparo, quando é o primeiro passo).
+
+> ⚠️ Tempo 0 não quer dizer que a ação acontece no mesmo instante exato do relógio. Quer dizer que você não adicionou um atraso configurado antes dela — a verificação roda a cada 5 minutos.
+
+### Quando a automação é cancelada
+
+Antes de executar cada passo, o sistema confere o atendimento de novo. A automação é **cancelada** — e o motivo aparece no Histórico — quando:
+
+* o Ticket foi **fechado** ou não existe mais;
+* a regra foi **desativada**;
+* o **cliente respondeu** ou o **atendente respondeu** antes do prazo (nos gatilhos de inatividade e de pendência do atendente);
+* no gatilho de espera na fila, o atendente **abriu o atendimento**, o Ticket saiu da espera ou voltou para bot/IA;
+* no transbordo sem atendente online, a fila **voltou a ter atendente** antes da transferência.
+
+> 💡 A frase "Se o cliente responder antes desse tempo, esta ação é cancelada e o atendimento continua normalmente" aparece na própria tela, abaixo dos passos.
 
 ***
 
@@ -548,6 +755,10 @@ Nela, a regra pode ser configurada para agir quando essa situação acontecer. P
 * avisar o cliente;
 * transferir o Ticket para outra fila;
 * registrar o evento para a equipe.
+
+> 💡 Ela também revisa Tickets que **já estão esperando** na fila sem responsável (pendentes ou abertos), não apenas os que acabaram de entrar — por isso uma transferência pode acontecer algum tempo depois da entrada.
+
+> 💡 Se a fila **voltar a ter atendente online** antes do passo de transferência, a transferência é cancelada.
 
 Ao configurar essa regra, o sistema avisa se você escolher a **mesma fila como destino**. Isso acontece porque, se o atendimento já está nessa fila, a transferência não tem para onde ir.
 
@@ -573,7 +784,6 @@ Imagine que você deseja criar uma automação de inatividade.
 * Dia: **Domingo**
 * Horário: **08:00–18:00**
 * Origem: **Direto**
-* Quantidade mínima: **1 mensagem**
 
 #### Ações
 
@@ -615,7 +825,7 @@ Enviar uma mensagem no chat interno.
 
 ## 📋 Resumo da automação
 
-O sistema apresenta um resumo da regra configurada.
+O sistema apresenta um resumo da regra configurada, com o escopo, as condições, o gatilho e cada passo com o tempo (+X min). No caso do transbordo, ele também avisa se a regra "só avisa" ou "não executa" quando o Ticket já está na fila destino.
 
 Exemplo:
 
@@ -623,12 +833,10 @@ Exemplo:
 
 #### Condições
 
-* Etiqueta: —
 * Status do Ticket: **Aberto**
 * Dia da semana: **Domingo**
 * Horário: **08:00–18:00**
 * Origem do Ticket: **Direto**
-* Qtd. mínima de mensagens: **1**
 
 #### Quando
 
@@ -676,13 +884,21 @@ Ela é especialmente útil para descobrir:
 
 > 💡 Quando uma automação não estiver funcionando como esperado, o primeiro lugar para verificar é o **Histórico de Automações**.
 
+### Visão geral
+
+No topo da tela aparecem três números:
+
+* **Regras ativas** — quantas automações estão ligadas agora;
+* **Execuções nas últimas 24h** — quantos passos de automação foram registrados no último dia;
+* **Filas em ausência agora** — quantos períodos de ausência estão ativos neste momento.
+
 ### O que você vê no histórico agora
 
 Na tela de histórico, você pode filtrar por:
 
 * **Regra** — para ver as execuções de uma regra específica;
 * **Ticket** — para ver o que aconteceu com um atendimento específico;
-* **Resultado** — para separar execuções que foram bem, execuções que deram erro ou execuções registradas de outra forma.
+* **Resultado** — **Sucesso**, **Ignorado**, **Falha** ou **Cancelado**.
 
 Também aparece uma coluna que diz a origem da execução, separando:
 
@@ -693,17 +909,31 @@ Isso ajuda a entender a diferença entre “a regra rodou” e “o sistema redi
 
 > 💡 Se você está tentando entender por que um atendimento mudou de fila ou recebeu uma ação, comece por aqui e confira de onde veio a execução.
 
+A tabela mostra:
+
+* **Tipo** — se a execução veio de uma **Regra** ou de uma **Ausência**;
+* **Origem** — o nome da regra (ou do período de ausência);
+* **Ticket** — o protocolo e o contato;
+* **Ação** — o que a automação tentou fazer;
+* **Detalhe** — informação extra do passo, quando houver;
+* **Resultado** — com ícone verde (sucesso), cinza (ignorado) ou vermelho (falha);
+* **Quando** — data e hora.
+
 ### Execuções agendadas
 
-O histórico também mostra as execuções que estão **agendadas** para acontecer.
+O histórico também mostra as execuções **agendadas** e as que foram **canceladas sem executar** — o que a tabela de passos acima não mostra.
 
 Isso é útil porque algumas ações não ocorrem na hora — elas ficam aguardando o tempo configurado.
 
 Nessa parte do histórico, você pode ver:
 
-* O que está agendado;
-* Quando deve ocorrer;
-* Se está aguardando ou se já foi cancelada, e o motivo do cancelamento quando houver.
+* **Origem** — qual regra agendou;
+* **Ticket** — qual atendimento será afetado;
+* **Próximo passo** — qual passo será executado;
+* **Próxima execução** — data e hora previstas;
+* **Estado** — se está aguardando (`pending`) ou cancelada, com o motivo quando houver.
+
+Nas linhas que estão aguardando aparece o botão **Cancelar**. Ao confirmar, aquele próximo passo não é executado e o cancelamento fica registrado.
 
 > 💡 Se você criou uma regra e não vê a ação acontecendo na hora, verifique se ela está listada como agendada.
 
@@ -794,10 +1024,6 @@ O novo sistema permite criar automações muito mais personalizadas.
 
 Você pode combinar:
 
-**Quem?**
-
-→ Etiqueta
-
 **Qual Ticket?**
 
 → Status / Origem
@@ -810,9 +1036,9 @@ Você pode combinar:
 
 → Fila / Canal
 
-**Quantas mensagens?**
+**Com que frequência?**
 
-→ Quantidade mínima
+→ Repetir até
 
 E então executar:
 
@@ -831,6 +1057,8 @@ E então executar:
 → Remover atendente
 
 → Avisar equipe pelo chat interno
+
+→ Apenas registrar
 
 ***
 
