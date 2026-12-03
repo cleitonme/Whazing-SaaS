@@ -1,6 +1,6 @@
 # API
 
-A API do Whazing permite que outros sistemas conversem com o seu atendimento — por exemplo, **enviar mensagens, agendar envios futuros, gerenciar compromissos da Agenda, consultar e atualizar contatos (clientes), criar tickets, acessar templates, listar grupos do WhatsApp, manter o Catálogo, emitir Cobranças e trabalhar com cards do Kanban Pro**.
+A API do Whazing permite que outros sistemas conversem com o seu atendimento — por exemplo, **enviar mensagens, agendar envios futuros, gerenciar compromissos da Agenda, consultar e atualizar contatos (clientes), gerenciar etiquetas, criar tickets, acessar templates, listar grupos do WhatsApp, manter o Catálogo, emitir Cobranças e trabalhar com cards do Kanban Pro**.
 
 > 💡 **O que é API?** É um "endereço" que permite a troca de informações entre sistemas. Veja o [Glossário](../../glossario.md) para uma explicação simples.
 

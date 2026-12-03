@@ -34,8 +34,9 @@ icon: angles-right
 **4. Listar Contatos por Filtro**
 
 * **Método**: GET
-* **Por Tag**: `/contacts/tag/{tagId}`
+* **Por Tag**: `/contacts/tag/{tagId}` — o ID da etiqueta vem de `GET /tags`; veja [Etiquetas](etiquetas.md)
 * **Por CRM**: `/contacts/crm/{crmId}`
+* **Por Follow-up**: `/contacts/followup/{followupId}`
 * **Por Carteira**: `/contacts/wallet/{walletId}`
 
 **5. Listar lanes do CRM (Kanban)**

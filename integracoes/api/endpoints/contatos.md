@@ -91,6 +91,8 @@ Para retirar contato do crm use valor 0
 * **Método**: POST
 * **Endpoint**: `/updatetag`
 
+Os **IDs** das etiquetas vêm de `GET /tags` — veja [Etiquetas](etiquetas.md), que também mostra como criar, renomear e excluir a etiqueta em si.
+
 Por número:
 
 ```json
@@ -118,7 +120,7 @@ Por ticketId:
 }
 ```
 
-Caso usar \[] vai retirar tags. Esse valor altera para tags que você colocar no endpoint tags anteriores são removidas.
+A lista enviada **substitui** todas as etiquetas anteriores do contato. Para **remover todas**, envie `"tags": []`. Os IDs vêm de `GET /tags` — veja [Etiquetas](etiquetas.md).
 
 **5. Editar Contato**
 
@@ -149,7 +151,7 @@ Pode ser usado "number": "5511999999999" ou "contactId": "5219" para localizar c
 }
 ```
 
-**5. Atualizar Followup do Contato**
+**6. Atualizar Followup do Contato**
 
 * **Método**: POST
 * **Endpoint**: `/updatefollowup`

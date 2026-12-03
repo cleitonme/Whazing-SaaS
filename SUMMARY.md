@@ -315,6 +315,7 @@
       * [Agenda](integracoes/api/endpoints/agenda.md)
       * [API PLUS](integracoes/api/endpoints/api-plus.md)
       * [Contatos](integracoes/api/endpoints/contatos.md)
+      * [Etiquetas](integracoes/api/endpoints/etiquetas.md)
       * [Tickets](integracoes/api/endpoints/tickets.md)
       * [Templates](integracoes/api/endpoints/templates.md)
       * [Anotações](integracoes/api/endpoints/anotacoes.md)
