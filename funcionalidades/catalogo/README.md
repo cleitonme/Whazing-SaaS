@@ -13,6 +13,7 @@ O **Catálogo** é a lista de produtos da sua empresa dentro do Whazing. Ele ser
 * Gerar um **link público** do catálogo inteiro ou de uma coleção e enviar ao cliente.
 * **Enviar produtos** ou o link da vitrine direto na tela de **Atendimento**.
 * Deixar a **Recepção Inteligente** consultar o catálogo e apresentar produtos durante a conversa.
+* **Importar produtos de uma planilha** (Excel ou CSV), com conferência antes de gravar.
 * **Importar produtos** de uma loja virtual (formato de dados do Google Shopping, CSV ou TSV).
 * **Publicar no catálogo do WhatsApp** pelo canal **WhatsApp Plus** (quando a empresa tem esse canal).
 * Acompanhar **relatórios** de vendas da IA e de produtos usados em faturas e orçamentos.
@@ -41,7 +42,7 @@ O **Catálogo** é a lista de produtos da sua empresa dentro do Whazing. Ele ser
 | **Categoria** | Um texto livre no cadastro do produto (não é uma lista pronta) — você digita a categoria que quiser |
 | **Link público** | Endereço que abre a vitrine para o cliente final, sem login |
 | **Vitrine** | A página que o cliente vê ao abrir o link público |
-| **Oculto** | O produto continua salvo, mas não aparece nas listas nem no link público |
+| **Oculto** | O produto continua salvo e aparece na lista interna com o selo **Oculto**, mas não aparece na vitrine, na busca do Atendimento nem nas consultas da IA |
 | **Excluído** | O produto é apagado do catálogo do Whazing (não há como desfazer) |
 
 > ⚠️ **Ocultar é diferente de excluir.** Ocultar serve para tirar o produto de circulação sem perder o cadastro. Excluir apaga o produto.
@@ -55,8 +56,8 @@ O catálogo trabalha com **permissões por ação**. O que aparece na tela depen
 | Ação | O que libera |
 | --- | --- |
 | **Consultar** | Ver a lista de produtos e abrir o catálogo |
-| **Criar** | Cadastrar produtos e duplicar um produto existente |
-| **Editar** | Alterar produtos, ocultar/reexibir e editar coleções |
+| **Criar** | Cadastrar produtos, duplicar um produto existente e importar produtos de uma planilha |
+| **Editar** | Alterar produtos, ocultar/reexibir, editar coleções e confirmar a atualização de produtos existentes na importação por planilha |
 | **Excluir** | Excluir produtos e coleções |
 | **Sincronizar** | Importar produtos da loja e enviar/importar do catálogo do WhatsApp |
 | **Enviar ao cliente** | Usar o item **Enviar produto** na tela de Atendimento |
@@ -86,6 +87,7 @@ O catálogo trabalha com **permissões por ação**. O que aparece na tela depen
 * [Produtos e Coleções](produtos-e-colecoes.md) — cadastro, fotos, preços, organização e exclusão
 * [Link Público e Vitrine](link-publico.md) — gerar o link, personalizar a página e receber pedidos
 * [Enviar Produto no Atendimento](envio-no-atendimento.md) — carrossel, mensagens individuais e link
+* [Importar Produtos de uma Planilha](importar-produtos-planilha.md) — subir uma lista do Excel ou CSV, conferindo antes
 * [Importar Produtos da Loja](importar-produtos-da-loja.md) — feed do Google Shopping, CSV e TSV
 * [Catálogo no WhatsApp (API Plus)](whatsapp-plus.md) — sincronizar com o catálogo do WhatsApp
 * [Relatórios](relatorios.md) — vendas da IA e produtos em faturas e orçamentos

@@ -260,6 +260,7 @@
     * [Produtos e Coleções](funcionalidades/catalogo/produtos-e-colecoes.md)
     * [Link Público e Vitrine](funcionalidades/catalogo/link-publico.md)
     * [Enviar Produto no Atendimento](funcionalidades/catalogo/envio-no-atendimento.md)
+    * [Importar Produtos de uma Planilha](funcionalidades/catalogo/importar-produtos-planilha.md)
     * [Importar Produtos da Loja](funcionalidades/catalogo/importar-produtos-da-loja.md)
     * [Catálogo no WhatsApp (API Plus)](funcionalidades/catalogo/whatsapp-plus.md)
     * [Relatórios do Catálogo](funcionalidades/catalogo/relatorios.md)

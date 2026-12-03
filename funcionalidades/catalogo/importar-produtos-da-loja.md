@@ -18,7 +18,11 @@ O formato mais comum é o do **Google Shopping** (um arquivo **XML**). Também �
 
 ## 📍 Onde encontrar
 
-Em **Cadastros → Produtos e catálogo**, clique em **Importar produtos**.
+> 💡 **Planilha ou loja?** Esta página explica o caminho da **loja virtual** (um endereço que o sistema consulta e pode atualizar sozinho). Para enviar uma lista manual em Excel ou CSV, veja [Importar Produtos de uma Planilha](importar-produtos-planilha.md).
+
+---
+
+Em **Cadastros → Produtos e catálogo**, clique em **Importar produtos** e escolha **Da sua loja virtual**. O botão abre um menu com dois caminhos: a planilha e a loja virtual.
 
 A tela mostra as **lojas já conectadas**. Se ainda não houver nenhuma, aparece o aviso **"Nenhuma loja conectada"** com o botão **Conectar uma loja**.
 
@@ -199,6 +203,7 @@ Sim. Na etapa **Conferir**, desmarque os que não quiser.
 
 ## 👣 Próximos passos
 
+* [Importar Produtos de uma Planilha](importar-produtos-planilha.md)
 * [Catálogo no WhatsApp](whatsapp-plus.md)
 * [Produtos e Coleções](produtos-e-colecoes.md)
 * [Relatórios](relatorios.md)

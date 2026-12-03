@@ -15,8 +15,10 @@ A tela abre com a lista de produtos. No topo ficam os botões:
 | **Personalizar** | Leva às configurações do catálogo (textos de envio e vitrine) | Administrador |
 | **Coleções** | Cria, renomeia e exclui coleções | Quem tem acesso ao catálogo |
 | **Compartilhar** | Gera o link público da vitrine | Quem tem acesso ao catálogo |
-| **Importar produtos** | Traz produtos de uma loja virtual | Quem tem a permissão de sincronizar |
+| **Importar produtos** | Abre um menu com dois caminhos: **De uma planilha (Excel ou CSV)** ou **Da sua loja virtual** | Quem tem a permissão de **criar** (planilha) ou de **sincronizar** (loja virtual) |
 | **Novo produto** | Abre o formulário de cadastro | Quem tem a permissão de criar |
+
+> 💡 **Importar produtos tem dois caminhos:** a **planilha** serve para enviar uma lista pronta (Excel ou CSV) e exige a permissão de **criar**; a **loja virtual** conecta o endereço do feed da loja e exige a permissão de **sincronizar**. Veja [Importar Produtos de uma Planilha](importar-produtos-planilha.md) e [Importar Produtos da Loja](importar-produtos-da-loja.md).
 
 ---
 
@@ -84,7 +86,7 @@ Clique em **Novo produto** (ou em **Editar** na lista). O formulário é dividid
 | **Categoria** | Digite a categoria. Se ela ainda não existir, o sistema cria na hora — **não é uma lista fechada** |
 | **Marca** | Opcional, até 100 caracteres. O catálogo do WhatsApp não tem campo de marca |
 | **Coleções** | Selecione uma ou mais coleções para o produto |
-| **Ocultar este produto** | Quando ligado, o produto não aparece nas listas nem no link público, mas continua salvo |
+| **Ocultar este produto** | Quando ligado, o produto continua salvo e aparece na lista interna com o selo **Oculto**, mas não aparece na vitrine, na busca do Atendimento nem nas consultas da IA |
 
 Clique em **Salvar**. A mensagem **"Produto salvo"** confirma o cadastro.
 
@@ -192,4 +194,5 @@ Use **Ocultar este produto** (ou a ação **Ocultar** na lista).
 
 * [Link Público e Vitrine](link-publico.md)
 * [Enviar Produto no Atendimento](envio-no-atendimento.md)
+* [Importar Produtos de uma Planilha](importar-produtos-planilha.md)
 * [Importar Produtos da Loja](importar-produtos-da-loja.md)
