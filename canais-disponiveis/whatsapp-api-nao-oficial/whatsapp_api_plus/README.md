@@ -140,14 +140,14 @@ Para obter melhor estabilidade e comportamento mais realista da conexão:
 
 * Vencimento da VPS: dia **30** do mês.
 * Você contrata 1 canal no dia **05** do mesmo mês.
-* Cobrança: **R$ 5,00** no dia 05 (no ato).
+* Cobrança: **R$ 10,00** no dia 05 (no ato).
 * No dia 30 terá cobrança do canal
 
 #### Exemplo B — contratar poucos dias antes do vencimento (situação a evitar)
 
 * Vencimento da VPS: dia **15**.
 * Você contrata 2 canais no dia **05**.
-* Cobrança imediata: **R$ 10,00** (2 × R$ 5,00) — pago no ato.
+* Cobrança imediata: **R$ 20,00** (2 × R$ 20,00) — pago no ato.
 * No dia 15 (vencimento da VPS), o mesmo valor pode aparecer **na fatura da VPS** (R$ 10,00) — resultado: **R$ 20,00** pagos em um curto período.
 * **Resultado:** dias anteriores ao vencimento não são descontados — paga valor cheio sempre.
 
