@@ -109,7 +109,8 @@ Para obter melhor estabilidade e comportamento mais realista da conexão:
 
 | Plano / Pacote       |               Preço |
 | -------------------- | ------------------: |
-| Adicional: 1 canal   |   **R$ 5,00 / mês** |
+| Adicional: 1 canal   |   **R$ 10,00 / mês** |
+| Adicional: 5 canal   |   **R$ 20,00 / mês** |
 | Adicional: 10 canais |  **R$ 35,00 / mês** |
 | Adicional: 20 canais |  **R$ 60,00 / mês** |
 | Adicional: 30 canais |  **R$ 80,00 / mês** |
