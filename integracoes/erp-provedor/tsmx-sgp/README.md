@@ -45,10 +45,10 @@ Siga o assistente (Nome → Configuração → Revisão) preenchendo os dados ab
 * Preencha este campo com o valor:
 
 ```
-chatbot
+Chatbot
 ```
 
-ℹ️ Conforme orientação do suporte do SGP, este campo deve sempre ser utilizado como `chatbot` para o funcionamento correto da integração.
+ℹ️ Conforme orientação do suporte do SGP, este campo deve sempre ser utilizado como `Chatbot` para o funcionamento correto da integração, tem que ser com C maiusculo.
 
 #### 🔄 Fila de transferência (em caso de erro)
 
