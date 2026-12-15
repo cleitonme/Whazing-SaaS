@@ -154,6 +154,7 @@
   * [📞 Chamadas Internas](funcionalidades/chamadas-internas.md)
   * [Atendimento](funcionalidades/atendimento/README.md)
     * [Tela Atendimento](funcionalidades/atendimento/tela-atendimento.md)
+    * [Mensagens Rápidas](funcionalidades/atendimento/mensagens-rapidas.md)
     * [Avaliação de Atendimento](funcionalidades/atendimento/avaliacao.md)
     * [Palavras Monitoradas](funcionalidades/atendimento/palavras-monitoradas.md)
     * [Follow-up](docs/modulos/follow-up.md)

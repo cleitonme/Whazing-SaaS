@@ -4,10 +4,16 @@
 
 Aqui você encontra as ferramentas usadas **durante e depois** do atendimento: avaliação do cliente, follow-up, mensagens de despedida, motivos de encerramento, chave PIX e formatação de texto. Também está aqui o **Assistente IA (Copiloto)**, que ajuda o atendente com IA dentro da conversa.
 
+> 💬 Cadastra respostas prontas para agilizar o atendimento? Veja o guia [Mensagens Rápidas](mensagens-rapidas.md) — de texto e arquivos aos formatos de localização, botão com link, pedir localização e contato.
+
 > 💡 **Nunca usou o sistema?** Veja [Primeiros Passos — Configuração Inicial](../../primeiros-passos.md) e o [Glossário](../../glossario.md).
 
 {% content-ref url="tela-atendimento.md" %}
 [tela-atendimento.md](tela-atendimento.md)
+{% endcontent-ref %}
+
+{% content-ref url="mensagens-rapidas.md" %}
+[mensagens-rapidas.md](mensagens-rapidas.md)
 {% endcontent-ref %}
 
 {% content-ref url="avaliacao.md" %}

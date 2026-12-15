@@ -10,7 +10,7 @@ A tela **Atendimento** é o coração do Whazing: é nela que sua equipe lê as 
 
 > 💡 **Nunca usou o sistema?** Veja primeiro o [Glossário de Termos](../../glossario.md) e os [Primeiros Passos](../../primeiros-passos.md).
 >
-> 📄 Nesta seção você também encontra guias que aprofundam recursos citados aqui: [Avaliação de Atendimento](avaliacao.md), [Formatação de Texto](formatacao-de-texto.md), [Chave PIX](chave-pix.md), [Agendamento pela tela de Atendimento](../agenda/agendamento-pelo-atendimento.md) e [Assistente IA — Menu Copiloto](assistente-ia-menu-copiloto/).
+> 📄 Nesta seção você também encontra guias que aprofundam recursos citados aqui: [Avaliação de Atendimento](avaliacao.md), [Formatação de Texto](formatacao-de-texto.md), [Chave PIX](chave-pix.md), [Mensagens Rápidas](mensagens-rapidas.md), [Agendamento pela tela de Atendimento](../agenda/agendamento-pelo-atendimento.md) e [Assistente IA — Menu Copiloto](assistente-ia-menu-copiloto/).
 
 ***
 
@@ -33,6 +33,7 @@ A tela **Atendimento** é o coração do Whazing: é nela que sua equipe lê as 
 15. [Diferenças por canal (WhatsApp, Instagram, Telegram etc.)](tela-atendimento.md#diferenças-por-canal-whatsapp-instagram-telegram-etc)
 16. [Configurações que mudam o que aparece na tela](tela-atendimento.md#configurações-que-mudam-o-que-aparece-na-tela)
 17. [Problemas comuns](tela-atendimento.md#problemas-comuns)
+18. [Grupos no atendimento](tela-atendimento.md#grupos-no-atendimento)
 
 ***
 
@@ -49,6 +50,20 @@ Ao entrar no menu **Atendimento**, você verá a tela dividida em algumas áreas
 
 <figure><img src="../../.gitbook/assets/telaatendimento2.png" alt=""><figcaption></figcaption></figure>
 
+### Ao abrir o Atendimento (sem conversa selecionada)
+
+Quando você entra no **Atendimento** e ainda não há uma conversa aberta, aparece uma **tela inicial** no centro:
+
+* o **logotipo** da empresa;
+* a saudação **“Olá, {seu nome}!”** (se o nome não estiver disponível, aparece só “Olá!”);
+* a frase **“Selecione uma conversa para continuar ou inicie um novo atendimento.”**;
+* **cartões de resumo** com os números do momento: **Em atendimento** e **Aguardando**. Também podem aparecer **Com bot/IA** (quando o sistema usa a pílula “Chatbot”) e **Grupos em atendimento** (quando os grupos estão liberados);
+* o botão **Iniciar novo atendimento** (ícone ➕), que abre a janela de novo atendimento.
+
+> 💡 Se todos os números estiverem zerados, os cartões não aparecem: ficam só o logotipo, a saudação e o botão. Enquanto os números estão carregando, aparecem blocos cinza no lugar deles (para não mostrar um zero que ainda pode mudar).
+>
+> 📱 No celular, a lista de conversas fica guardada em um menu lateral. Nessa tela inicial aparece o botão **☰** no canto superior esquerdo (**Abrir lista de conversas**) para você voltar à lista.
+
 ### Botões do topo da lista
 
 No topo da lista de atendimentos há alguns botões rápidos:
@@ -56,6 +71,7 @@ No topo da lista de atendimentos há alguns botões rápidos:
 * **💬 Chat Interno** — abre a conversa interna da equipe (não é com o cliente, é entre seus colegas de trabalho). Um número vermelho indica mensagens internas não lidas.
 * **📋 Criar Tarefa** — cria uma tarefa para você ou um colega. Um número vermelho indica tarefas atrasadas ou que vencem hoje.
 * **❓ Suporte** — abre o suporte do sistema.
+* **👥 Grupos do WhatsApp** _(ícone de pessoas com ➕; aparece só na aba **Grupos** e para **administradores e supervisores**, no computador)_ — abre a janela para **criar um grupo** ou **entrar em um grupo por convite**. Veja [Grupos no atendimento](tela-atendimento.md#grupos-no-atendimento).
 * **📞 Telefone** _(aparece só se sua conta tiver telefone/SIP configurado pelo administrador)_ — abre um discador para fazer ligações.
 * No celular aparecem ainda **↻ Atualizar conversas** e **↩ Retornar ao menu**.
 
@@ -320,18 +336,41 @@ Funciona como no WhatsApp. Selecione um trecho do texto e uma **barra de formata
 
 > 📄 Detalhes e exemplos: [Formatação de Texto](formatacao-de-texto.md).
 
-### Emojis
+### Emojis e figurinhas
 
-Clique no ícone de **carinha** 😀 à esquerda do campo para abrir o seletor de emojis e inserir onde o cursor estiver.
+Clique no ícone de **carinha** 😀 à esquerda do campo. Ele abre um painel com **duas abas**, no mesmo estilo do WhatsApp Web: **Emojis** (ícone de carinha) e **Figurinhas** (ícone de figurinha). Passe o mouse sobre cada aba para ver o nome. Escolher um emoji insere no lugar onde o cursor está; escolher uma figurinha envia a figurinha na conversa.
+
+> 💡 A aba **Figurinhas** só aparece em canais que aceitam figurinhas. Nos outros canais, o painel mostra só os emojis. Antes, figurinhas ficavam no menu **➕ (Mais opções)**; agora elas ficam junto dos emojis.
+
+Na aba **Figurinhas** você encontra:
+
+* **⭐ Salvas** — suas figurinhas guardadas: as que você enviou e as que você salvou de mensagens recebidas. Para remover uma, clique no **✕** dela. Se ainda não houver nenhuma, a tela explica como adicionar.
+* **🎨 Packs** — categorias prontas de figurinhas de emoji (Smileys, Gestos, Pessoas, Animais, Comida, Esportes, Viagem, Objetos, Símbolos). Escolha uma categoria na fileira de ícones e clique na figurinha que quiser enviar.
+* **+ Adicionar Figurinha** — botão no rodapé do painel. Escolha uma imagem do seu computador ou celular para enviar como figurinha.
+
+**Salvar uma figurinha recebida:** em uma mensagem que é figurinha, abra o menu da mensagem (no computador, o menu **⋮**; no celular, o botão de abrir o menu do balão) e escolha **Salvar figurinha**. A mensagem “Figurinha salva nas suas figurinhas!” confirma. A figurinha vai para a aba **Salvas**.
+
+> 💡 **Figurinhas animadas** continuam animadas quando você envia ou salva.
+>
+> 💾 As figurinhas salvas ficam **guardadas na sua conta no sistema**, e não no navegador. Por isso continuam disponíveis mesmo depois de você limpar o cache ou trocar de computador.
+
+**Figurinha com áudio (som):** algumas figurinhas têm um som junto. Elas mostram um ícone de alto-falante; clique na imagem para **tocar ou pausar o áudio** e use o menu da mensagem para **baixar** o áudio quando disponível.
+
+> ⚠️ **Envio de figurinha com áudio:** só a **Wuzapi** envia a figurinha com o som. Nos outros canais, ao escolher uma figurinha com áudio aparece a pergunta **“Este canal não envia figurinha com som. Deseja enviar apenas a imagem, sem áudio?”**. Clique em **Enviar sem áudio** para mandar só a imagem, ou cancele.
 
 ### Mensagens rápidas (respostas prontas)
 
-São respostas que a equipe cadastrou antes para agilizar o dia a dia.
+São respostas que a equipe cadastrou antes para agilizar o dia a dia. O cadastro é feito por quem tem permissão na tela **Mensagens Rápidas** — veja [Mensagens Rápidas](mensagens-rapidas.md).
 
-* **Atalho "/":** digite **/** no campo de mensagem e um painel abre listando as mensagens rápidas disponíveis (com prévia do texto e aviso de mídia). Continue digitando para filtrar (ex.: `/endereco`), use as **setas ↑↓** e **Enter** para escolher.
-* **Etiquetas acima do campo:** quando o campo está vazio, as mensagens rápidas aparecem como etiquetas coloridas prontas para clicar.
-* Ao escolher, o texto da mensagem rápida entra no campo para você revisar e enviar. Mensagens rápidas podem vir **com imagem/arquivo** junto (neste caso são enviadas direto).
+* **Atalho "/":** digite **/** no campo de mensagem e um painel abre listando as mensagens rápidas disponíveis (com prévia do texto, ícone do tipo, aviso de mídia e quantidade de arquivos). Continue digitando para filtrar (ex.: `/endereco`), use as **setas ↑↓** e **Enter** para escolher.
+* **Etiquetas acima do campo:** quando o campo está vazio, aparecem as mensagens rápidas **favoritas** como etiquetas coloridas prontas para clicar (se o administrador não tiver ocultado essa barra).
+* **Texto e arquivo:** ao escolher uma mensagem de texto, o conteúdo entra no campo para você revisar e enviar. Com **um arquivo**, ele também entra na prévia para você enviar junto. Com **dois ou mais arquivos** (até **10** por mensagem), abre uma **janela de prévia** com cada arquivo, a legenda de cada um e avisos do canal; confira e clique em **Enviar**. O texto da mensagem rápida vira a **legenda do primeiro arquivo**; áudios não recebem legenda em nenhum canal.
+* **Formatos especiais:** quando a mensagem rápida foi cadastrada como **Localização**, **Botão com link**, **Pedir localização**, **Contato**, **Botões de resposta**, **Botões de copiar, ligar e link**, **Lista de opções** ou **PIX**, ela é **enviada direto** ao ser escolhida, sem passar pelo campo de texto (o conteúdo já está pronto).
 * Se a mensagem rápida for vinculada a filas, ela só aparece em conversas dessas filas.
+
+> ⚠️ **Compatibilidade:** os formatos especiais só podem ser criados quando a empresa tem pelo menos um **canal compatível**, e só aparecem no chat em conversas desse tipo de canal. Veja a tabela em [Mensagens Rápidas](mensagens-rapidas.md#em-quais-canais-cada-tipo-funciona). Se um formato não aparece, provavelmente o canal da conversa não o suporta.
+
+> 💡 Em canais que não entregam arquivos (SMS), se a mensagem rápida tiver arquivos, o sistema avisa e coloca só o texto no campo. Se o canal não aceitar a legenda de algum arquivo, a prévia mostra o aviso antes do envio.
 
 ### Anexos (arquivos, imagens, documentos)
 
@@ -365,10 +404,9 @@ Nos dois casos abre uma **prévia** para você confirmar o envio (dá para escre
 | **📎 Enviar arquivo**                            | Abre o seletor de arquivos                                                                                    | Todos, menos SMS                                  |
 | **💰 Enviar Chave PIX**                          | Envia chave PIX/pagamento formatado ao cliente                                                                | WhatsApp Plus, Wuzapi e API Oficial (WABA)        |
 | **👤 Enviar Contato**                            | Envia o cartão de um contato cadastrado                                                                       | Canais de WhatsApp (não oficiais, WABA, MultiAPI) |
-| **😀 Enviar Figurinha**                          | Abre o seletor de stickers                                                                                    | WhatsApp, Telegram, WebChat e variações           |
 | **📞 Atendimento por chamada**                   | Cria uma **chamada de vídeo ou áudio** interna e manda o link para o cliente; a chamada abre na sua tela. O áudio é **gravado automaticamente** e pode ser transcrito — veja [Chamadas Internas](../chamadas-internas.md) | Todos                                             |
 | **📝 Enviar template**                           | Envia mensagem modelo aprovada pela Meta (para conversas fora da janela de 24h)                               | Hub WhatsApp e WABA                               |
-| **☎️ Solicitar permissão para chamada**          | Envia mensagem pedindo autorização para ligar (regra da API oficial)                                          | Só WABA                                           |
+| **☎️ Solicitar permissão para chamada**          | Envia mensagem pedindo autorização para ligar (regra da API oficial). Só aparece quando a opção **Permitir pedir autorização para ligar** está ativada nas configurações do canal | Só WABA, com a opção ativada                          |
 | **🗒️ Adicionar anotação no ticket**             | Cria uma anotação interna (o cliente não vê)                                                                  | Todos                                             |
 
 > 📄 A Chave PIX tem guia próprio: [Chave PIX](chave-pix.md).
@@ -419,19 +457,24 @@ Quando o atendimento é do canal **E-mail**, o rodapé muda: aparece um **editor
 
 ## Ações dentro da conversa (mensagens)
 
-Cada mensagem tem ações próprias. No **computador**, elas aparecem ao **passar o mouse** sobre a mensagem; no **celular**, sempre visíveis.
+Cada mensagem tem ações próprias.
+
+* **No computador:** ao **passar o mouse** sobre a mensagem (ou ao deixá-la em foco), aparece uma **barra de ações** ao lado do balão com três botões: **reagir** (carinha 😀), **responder** (seta ↩) e **mais opções** (**⋮**, três pontinhos). Os mesmos itens também aparecem no botão **⌄** da mensagem.
+* **No celular (telas sem mouse):** aparece **um botão só** no canto do balão (**⌄**). Ele abre um menu único com as **reações rápidas no topo** e, abaixo, todas as ações. Assim o menu não sai da tela.
 
 ### Responder citando (responder uma mensagem específica)
 
-Abra o menu ⌄ da mensagem (ou passe o mouse) → **Responder**. A mensagem citada aparece acima do campo de texto; a sua resposta vai "grudada" nela, como no WhatsApp. Para cancelar, clique no ✖ da citação. _(Disponível nos canais WhatsApp, Telegram e variações; some quando o atendimento não está Aberto.)_
+No computador, clique no ícone **↩ (Responder)** da barra ao lado da mensagem. No celular, abra o menu **⌄** → **Responder**. A mensagem citada aparece acima do campo de texto; a sua resposta vai "grudada" nela, como no WhatsApp. Para cancelar, clique no **✖** da citação. _(Disponível nos canais WhatsApp, Telegram e variações; some quando o atendimento não está Aberto.)_
 
 ### Reagir com emoji
 
-No menu ⌄ da mensagem, o topo mostra **reações rápidas** (👍 ❤️ 😂 😮 😢...) e um **➕** para escolher qualquer emoji. A reação aparece na mensagem para todos, como no WhatsApp. Os emojis que você mais usa ficam no topo automaticamente. _(Canais WhatsApp, Telegram e variações; só em conversas Abertas.)_
+No computador, clique no ícone de **reagir** (carinha 😀) ao lado da mensagem. No celular, as reações ficam no **topo do menu ⌄**. Aparecem **reações rápidas** (👍 ❤️ 😂 😮 😢...) e um **➕** para escolher qualquer emoji. A reação aparece na mensagem para todos, como no WhatsApp. Os emojis que você mais usa ficam no topo automaticamente. _(Canais WhatsApp, Telegram e variações; só em conversas Abertas.)_
 
-### Menu ⌄ da mensagem — todas as opções
+### Menu da mensagem — todas as opções
 
 <figure><img src="../../.gitbook/assets/opcoesmensagens.png" alt=""><figcaption></figcaption></figure>
+
+Abra o menu pelo botão **⋮** (computador) ou **⌄** (celular):
 
 * **Fixar / Desafixar** — prende **uma** mensagem no topo da conversa. Aparece uma **faixa fixa** acima das mensagens com um resumo ("Mensagem fixada"); clique nela para ir direto à mensagem, ou no alfinete com tracejado para desafixar. Fixar outra mensagem substitui a anterior. _(Só em conversas Abertas.)_
 * **Encaminhar** — envia a mensagem para **contatos** (clientes) ou para a **equipe**:
@@ -445,14 +488,30 @@ No menu ⌄ da mensagem, o topo mostra **reações rápidas** (👍 ❤️ 😂 
   * **Apagar para todos** — some para o cliente também (vira "Mensagem apagada em...").
   * **Apagar para mim** — apaga **permanentemente** só do seu sistema (com aviso de ação irreversível; admin/supervisor podem apagar mensagens de qualquer um).
 * **Abrir Ticket Privado** _(só em grupos)_ — abre um atendimento **individual** com a pessoa que mandou aquela mensagem no grupo.
-* **Ver JSON/ACK** _(avançado, quando disponível)_ — mostra os dados técnicos da mensagem; útil para diagnóstico com suporte.
+* **Salvar figurinha** _(só em mensagem de figurinha)_ — guarda a figurinha recebida na sua coleção. Veja [Emojis e figurinhas](tela-atendimento.md#emojis-e-figurinhas).
+* **Ver JSON da mensagem** _(avançado, só para administradores)_ — mostra os dados técnicos enviados pelo provedor; útil para diagnóstico com o suporte.
+
+> 💡 **Os detalhes de erro saíram deste menu.** O antigo item “Ver JSON/ACK” foi substituído: agora o erro aparece resumido **dentro do próprio balão da mensagem**, com o botão **Ver detalhes**. Veja [Quando uma mensagem falha](tela-atendimento.md#quando-uma-mensagem-falha).
 
 ### Ícones e etiquetas nas mensagens
 
 * **Mensagens não lidas:** ao abrir um atendimento com mensagens novas, uma linha **“Mensagens não lidas”** aparece no meio do histórico, antes da primeira que você ainda não viu — e a conversa rola direto para esse ponto. Nova mensagem do cliente chegando com a conversa aberta ganha o marcador também. A linha só existe se o administrador não tiver desligado o **Marcador de mensagens não lidas** (veja [Configurações que mudam o que aparece na tela](tela-atendimento.md#configurações-que-mudam-o-que-aparece-na-tela)).
-* **Vistos (suas mensagens):** 🕐 enviando · ✓ enviada · ✓✓ recebida · ✓✓ azul lida · ✖ erro/inválida · 🌐 fora do WhatsApp.
+* **Vistos (suas mensagens):** 🕐 enviando · ✓ enviada · ✓✓ recebida · ✓✓ azul lida · **✖ vermelho** erro no envio · 🌐 fora do WhatsApp.
+
+### Quando uma mensagem falha
+
+Quando uma mensagem sua não foi enviada, ela fica marcada com um **✖ vermelho** (o “X” de erro), para você localizar facilmente a mensagem que falhou no meio da conversa. No próprio balão dela aparece:
+
+1. um **ícone de alerta** com um **resumo curto** do problema. Exemplos: “Fora do prazo para enviar”, “O número não está no WhatsApp”, “Problema com o arquivo enviado”, “Limite de envios atingido”, “Só administradores podem falar”, “Conexão indisponível no momento”.
+2. o botão **Ver detalhes** — abre a janela **“Por que a mensagem não foi enviada”**, com:
+   * uma **explicação** do que aconteceu;
+   * uma **orientação** do que fazer (ex.: trocar o arquivo, esperar alguns minutos, pedir a um administrador do grupo para liberar o envio, conferir a conexão);
+   * os **detalhes técnicos** (JSON), com botão **Copiar**, para enviar ao suporte. O JSON completo da mensagem também fica no menu **⋮ → Ver JSON da mensagem** (administradores).
+3. o botão **Tentar novamente** — reenvia a mesma mensagem. Ele **não aparece** quando o canal bloqueia o reenvio (por exemplo, quando o número não está no WhatsApp ou o cliente pediu para não receber). Em alguns erros temporários ou sem causa identificada, o sistema **pede confirmação** antes de reenviar, avisando que a mensagem pode falhar de novo.
+
+> 💡 Esse resumo de erro vale para **todos os canais** (oficial e não oficial). As causas de rejeição da **API oficial** ficam em [Limitações e Erros](../../canais-disponiveis/api-oficial/limitacoes-e-erros/README.md).
 * **Dispositivo (mensagens do cliente):** ícone discreto de Apple/Android/Web/Desktop mostrando de onde o cliente escreve.
-* **Mensagem encaminhada** — etiqueta "Mensagem encaminhada".
+* **Mensagem encaminhada** — etiqueta **"Mensagem encaminhada"** com o ícone de compartilhar. Ela aparece nas mensagens que chegam marcadas como encaminhadas, inclusive as recebidas pela **API oficial do WhatsApp**.
 * **Resposta de status (Stories)** — cartão com a miniatura do status que o cliente está respondendo e botão **Visualizar**.
 * **Origem de anúncio** — etiqueta mostrando que o cliente veio de um anúncio (Meta Ads).
 * **Comentário do Instagram/Facebook/TikTok** — card com a plataforma, o autor e o texto do comentário, com o botão **Responder comentário** que responde o comentário na própria rede social.
@@ -573,6 +632,7 @@ Mostra **foto, nome e telefone** (o telefone pode estar oculto por configuraçã
   * **Sincronizar Mensagens** _(só canais WhatsApp Plus/Wuzapi, com conversa aberta)_ — importa de novo as últimas mensagens que não chegaram; você escolhe a quantidade (até 100).
   * **Imprimir / PDF** — abre a conversa completa em uma janela própria, com os botões **Imprimir** e **Baixar PDF** (veja [Impressão e PDF da conversa](tela-atendimento.md#impressão-e-pdf-da-conversa)).
   * **Logs** — linha do tempo do ticket: quem assumiu, transferiu, adicionou colaborador etc. (com data e hora). Também registram **menções em anotações**: quando alguém cria uma anotação marcando um usuário ou equipe, aparece "Mencionou {nome} na anotação" — veja [Anotação Tickets](../gestao/anotacao-tickets.md).
+  * **Ações automáticas da IA** — abre uma janela com a linha do tempo do que a IA fez neste atendimento (classificação, etiquetas, catálogo, falhas...) e um filtro por tipo de ação. Veja [Histórico de ações da IA](../../modulo-saas/ia-integrada/classificacao-automatica-jev.md#histórico-de-ações-da-ia).
   * **Deletar Ticket** _(só admin/supervisor)_ — **exclui permanentemente** o atendimento, com confirmação. Cuidado: não tem volta.
 
 ### Impressão e PDF da conversa
@@ -625,6 +685,73 @@ Mostra os **agendamentos da Agenda** (serviços, profissionais) ligados a este c
 
 ***
 
+## Grupos no atendimento
+
+O Whazing pode receber conversas de **grupos do WhatsApp** e, nos canais compatíveis, também **gerenciar** esses grupos. Antes, confirme que os grupos estão liberados na sua empresa — veja [Liberar Grupos WhatsApp](../whatsapp/liberar_grupos_whatsapp.md).
+
+> ⚠️ **Importante:** a **API oficial do WhatsApp não tem suporte a grupos**. Criar grupos, administrar grupos, marcar membros com **@**, bloquear grupos só de administradores e apagar mensagens de outros participantes funcionam apenas nos canais não oficiais **API Plus** e **WuzAPI**. A API oficial continua sem esses recursos.
+
+### Criar um grupo ou entrar por convite
+
+O ponto de partida fica no topo da lista de atendimentos, na aba **Grupos**: o botão **👥 Grupos do WhatsApp** (só aparece para **administradores e supervisores**, no computador). Ele abre a janela **Grupos do WhatsApp**.
+
+**Para criar um grupo:**
+
+1. Escolha o **Canal** (número conectado) que vai criar o grupo. Só aparecem canais conectados que oferecem administração de grupos.
+2. Na aba **Criar grupo**, digite o **Nome do grupo**.
+3. Em **Participantes**, escolha contatos da agenda ou digite um número com DDI e DDD. É opcional: sem participantes, o grupo nasce só com o número conectado.
+4. Clique em **Criar grupo**. Se o provedor informar alguém que não entrou, o sistema mostra “Não entraram: ...”.
+5. Depois de criado, o sistema oferece **abrir um atendimento deste grupo agora**: escolha a **Fila do atendimento** e clique em **Abrir atendimento** (se o grupo já tiver atendimento, o existente é aberto).
+
+**Para entrar em um grupo por convite:**
+
+1. Escolha o **Canal**.
+2. Abra a aba **Entrar por convite** e cole o **Link ou código do convite** (ex.: `https://chat.whatsapp.com/...` ou só o código).
+3. Clique em **Consultar**. O sistema mostra nome, quantidade de participantes, data de criação, descrição e avisos como **“Só administradores publicam”** ou **“Entrada precisa de aprovação”**.
+4. Confira os dados e clique em **Entrar no grupo**. O sistema pede confirmação e nunca entra sem você clicar.
+5. Depois de entrar, você também pode escolher a fila e abrir o atendimento do grupo.
+
+> 💡 Quando alguém manda um **convite de grupo** em uma mensagem, aparece o botão **Ver convite de grupo** no balão. Ele leva à mesma consulta do convite — o sistema mostra os dados e só entra no grupo depois da sua confirmação.
+
+> ⚠️ Se nenhum canal conectado oferecer administração de grupos, a janela avisa: **“Nenhum canal conectado oferece administração de grupos. Só os canais API Plus e WuzAPI suportam estas ações.”**
+
+### Administrar um grupo
+
+Em uma conversa de **grupo**, o menu **⋮ Mais ações** do cabeçalho (no celular, o menu **Ações**) mostra **Administrar grupo** para **administradores e supervisores**, quando o canal oferece esses recursos (Plus e WuzAPI). A janela **Administração do grupo** tem três abas:
+
+* **Informações** — mudar **nome**, **descrição** e **imagem** do grupo (a imagem vira JPEG, no máximo 640x640); ligar/desligar **Somente administradores enviam mensagens** (grupo de anúncios: os demais só leem), **Somente administradores editam as informações**, **Somente administradores adicionam participantes** e **Aprovar novos participantes** (quem entra pelo link fica aguardando um administrador); ver, **copiar** e **redefinir** o **link de convite**; e **Sair do grupo** (o número conectado deixa de receber as mensagens do grupo).
+* **Participantes** — ver a lista, **adicionar participante** pelo número (com DDI e DDD), **promover a administrador**, **retirar administrador** e **remover do grupo**.
+* **Solicitações** — pedidos de entrada aguardando aprovação, com **Aprovar** ou **Rejeitar**.
+
+Cada alteração pede confirmação antes de aplicar. Se o número conectado **não for administrador** do grupo, a tela avisa que as alterações não podem ser aplicadas. Algumas ações dependem do que o provedor do canal oferece: a tela só mostra as que existem para aquele canal.
+
+### Marcar membros com @
+
+Em conversas de **grupo** de canais não oficiais compatíveis (**API Plus** e **WuzAPI**):
+
+1. No campo de mensagem, digite **@**. Abre um painel **“Mencionar participante”** com a lista de membros do grupo.
+2. Continue digitando para filtrar (ex.: `@Maria`); use as **setas ↑↓** e **Enter** para escolher, ou clique no nome. Para fechar sem marcar, clique no **✖**, pressione **Esc** ou continue escrevendo.
+3. O nome escolhido entra no texto como **@Nome**, e o participante é marcado ao enviar a mensagem. A opção **@todos** marca todos os participantes do grupo.
+
+> 💡 O menu **➕ (Mais opções)** também tem **Marcar Usuários** e **Marcação Usuários Fantasma** (marca os participantes sem mostrar o @ no texto para todos).
+>
+> ⚠️ A marcação com @ **não funciona** na API oficial, no WhatsApp via Hub nem no Telegram. Nesses canais, esses itens não aparecem.
+
+### Grupo que só aceita mensagens de administradores
+
+Nos canais **Plus** e **WuzAPI**, o sistema confere antes se o grupo é do tipo **“Somente administradores enviam mensagens”** e se o número conectado é administrador. Se o grupo só aceita administradores e o número conectado não é um deles:
+
+* aparece um **aviso amarelo** acima do campo: **“Este grupo aceita mensagem apenas de administradores, e este número não é administrador. O envio está bloqueado.”**;
+* o botão de enviar fica desativado e, se você tentar enviar, o sistema mostra **“Não é possível enviar: o grupo aceita mensagem apenas de administradores.”**
+
+### Apagar mensagem de outro participante do grupo
+
+Em um atendimento de **grupo** que esteja **Aberto**, com canal **Plus ou WuzAPI**, conexão ativa e o **número conectado como administrador** do grupo, o menu da mensagem de outro participante permite **apagar para todos no grupo**. A opção pede confirmação e avisa que a ação não pode ser desfeita. Sem essas condições, a opção não aparece.
+
+> 📄 Veja também [Liberar Grupos WhatsApp](../whatsapp/liberar_grupos_whatsapp.md).
+
+***
+
 ## Criar um novo atendimento
 
 Além de responder quem te chamou, você pode **iniciar** uma conversa:
@@ -668,6 +795,7 @@ O Whazing tem perfis de usuário (veja [Perfil de Usuário](../gestao/perfil_usu
 | Gerenciar colaboradores de conversa que não é dele          | ✅     | ✅                                      | ✅                  | só se for o responsável           |
 | Ver o número do cliente com "Ocultar Número" ligado         | ✅     | ✅                                      | —                  | número fica oculto                |
 | Apagar mensagens de qualquer pessoa na conversa             | ✅     | ✅                                      | —                  | só as suas (em canais suportados) |
+| Criar/entrar em grupo e administrar grupo (Plus/WuzAPI)     | ✅     | ✅                                      | —                  | —                                 |
 | Ver o botão de Contatos com "ContactAdmin" ligado           | ✅     | ✅                                      | —                  | —                                 |
 | Estatísticas dos Tracking Links no card do lead             | ✅     | ✅                                      | —                  | —                                 |
 | Ler mensagens de conversa **Pendente** (sem assumir)        | ✅     | ✅                                      | —                  | precisa assumir¹                  |
@@ -693,7 +821,10 @@ A tela muda conforme o canal da conversa. O resumo do que **só aparece** em cad
 | Template (mensagem modelo)             | —                             | ✅                        | —        | —                              | —           | —               | —   |
 | Enviar Chave PIX                       | ✅ (Plus/Wuzapi)               | ✅ (WABA)³                | —        | —                              | —           | —               | —   |
 | Enviar Contato / Sticker               | ✅                             | ✅⁴                       | ✅        | —                              | ✅ (sticker) | —               | —   |
-| Solicitar permissão p/ chamada         | —                             | ✅                        | —        | —                              | —           | —               | —   |
+| Solicitar permissão p/ chamada         | —                             | ✅ (se ativada no canal) | —        | —                              | —           | —               | —   |
+| Figurinha com áudio (envio)            | ✅ (só Wuzapi)                | —                        | —        | —                              | —           | —               | —   |
+| Marcar membros do grupo com @          | ✅ (Plus/WuzAPI)              | —                        | —        | —                              | —           | —               | —   |
+| Criar e administrar grupos             | ✅ (Plus/WuzAPI)              | —                        | —        | —                              | —           | —               | —   |
 | Sincronizar Mensagens                  | ✅ (Plus/Wuzapi)               | —                        | —        | —                              | —           | —               | —   |
 | Chat externo (link web)                | —                             | ✅ (Hub/WABA)             | —        | —                              | —           | —               | —   |
 | Responder comentário (post/story)      | —                             | —                        | —        | ✅                              | —           | —               | —   |
@@ -744,6 +875,8 @@ Estas opções são definidas pelo administrador em **Configurações do Atendim
 **"A lista sumiu / quero mais espaço para a conversa."** No desktop, passe o mouse na borda direita da lista e clique na setinha para **recolher**; clique na seta do canto esquerdo para trazer de volta.
 
 **"Não consigo enviar mensagem."** Verifique: (1) o atendimento precisa estar **Aberto** — se estiver Pendente, clique em "Iniciar o atendimento"; (2) se aparecer o aviso de **janela de 24 horas expirada** (WhatsApp oficial), envie um **template** pelo botão indicado no próprio aviso, ou use o **chat externo**; (3) se o atendimento foi Fechado, é preciso **reabrir** (com permissão).
+
+**"A mensagem ficou com um X vermelho."** Clique em **Ver detalhes** dentro do balão para ler a explicação e a orientação, e use **Tentar novamente** quando o botão aparecer. Se for **"Só administradores podem falar"**, o grupo só aceita mensagens de administradores e o número conectado não é um deles. Se o envio continuar falhando, copie os detalhes técnicos e fale com o suporte.
 
 **"Meu anexo foi rejeitado."** Cada canal tem limites: Instagram/Facebook aceitam 25 MB com tipos restritos (ex.: não aceitam PDF); Hub WhatsApp/WABA têm limites menores por tipo (vídeo/áudio/imagem). Os avisos do sistema mostram o motivo exato.
 

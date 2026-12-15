@@ -28,6 +28,22 @@ Esse recurso ajuda a reduzir a carga da equipe, garantindo que o cliente seja di
 
 ***
 
+## 🔎 Como localizar problemas nas ações da IA
+
+Para entender o que a Recepção Inteligente fez em um atendimento (ou por que ela não fez algo), use o histórico **Ações automáticas da IA**:
+
+1. Abra a conversa na tela **Atendimento**.
+2. No **painel do cliente** (lado direito), abra o menu **⋮ Mais ações**.
+3. Escolha **Ações automáticas da IA**.
+
+A janela mostra uma **linha do tempo**, com data e hora, do que a IA fez naquele atendimento. Use **Filtrar por ação** para ver só um tipo de ação. Os registros incluem, por exemplo: classificação automática, etiquetas aplicadas, interesse classificado, fila alterada, encaminhamento para humano, **decisão de catálogo** (buscas, produtos encontrados, confiança, preço conferido ou corrigido), **decisão de follow-up**, **comando executado**, **qualificação atualizada** e **falha na IA** (etapas com problema, alternativa usada e detalhes técnicos).
+
+> 💡 Use esse histórico antes de abrir um chamado: ele mostra em linguagem normal o motivo de cada decisão e ajuda a saber se o problema foi no catálogo, na base de conhecimento, na geração de resposta ou no provedor de IA.
+>
+> 📄 Tabela completa das ações e dos novos registros: [Classificação automática — Histórico de ações da IA](../../../modulo-saas/ia-integrada/classificacao-automatica-jev.md#histórico-de-ações-da-ia).
+
+***
+
 ## 📍 Onde acessar
 
 Acesse:

@@ -109,6 +109,22 @@ Depois de liberar e reiniciar, **abra o grupo no celular e envie uma mensagem** 
 
 ***
 
+## 👥 Depois de liberar: usar grupos no atendimento
+
+Com os grupos liberados, a aba **Grupos** do Atendimento passa a mostrar as conversas de grupo. Além de ler e responder, o sistema permite (nos canais compatíveis):
+
+* **Criar um grupo ou entrar por convite:** na aba **Grupos**, o botão **👥 Grupos do WhatsApp** (computador, para **administradores e supervisores**) abre a janela com as abas **Criar grupo** e **Entrar por convite**. Também é possível usar o botão **Ver convite de grupo** que aparece em mensagens de convite.
+* **Administrar um grupo:** em uma conversa de grupo, o menu **⋮ Mais ações** do cabeçalho mostra **Administrar grupo** (administradores e supervisores). Ali ficam as abas **Informações** (nome, descrição, imagem, permissões do grupo, link de convite e **Sair do grupo**), **Participantes** (adicionar, promover, retirar administrador, remover) e **Solicitações** (aprovar ou rejeitar entradas).
+* **Marcar membros com @:** digite **@** no campo de mensagem para ver a lista de participantes, filtrar e escolher (inclui **@todos**).
+* **Grupo só de administradores:** quando o grupo só aceita mensagens de administradores e o número conectado não é um deles, o sistema mostra um aviso e **bloqueia o envio**, informando o motivo.
+* **Apagar mensagem de outro participante:** com o número conectado como administrador do grupo, o menu da mensagem de outro participante permite **apagar para todos no grupo**.
+
+> ⚠️ **Compatibilidade:** estas ações de grupo (criar, administrar, marcar com @, bloquear grupo só de administradores e apagar mensagem de terceiros) funcionam apenas nos canais não oficiais **WhatsApp Plus** e **WuzAPI**, e dependem do que o provedor oferece. A **API oficial do WhatsApp não tem suporte a grupos**. O **Telegram** aparece na lista de grupos, mas não oferece essas ações de administração nem marcação de participantes.
+
+> 📄 O passo a passo de cada ação está em [Grupos no atendimento](../../funcionalidades/atendimento/tela-atendimento.md#grupos-no-atendimento).
+
+***
+
 ## ⚙️ Opções relacionadas (opcionais)
 
 Na aba **Mensagens** de Configurações → Atendimento existem opções que mudam como os grupos aparecem no atendimento:
@@ -140,6 +156,8 @@ Na aba **Mensagens** de Configurações → Atendimento existem opções que mud
 * Revise **os três pontos de configuração**: o plano, a opção global em **Atendimento → Grupos do WhatsApp** e a opção do canal.
 * Por padrão, os grupos vêm **desabilitados**.
 * A funcionalidade pode demandar mais recursos, o que pode causar travamentos ou perdas de desempenho no sistema.
+
+> ⚠️ **Pontos não confirmados no frontend:** o changelog cita “gerenciamento de grupos habilitado por padrão”, mas essa opção não aparece nas telas analisadas. Nesta página, o aviso de que os grupos vêm desabilitados continua valendo para **receber conversas de grupos**. O padrão do gerenciamento de grupos (criar/administrar) precisa ser confirmado no servidor antes de orientar um cliente.
 
 ***
 

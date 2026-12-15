@@ -11,7 +11,7 @@ description: >-
 Esta página explica duas coisas do dia a dia de quem gerencia os canais:
 
 * os **filtros da tela de Canais**, que ajudam a encontrar um canal quando a empresa tem vários;
-* a aba **Configurações Avançadas** do canal, com foco na opção **"Pausar automações quando a equipe responder pelo celular"**.
+* a aba **Configurações Avançadas** do canal, com foco na opção **"Pausar automações quando a equipe responder pelo celular"** e no card **Chamadas** (onde fica a opção de pedir autorização para ligar pela API oficial).
 
 > 💡 **Antes de começar:** "canal" aqui é cada conexão cadastrada (um número de WhatsApp, uma conta de Instagram, um WebChat, um e-mail…). Filtrar ou configurar um canal **não afeta os outros**.
 
@@ -102,6 +102,47 @@ Se nenhum canal corresponder, a tela mostra **"Nenhum canal corresponde aos filt
 > 📌 A aba **Configurações Avançadas** só existe para canais **já salvos** e **não aparece** em canais de **E-mail** e **SMS**.
 
 > 🔗 Outras opções que ficam nessa mesma aba estão em páginas próprias: [Canal Privado](canal-privado.md) e [Bloquear Chamadas do WhatsApp](bloquear-chamadas.md).
+
+***
+
+## ☎️ Chamadas — permitir pedir autorização para ligar (API oficial)
+
+Na aba **Configurações Avançadas** do canal existe o card **Chamadas**. Além dos campos de chamada (como o token do Wavoip e a opção de não criar ticket para chamadas), ele traz uma opção específica da **API oficial do WhatsApp (WABA)**:
+
+> **"Permitir pedir autorização para ligar"**
+
+### Para que serve
+
+A API oficial exige a autorização do cliente antes de uma ligação. Com esta opção ligada, o atendente passa a ver no menu **➕ (Mais opções)** do atendimento o item **Solicitar permissão para chamada**.
+
+### O que esperar
+
+* **Desligada (padrão):** o item **Solicitar permissão para chamada** não aparece para os atendentes. Nada muda no atendimento.
+* **Ligada:** o atendente escolhe **Solicitar permissão para chamada**, escreve uma mensagem (já vem uma sugestão pronta: “Gostaríamos de ligar para você para ajudá-lo com seu atendimento.”) e clica em **Enviar solicitação**. O cliente recebe essa mensagem com botões para **aceitar ou recusar** a ligação.
+* A resposta do cliente aparece na conversa como **“Resposta de permissão de chamada”**, informando se ele **aceitou ou negou** receber chamadas e se a permissão é **Permanente** ou **Temporária** (quando ela expira, aparece **“Expira em”**).
+
+### Em quais canais aparece
+
+| Canal | A opção aparece? |
+| --- | --- |
+| **WhatsApp API Oficial (WABA)** | ✅ Sim |
+| **WhatsApp via Hub** | ❌ Não |
+| **WhatsApp não oficial (WhatsApp/Baileys, Plus, Wuzapi)** | ❌ Não |
+| **Outros canais (Instagram, Facebook, Telegram, WebChat, E-mail, SMS)** | ❌ Não |
+
+### Como ativar passo a passo
+
+1. Acesse **Cadastros → Canais**.
+2. No canal **WhatsApp Oficial (WABA)** desejado, clique em **editar** (ou **Configurações**) para abrir a janela do canal.
+3. Clique na aba **Configurações Avançadas**.
+4. Localize o card **Chamadas**.
+5. Ligue a chave **Permitir pedir autorização para ligar**.
+6. Clique em **Salvar**.
+7. Abra um atendimento **Aberto** desse canal e confira se o item **Solicitar permissão para chamada** aparece no menu **➕** do campo de mensagem.
+
+> 💡 Ative somente se a sua equipe usa chamadas. Se não usa, deixe desligada para não mostrar uma ação sem uso aos atendentes.
+>
+> ⚠️ As regras da Meta sobre duração e tipo de permissão (além do que a tela mostra: Permanente, Temporário, Automática, Manual, Expira em) não puderam ser confirmadas só pelo frontend. Veja também [Limitações e Erros da API oficial](api-oficial/limitacoes-e-erros/README.md).
 
 ***
 
@@ -232,5 +273,6 @@ Os itens abaixo **não puderam ser confirmados apenas pela tela do sistema** e d
 * [Canais Disponíveis](canais-disponiveis.md)
 * [Canal Privado](canal-privado.md)
 * [Bloquear Chamadas do WhatsApp](bloquear-chamadas.md)
+* [Limitações e Erros da API oficial](api-oficial/limitacoes-e-erros/README.md)
 * [Modo Híbrido](modo-hibrido.md)
 * [Sincronização com o WhatsApp Business (Coexistência)](api-oficial/sincronizacao-whatsapp-business-coexistencia.md)

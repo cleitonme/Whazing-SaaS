@@ -180,7 +180,15 @@ Quando a ação **Encaminhar para atendente humano** está ligada, aparece um ca
 
 ## 📜 Histórico de ações da IA
 
-Dentro de cada atendimento existe o painel **"Ações automáticas da IA"**, em formato de linha do tempo. Ali a equipe enxerga tudo que a IA fez com aquele ticket, com data, hora e o motivo de cada decisão:
+Dentro de cada atendimento existe o painel **"Ações automáticas da IA"**, em formato de linha do tempo. Ali a equipe enxerga tudo que a IA fez com aquele ticket, com data, hora e o motivo de cada decisão.
+
+### Onde encontrar
+
+1. Abra a conversa na tela **Atendimento**.
+2. No **painel do cliente** (lado direito), abra o menu **⋮ Mais ações**.
+3. Escolha **Ações automáticas da IA**.
+
+A janela abre com o título **“Ações automáticas da IA: {número do ticket}”**, um campo **Filtrar por ação** e a linha do tempo (mais recente em cima). Se a IA ainda não fez nada nesse atendimento, aparece **“Nenhuma ação registrada pela IA.”**
 
 | Ação | Significado |
 | --- | --- |
@@ -191,10 +199,28 @@ Dentro de cada atendimento existe o painel **"Ações automáticas da IA"**, em 
 | Encaminhado p/ humano | A conversa saiu da IA e foi para a equipe. |
 | Fila alterada | Atendimento movido para a fila escolhida pela IA. |
 | Anotação interna | Explicação da decisão registrada no ticket. |
+| Decisão de catálogo | A IA consultou o catálogo para responder (produtos, preço, escolha do cliente). |
+| Decisão de follow-up | A IA avaliou se deve continuar o acompanhamento do cliente. |
+| Comando executado | A IA executou uma ação de sistema pelo analisador de comandos. |
+| Qualificação atualizada | A IA atualizou a qualificação do lead. |
+| Falha na IA | Uma ou mais etapas tiveram problema durante a resposta. |
 
 É possível **filtrar por ação** para achar rapidamente, por exemplo, só os momentos em que a IA encaminhou para um humano.
 
-> 💡 Esse histórico é a melhor forma de responder dúvidas do tipo "por que esse atendimento foi para essa fila?" — cada entrada mostra o motivo em linguagem normal.
+### O que os novos registros mostram
+
+Os registros foram ampliados para ajudar a **localizar problemas** nas ações automáticas:
+
+* **Decisão de catálogo:** o que o cliente buscou, quantos produtos foram encontrados (ou “Nenhum produto encontrado”), a **confiança** da busca (alta, boa, incerta ou sem resultado) e uma lista dos produtos pensados com código e preço.
+  * Quando há **mais de uma opção parecida**, aparece o aviso “Mais de uma opção parecida. A IA precisa confirmar o modelo com o cliente.”
+  * **Preço conferido:** os valores citados pela IA conferem com o catálogo.
+  * **Preço corrigido automaticamente:** a IA citou um valor diferente do catálogo e a resposta enviada foi trocada pelo preço atual (o registro mostra o valor citado).
+* **Falhas:** a entrada mostra um selo com a quantidade de **etapas degradadas** (com problema) e lista cada etapa (ex.: Geração de resposta, Busca semântica do catálogo, Base de conhecimento, Envio de arquivos), o motivo e a **alternativa usada**, quando houver.
+* **Detalhes técnicos:** em alguns registros existe o item expansível **Detalhes técnicos**, com os dados completos em JSON para enviar ao suporte.
+
+> 💡 Esse histórico é a melhor forma de responder dúvidas do tipo "por que esse atendimento foi para essa fila?" ou "por que a IA respondeu esse preço?" — cada entrada mostra o motivo em linguagem normal e, quando necessário, os detalhes técnicos.
+>
+> 📄 Veja também o passo a passo em [Recepção Inteligente — Como localizar problemas nas ações da IA](../../integracoes/inteligencia-artificial/recepcao-inteligente/README.md#como-localizar-problemas-nas-ações-da-ia).
 
 ***
 

@@ -2,10 +2,13 @@
 
 #### ⚠️ Considerações importantes <a href="#consideracoes-importantes" id="consideracoes-importantes"></a>
 
-* A API oficial **não oferece suporte a grupos**.
+* A API oficial **não oferece suporte a grupos**. Criar e administrar grupos, marcar membros com **@**, bloquear grupos só de administradores e apagar mensagens de outros participantes são recursos apenas da **API não oficial (WhatsApp Plus e WuzAPI)** — veja [Grupos no atendimento](../../../funcionalidades/atendimento/tela-atendimento.md#grupos-no-atendimento).
 * A API oficial **não exibe a foto do contato**.
 * Você tem **24 horas** para responder uma mensagem do cliente via Whazing.
 * No modo COEX tem algumas mensagens que não chegam na api oficial, somente aparece no celular
+* **Mensagens encaminhadas:** quando o cliente encaminha uma mensagem para você, ela aparece com a etiqueta **“Mensagem encaminhada”** na conversa.
+
+> ⚠️ **Não misture as limitações:** esta página trata só da **API oficial (Meta/WABA)**. Figurinha com áudio, administração de grupos, marcar membros com @ e outras ações exclusivas dos canais não oficiais estão descritas em [Tela Atendimento](../../../funcionalidades/atendimento/tela-atendimento.md) e em [Canais Disponíveis](../../canais-disponiveis.md).
 
 ## ✉️ Envio de mensagens com API Oficial via Whazing
 
@@ -78,7 +81,7 @@ Essas mensagens:
 
 ![](https://doc.whazing.com.br/~gitbook/image?url=https%3A%2F%2F858671661-files.gitbook.io%2F%7E%2Ffiles%2Fv0%2Fb%2Fgitbook-x-prod.appspot.com%2Fo%2Fspaces%252FL28BkT6aCze1NvvWNwS5%252Fuploads%252Fgit-blob-1743ce4cd037e75c4783976fe155b5a30f25b4fc%252Fmensagemrejeitada.png%3Falt%3Dmedia\&width=768\&dpr=4\&quality=100\&sign=ae67a165\&sv=2)
 
-Quando uma mensagem aparece com um **“X” vermelho**, significa que ela **foi rejeitada pela Meta**.
+Quando uma mensagem aparece com um **“X” vermelho**, significa que ela **foi rejeitada pela Meta**. No próprio balão da mensagem aparece um **resumo do problema** e o botão **Ver detalhes**, que abre a janela **“Por que a mensagem não foi enviada”** com explicação, orientação e os detalhes técnicos. Quando o canal permite, também aparece **Tentar novamente**. Esse resumo de erro vale para todos os canais; as causas abaixo são específicas da API oficial. Veja o passo a passo em [Quando uma mensagem falha](../../../funcionalidades/atendimento/tela-atendimento.md#quando-uma-mensagem-falha).
 
 ### Motivos mais comuns
 
@@ -210,6 +213,19 @@ Ao abrir um chamado:
 
 ***
 
+## ☎️ Pedir permissão para ligar (recurso da API oficial)
+
+A API oficial permite pedir ao cliente autorização para receber uma ligação. No Whazing, esse recurso **vem desligado por padrão** e só existe no canal **WhatsApp Oficial (WABA)**.
+
+* **Desligado (padrão):** o item **Solicitar permissão para chamada** não aparece no atendimento.
+* **Ligado:** o atendente envia uma mensagem com botões para o cliente aceitar ou recusar a ligação. A resposta do cliente aparece na conversa como **“Resposta de permissão de chamada”** (aceitou ou negou, permanente ou temporária).
+
+Para ativar, acesse **Cadastros → Canais**, edite o canal WABA, abra **Configurações Avançadas**, card **Chamadas**, e ligue **Permitir pedir autorização para ligar**; depois clique em **Salvar**. O passo a passo está em [Tela de Canais e Configurações Avançadas](../../tela-de-canais-e-configuracoes.md#chamadas-permitir-pedir-autorização-para-ligar-api-oficial).
+
+> 💡 Este recurso é só da API oficial. Os canais não oficiais não têm essa opção.
+
+***
+
 ## ✅ Resumo rápido
 
 * ✔️ API Oficial é estável e segura
@@ -218,3 +234,4 @@ Ao abrir um chamado:
 * ❌ Não funciona com grupos em Coexistência
 * 🚦 **20 mensagens por segundo apenas em Coexistência**
 * 📈 API Oficial sem Coexistência segue limites dinâmicos da Meta
+* ☎️ Pedir permissão para ligar: só WABA, desligado por padrão, ativado em **Configurações Avançadas → Chamadas**
