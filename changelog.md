@@ -1,5 +1,64 @@
 # Changelog e Atualizações
 
+## 🚀 Versão 3.2.2 BETA
+
+### 🔧 Correções e Melhorias Gerais
+
+- **Disparos pela API Oficial:** correção de problema no modo escuro da tela de disparos.
+- **Permissões de atendimento:** corrigido erro ao utilizar a opção "Permitir ingressar automaticamente como participante" em tickets de filas nas quais o usuário não possui permissão de acesso. Adicionada uma nova configuração para permitir que o usuário ingresse em tickets de filas das quais não faz parte, quando autorizado pelo responsável da empresa.
+- **Limite de mensagens da API Oficial:** suporte à configuração de limites de envio de mensagens por plano, permitindo controlar a quantidade de mensagens enviadas.
+- **Menu da empresa:** adicionadas opções para ocultar os módulos Agenda e Cobranças do menu.
+- **Mensagens rápidas:** ampliado o suporte a novos formatos, incluindo localização, botão com link, solicitação de localização e compartilhamento de contato. As opções são exibidas somente quando a empresa possui um canal compatível.
+- **Arquivos em mensagens rápidas:** adicionado suporte ao envio de múltiplos arquivos em uma única mensagem rápida.
+- **Chamadas pela API Oficial:** a opção de solicitar permissão para chamadas passa a ficar desativada por padrão na tela de atendimento. Caso necessário, poderá ser habilitada nas configurações avançadas do WhatsApp.
+- **Figurinhas:** reorganização da interface, com figurinhas agrupadas junto aos emojis, seguindo o padrão do WhatsApp Web. Adicionada opção para salvar figurinhas recebidas, suporte a figurinhas animadas e armazenamento permanente das figurinhas salvas, mesmo após a limpeza do cache do navegador.
+- **Tarefas:** supervisores de fila passam a ter acesso às tarefas de outros usuários das filas das quais fazem parte.
+- **Menu de mensagens:** novo menu de opções na tela de atendimento, seguindo o padrão do chat interno, com acesso lateral às ações de reação, resposta e demais opções da mensagem.
+- **Mensagens encaminhadas:** adicionada identificação de mensagens encaminhadas recebidas pela API Oficial.
+- **Arquivos:** melhorias no tratamento e na padronização dos nomes de arquivos salvos.
+- **Grupos:** adicionada opção para mencionar participantes utilizando uma lista com os membros do grupo.
+- **Chat Interno:** adicionado suporte à menção de usuários nas conversas.
+- **Chamadas de áudio:** adicionada possibilidade de selecionar dispositivos de entrada e saída de áudio. Recurso disponível somente em computadores, pois dispositivos móveis não oferecem suporte a essa funcionalidade.
+- **Grupos ativados por padrão:** o gerenciamento de grupos passa a ficar habilitado por padrão.
+- **Restrição de envio em grupos:** identificação automática de grupos configurados para permitir mensagens somente de administradores. O sistema bloqueia o envio de mensagens e informa o motivo.
+- **Gerenciamento de grupos:** adicionadas opções para criar grupos, editar informações, entrar e sair de grupos e apagar mensagens de outros participantes quando o usuário possuir permissão de administrador.
+- **Webhook de grupos:** adicionados eventos relacionados ao gerenciamento de grupos, incluindo entrada, saída e alterações de participantes.
+- **API de grupos:** novos endpoints para consultar configurações, criar grupos e realizar entrada em grupos.
+- **Erros de envio:** melhorias na exibição de erros, facilitando a identificação da mensagem que apresentou falha por meio do indicador de erro.
+- **Carteira:** adicionada opção para direcionar contatos à Carteira por meio do Chatbot e das automações de entrada.
+- **Figurinhas com áudio:** suporte ao download de figurinhas com áudio. O envio desse formato está disponível exclusivamente pela Wuzapi.
+- **Cadastro de contatos:** adicionado campo de data de nascimento e indicação de quando o número de telefone foi validado.
+- **Atualização de contatos pelo bot:** melhorias na atualização das informações dos contatos por meio do chatbot.
+- **Agendamento em grupos:** adicionado suporte ao agendamento de mensagens com status em grupos.
+- **Tela de atendimento:** novo visual para a tela de abertura de atendimentos.
+  
+### 👥 Contatos
+
+- **Data de nascimento:** novo campo no cadastro de contatos.
+- **Validação de telefone:** adicionada indicação visual para identificar números de telefone que já foram validados.
+- **Importação de contatos:** reformulação da importação por planilha, com processo mais simples, organizado e completo.
+
+### 🎂 Campanhas de Aniversário
+
+- **Novo módulo:** suporte à criação de campanhas para envio automático de mensagens de aniversário aos contatos, utilizando a data de nascimento cadastrada.
+
+### 🤖 Automação de Grupos
+
+- **Boas-vindas e regras automáticas:** suporte à configuração de mensagens automáticas de boas-vindas para novos participantes e envio de regras dos grupos de WhatsApp.
+
+### 🤖 Chatbot e Automações
+
+- **Direcionamento para Carteira:** adicionado suporte ao direcionamento de contatos para a Carteira por meio do chatbot e das automações de entrada.
+- **Atualização de contatos:** melhorias na atualização dos dados dos contatos durante os fluxos do chatbot.
+
+### 🧠 Recepção Inteligente
+
+- **Logs de ações automáticas da IA:** adicionados novos registros de execução para facilitar a identificação e análise de problemas nas ações automáticas realizadas pela IA.
+
+### ⚙️ Painel SaaS
+
+- **Adicionais Planos:** reorganização da estrutura de cadastro dos campos adicionais, com descrições mais claras e novos filtros para facilitar o gerenciamento e a localização das informações.
+
 ## 🚀 Versão 3.2.1 BETA
 
 ### 🔧 Correções e Melhorias Gerais
