@@ -9,6 +9,8 @@
 * **Mensagens encaminhadas:** quando o cliente encaminha uma mensagem para você, ela aparece com a etiqueta **“Mensagem encaminhada”** na conversa.
 
 > ⚠️ **Não misture as limitações:** esta página trata só da **API oficial (Meta/WABA)**. Figurinha com áudio, administração de grupos, marcar membros com @ e outras ações exclusivas dos canais não oficiais estão descritas em [Tela Atendimento](../../../funcionalidades/atendimento/tela-atendimento.md) e em [Canais Disponíveis](../../canais-disponiveis.md).
+>
+> 🤖 O módulo **Automação de Grupos** (boas-vindas, termos, moderação, comandos, estatísticas e resumos por IA em grupos) também é exclusivo dos canais **WhatsApp Plus** e **Wuzapi** — não funciona na API oficial. Veja [Automação de Grupos](../../../funcionalidades/automacao/automacao-de-grupos/README.md).
 
 ## ✉️ Envio de mensagens com API Oficial via Whazing
 

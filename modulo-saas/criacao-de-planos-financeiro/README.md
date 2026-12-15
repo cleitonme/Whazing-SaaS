@@ -163,6 +163,14 @@ Se desativado, o cliente não terá acesso à opção de campanha correspondente
 
 ***
 
+#### Automação de grupos
+
+Permite liberar o módulo **Automação de Grupos** no plano. O cliente só consegue usar o módulo com um canal **WhatsApp Plus** ou **Wuzapi** conectado e precisa ter o adicional **Automação de grupos** ou a funcionalidade liberada no plano.
+
+Saiba como funciona em [Automação de Grupos](../../funcionalidades/automacao/automacao-de-grupos/README.md).
+
+***
+
 #### Canais Disponíveis
 
 Selecione quais canais o cliente poderá conectar ao sistema:

@@ -76,6 +76,7 @@ Entre os exemplos estão:
 * **Smart Reception**
 * **Embeddings**
 * **Resposta automática em redes sociais**
+* **Automação de grupos**
 
 Cada tipo possui uma finalidade diferente.
 
@@ -389,6 +390,17 @@ Também é possível criar adicionais para:
 **Resposta automática em redes sociais**
 
 Isso permite aumentar a utilização desse recurso de IA além do limite incluído no plano.
+
+***
+
+## 👥 15. Automação de grupos
+
+O adicional **Automação de grupos** libera o módulo de automação para grupos de WhatsApp. Ele **não tem quantidade**: apenas libera o acesso ao recurso.
+
+* **Canal necessário:** o cliente precisa de um canal **WhatsApp Plus** ou **Wuzapi** conectado para contratar e usar. Sem um desses canais, o sistema orienta conectar antes de comprar o adicional.
+* **Como liberar:** marque a funcionalidade **Automação de grupos** no plano do cliente ou ofereça este adicional.
+
+O módulo é documentado em [Automação de Grupos](../../funcionalidades/automacao/automacao-de-grupos/README.md).
 
 ***
 

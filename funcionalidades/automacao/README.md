@@ -46,6 +46,12 @@ Tudo o que o sistema pode fazer **sozinho** para você: responder, organizar, di
 
 ***
 
+## 👥 Grupos de WhatsApp
+
+* [**Automação de Grupos**](automacao-de-grupos/README.md) — módulo à parte para grupos de WhatsApp (canais **WhatsApp Plus** e **Wuzapi**): boas-vindas, aprovação automática de entrada, termos de uso, moderação, comandos no grupo, estatísticas e resumos por IA. A configuração fica num **modelo** aplicado a vários grupos.
+
+***
+
 ## 📚 Veja também
 
 * [Funcionalidades](../README.md)

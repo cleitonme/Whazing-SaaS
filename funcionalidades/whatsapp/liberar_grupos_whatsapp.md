@@ -123,6 +123,8 @@ Com os grupos liberados, a aba **Grupos** do Atendimento passa a mostrar as conv
 
 > 📄 O passo a passo de cada ação está em [Grupos no atendimento](../../funcionalidades/atendimento/tela-atendimento.md#grupos-no-atendimento).
 
+> 🤖 **Automação de Grupos:** existe um módulo separado para automatizar os grupos (boas-vindas, aprovação de entrada, termos, moderação, comandos, estatísticas e resumos por IA). Ele exige o adicional **Automação de grupos** e funciona só nos canais **WhatsApp Plus** e **Wuzapi**; veja [Automação de Grupos](../automacao/automacao-de-grupos/README.md). Para a moderação, as estatísticas e os resumos receberem as mensagens, os grupos precisam estar liberados para receber mensagens (os pontos acima).
+
 ***
 
 ## ⚙️ Opções relacionadas (opcionais)

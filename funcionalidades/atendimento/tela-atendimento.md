@@ -749,6 +749,8 @@ Nos canais **Plus** e **WuzAPI**, o sistema confere antes se o grupo é do tipo 
 Em um atendimento de **grupo** que esteja **Aberto**, com canal **Plus ou WuzAPI**, conexão ativa e o **número conectado como administrador** do grupo, o menu da mensagem de outro participante permite **apagar para todos no grupo**. A opção pede confirmação e avisa que a ação não pode ser desfeita. Sem essas condições, a opção não aparece.
 
 > 📄 Veja também [Liberar Grupos WhatsApp](../whatsapp/liberar_grupos_whatsapp.md).
+>
+> 🤖 Para **automatizar** os grupos (boas-vindas, aprovação de entrada, termos, moderação, comandos, estatísticas e resumos por IA), veja o módulo separado [Automação de Grupos](../automacao/automacao-de-grupos/README.md) — disponível só nos canais **WhatsApp Plus** e **Wuzapi**, com o adicional **Automação de grupos**.
 
 ***
 
