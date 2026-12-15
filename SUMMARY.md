@@ -333,6 +333,7 @@
       * [Cobranças](integracoes/api/endpoints/cobrancas.md)
       * [Instagram](integracoes/api/endpoints/instagram.md)
       * [Kanban Pro](integracoes/api/endpoints/kanban-pro.md)
+      * [Grupos do WhatsApp](integracoes/api/endpoints/grupos.md)
       * [Outros](integracoes/api/endpoints/outros.md)
     * [Exemplos de Código](integracoes/api/exemplos-de-codigo.md)
   * [Webhooks](integracoes/webhooks/README.md)

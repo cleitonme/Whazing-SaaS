@@ -62,11 +62,12 @@ Quando um pedido não pode ser atendido, a API responde com um **código numéri
 | **403** | "Proibido" — o token é válido, mas **não corresponde à conexão (canal) configurada** para este acesso |
 | **404** | "Não encontrado" — o registro não existe (ou pertence a outra empresa/conexão). Ex.: número não é um WhatsApp válido |
 | **409** | "Conflito" — a operação não pode acontecer agora. Ex.: cancelar algo que já foi enviado/concluído, ou o profissional já tem outro compromisso nesse horário |
+| **429** | "Muitas requisições" — o limite de chamadas por IP da API externa foi excedido. Aguarde e tente de novo |
 | **502** | "Falha no provedor" — o Whazing tentou falar com o WhatsApp (por exemplo, ao listar grupos) e o provedor não respondeu corretamente |
 
 > 💡 **Dica prática:** se apareceu **401 ou 403**, o problema está no token ou no canal selecionado. Se apareceu **400**, revise os campos do pedido. Se **404**, confira o ID/número informado. Se **502**, a falha foi na conversa com o provedor do WhatsApp — tente novamente em instantes.
 
-> ⚠️ **403 também pode ser permissão:** nas rotas de **Cobranças**, o `403` acontece quando o token não tem permissão para a ação, quando o **recurso de cobranças não está no plano** da empresa ou quando o **usuário do token está inativo**.
+> ⚠️ **403 também pode ser permissão:** nas rotas de **Cobranças**, o `403` acontece quando o token não tem permissão para a ação, quando o **recurso de cobranças não está no plano** da empresa ou quando o **usuário do token está inativo**. Nas rotas de **[Grupos do WhatsApp](endpoints/grupos.md)**, o `403` também pode significar que o **número conectado não é administrador do grupo** (`ERR_GROUP_ACCOUNT_NOT_ADMIN`).
 
 ***
 
@@ -74,7 +75,7 @@ Quando um pedido não pode ser atendido, a API responde com um **código numéri
 
 1. **Todos os números** devem estar no formato **DDI+DDD+NÚMERO** (ex.: `5511999999999`);
 2. O **token** deve ser mantido em segurança;
-3. Para mensagens em **grupo**, use o formato `id_grupo@g.us` no campo `number`;
+3. Para mensagens em **grupo**, use o endereço `address` devolvido por `GET /groups` (ou pela rota antiga `GET /grupos`) no campo `number` — o formato é `id_grupo@g.us`. Veja [Grupos do WhatsApp](endpoints/grupos.md);
 4. Os **templates** devem ser previamente aprovados pelo WhatsApp;
 5. Mantenha o **externalKey** único para cada mensagem para rastreamento;
 6. Certifique-se de que os **arquivos enviados** estejam em formatos suportados pelo WhatsApp;

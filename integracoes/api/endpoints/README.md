@@ -25,7 +25,8 @@ A referência técnica completa (todos os campos, exemplos e respostas) fica no 
 | 📸 **Instagram** | **NOVO** — responder comentário e enviar mensagem privada a quem comentou, além do webhook de comentário novo | [Instagram](instagram.md) |
 | 📋 **Kanban Pro** | **NOVO** — boards, colunas, cards e checklists do Kanban Pro | [Kanban Pro](kanban-pro.md) |
 | ⚡ **API PLUS** | Mensagens interativas avançadas (botões, listas, carrossel, pagamento) do canal WhatsApp API PLUS | [API PLUS](api-plus.md) |
-| 🔧 **Outros** | Validar número, status do canal, QR Code, **listar grupos** e listagens por filtro | [Outros](outros.md) |
+| 👥 **Grupos do WhatsApp** | **NOVO** — listar, criar, entrar por convite, editar, alterar permissões, membros, solicitações de entrada, link de convite e sair de grupos | [Grupos do WhatsApp](grupos.md) |
+| 🔧 **Outros** | Validar número, status do canal, QR Code, **listar grupos (rota antiga `/grupos`)** e listagens por filtro | [Outros](outros.md) |
 
 > 💡 **Procurando "Cliente"?** Na API, os clientes são tratados como **Contatos** — criar, atualizar, consultar e listar clientes é tudo no grupo [Contatos](contatos.md).
 
@@ -46,6 +47,6 @@ Os grupos mais recentes da API são:
 * **[Cobranças](cobrancas.md)** — cobranças, orçamentos, link de pagamento, envio pelo WhatsApp, baixa manual, avisos e recorrências;
 * **[Instagram](instagram.md)** — resposta pública a comentários, mensagem privada (com a regra de 1 por comentário / 7 dias) e o webhook `instagram.comment.created`;
 * **[Kanban Pro](kanban-pro.md)** — boards, colunas, cards, checklists e reordenação;
-* **Grupos do WhatsApp** — `GET /grupos` lista os grupos da conexão, com o endereço pronto para usar no envio — veja em [Outros](outros.md).
+* **[Grupos do WhatsApp](grupos.md)** — administração de grupos pela API: listar (`GET /groups` e a rota antiga `GET /grupos`), criar, consultar convite, entrar, editar nome/descrição/imagem, permissões, membros, solicitações de entrada, link de convite e sair do grupo.
 
 > ⚠️ Novos endpoints podem demorar a chegar nesta documentação — **sempre baixe o modelo Postman** pelo sistema (Configurações → Canais → API) para ver a versão mais atual. As rotas de etiquetas estão detalhadas em [Etiquetas](etiquetas.md).

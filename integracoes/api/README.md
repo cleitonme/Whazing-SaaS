@@ -1,6 +1,6 @@
 # API
 
-A API do Whazing permite que outros sistemas conversem com o seu atendimento — por exemplo, **enviar mensagens, agendar envios futuros, gerenciar compromissos da Agenda, consultar e atualizar contatos (clientes), gerenciar etiquetas, criar tickets, acessar templates, listar grupos do WhatsApp, manter o Catálogo, emitir Cobranças e trabalhar com cards do Kanban Pro**.
+A API do Whazing permite que outros sistemas conversem com o seu atendimento — por exemplo, **enviar mensagens, agendar envios futuros, gerenciar compromissos da Agenda, consultar e atualizar contatos (clientes), gerenciar etiquetas, criar tickets, acessar templates, administrar grupos do WhatsApp (listar, criar, editar, permissões, participantes e convites), manter o Catálogo, emitir Cobranças e trabalhar com cards do Kanban Pro**.
 
 > 💡 **O que é API?** É um "endereço" que permite a troca de informações entre sistemas. Veja o [Glossário](../../glossario.md) para uma explicação simples.
 
@@ -38,4 +38,4 @@ A API do Whazing permite que outros sistemas conversem com o seu atendimento —
 
 1. Leia a [Introdução e Autenticação](introducao-e-autenticacao.md) e crie seu **token**;
 2. Baixe a coleção do **Postman** (Automação e Integrações → API) e faça seu **primeiro teste**;
-3. Use as páginas de [Endpoints](endpoints/README.md) para cada assunto — destaque para [Catálogo](endpoints/catalogo.md), [Cobranças](endpoints/cobrancas.md), [Instagram](endpoints/instagram.md) e [Kanban Pro](endpoints/kanban-pro.md).
+3. Use as páginas de [Endpoints](endpoints/README.md) para cada assunto — destaque para [Catálogo](endpoints/catalogo.md), [Cobranças](endpoints/cobrancas.md), [Instagram](endpoints/instagram.md), [Kanban Pro](endpoints/kanban-pro.md) e [Grupos do WhatsApp](endpoints/grupos.md).

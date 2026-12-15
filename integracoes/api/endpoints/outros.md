@@ -76,7 +76,9 @@ Exemplo de resposta:
 
 Lista os **grupos da conexão WhatsApp vinculada ao token** da API externa. Não recebe parâmetros adicionais.
 
-Compatível com **Baileys, Plus e Wuzapi**. A lista pode vir **vazia** (conexão sem grupos).
+Compatível com **Baileys, Plus e Wuzapi** na listagem. A lista pode vir **vazia** (conexão sem grupos).
+
+> 💡 **Rota antiga:** o `GET /grupos` continua existindo e devolve a **mesma resposta** de `GET /groups` (a rota nova, que aceita `forceRefresh=true` para ignorar o cache de 5 minutos). Para **criar, editar, alterar permissões, gerenciar participantes e convites, entrar ou sair** de um grupo, veja [Grupos do WhatsApp](grupos.md). As ações de escrita e a leitura de membros não funcionam no canal Baileys — só em **WhatsApp Plus** e **Wuzapi**.
 
 Exemplo de resposta:
 
