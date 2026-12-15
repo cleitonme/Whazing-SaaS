@@ -10,10 +10,16 @@ O sistema **Whazing** oferece suporte a **WebHooks** de duas maneiras principais
 
 > **Automação e Integrações → Webhooks/N8N**
 
-Na tela, há **duas abas**:
+Na tela, há **seis abas**:
 
-* 🧩 **Integrações por Canal** — o webhook é aplicado a **todos os atendimentos de um canal** (ex.: um número de WhatsApp conectado).
-* ⚙️ **Integrações por Fila** — o webhook é aplicado **somente aos atendimentos de uma fila** (integrações do tipo **N8N**).
+* 🧩 **Integrações por Canal** — o webhook é aplicado a **todos os atendimentos de um canal** (ex.: um número de WhatsApp conectado). Também pode enviar **Alterações em grupos**.
+* ⚙️ **Integrações por Fila** — o webhook é aplicado **somente aos atendimentos de uma fila** (integrações do tipo **N8N**). Também pode enviar **Alterações em grupos**.
+* 📅 **Webhook da Agenda** — eventos de agendamento.
+* 📊 **Webhook do Kanban** — eventos dos cards do Kanban.
+* 📈 **Webhook do Kanban Pro** — eventos dos cards do Kanban Pro.
+* 📸 **Comentários do Instagram** — evento de comentário novo no Instagram. Veja a página própria [Webhook de Comentários do Instagram](../webhook-instagram.md).
+
+> 💡 A visão geral de todas as abas, com os links para cada guia, está em [Webhooks](../README.md).
 
 ***
 
@@ -53,7 +59,8 @@ Na tela, há **duas abas**:
 3. Ative o interruptor **Integração Ativada**.
 4. Informe a **URL do Webhook/N8N** (obrigatória — endereço que receberá os eventos).
 5. Marque os **Eventos** desejados.
-   * Caso **nenhum evento** esteja marcado, **nenhuma requisição será enviada**.
+   * Para receber mudanças nos grupos, marque **Alterações em grupos** no bloco **Eventos de grupo**.
+   * Caso **nenhum evento** (de mensagem, de atendimento ou de grupo) esteja marcado, **nenhuma requisição será enviada**.
 6. (Opcional) Em **Mostrar configurações avançadas**, informe o **Bearer Token / API Key** — usado para validar a origem do webhook no destino.
 7. Clique em **Testar integração** e depois em **Salvar**.
 
@@ -98,34 +105,64 @@ Na lista de integrações por fila também existem os botões de ação em cada 
 
 ## 🔔 **Eventos disponíveis**
 
-> ⚠️ Os nomes abaixo são exatamente os que existem no sistema atual. Não invente outros: o que não estiver nesta lista não gera webhook.
+> ⚠️ Os nomes abaixo são os que aparecem na tela atual. Não invente outros: o que não estiver nesta lista não gera webhook.
 
-### Na aba **Integrações por Canal** (9 opções)
+Nas abas **Canal** e **Fila**, a tela separa os interruptores em blocos:
 
-| Evento na tela             | O que dispara                                                                                                                                                                                       |
-| -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Mensagem recebida**      | Uma mensagem **recebida** no canal (não enviada por você).                                                                                                                                          |
-| **Mensagem enviada**       | Uma mensagem **enviada** pelo seu atendente/bot no canal.                                                                                                                                           |
-| **Novo ticket**            | Um **novo ticket** é aberto — tanto quando **o usuário cria** o ticket quanto quando ele é **aberto automaticamente** por uma mensagem recebida.                                                    |
-| **Ticket transferido**     | O ticket é **transferido** para outra fila ou usuário.                                                                                                                                              |
-| **Ticket fechado**         | O ticket é **finalizado/encerrado**.                                                                                                                                                                |
-| **Ticket em atendimento**  | Filtro: envia webhook de **mensagem** apenas para tickets com status **Aberto** (ver regra abaixo).                                                                                                 |
-| **Ticket pendente**        | Filtro: envia webhook de **mensagem** apenas para tickets com status **Pendente** (ver regra abaixo).                                                                                               |
-| **Mensagens de grupo**     | Habilita o envio de eventos de **mensagens de grupos**. Se desligado, mensagens de grupo **não** geram webhook.                                                                                     |
-| **Enviar mídia em base64** | Ao enviar uma mensagem com mídia, inclui o **conteúdo da mídia em base64** no campo `mediaBase64` do JSON. ⚠️ Exige mais processamento e pode impactar a performance em fluxos com muitos arquivos. |
+| Bloco na tela | O que significa |
+| --- | --- |
+| **Eventos de mensagem** | Disparam a cada mensagem do atendimento. Só saem se o status do atendimento estiver marcado em **Filtros das mensagens**, abaixo. |
+| **Eventos de atendimento** (só na aba Canal) | Disparam quando o atendimento em si muda. Não dependem dos filtros de status. |
+| **Eventos de grupo** | *“Disparam quando um grupo muda: entrada, saída, administrador, nome, descrição e regras. Não dependem dos filtros de status.”* |
+| **Filtros das mensagens** | Não disparam envio por conta própria: decidem de quais atendimentos as mensagens acima são enviadas. Se desligar os dois status, nenhuma mensagem é enviada. |
+| **Formato do envio** | Muda o conteúdo do JSON enviado, sem alterar quando o envio acontece. |
 
-### Na aba **Integrações por Fila** (6 opções)
+### Na aba **Integrações por Canal** (10 opções)
 
-| Evento na tela             | O que dispara                                                            |
-| -------------------------- | ------------------------------------------------------------------------ |
-| **Mensagem recebida**      | Uma mensagem **recebida** em um ticket que esteja na fila vinculada.     |
-| **Mensagem enviada**       | Uma mensagem **enviada** em um ticket que esteja na fila vinculada.      |
-| **Ticket em atendimento**  | Filtro: envia webhook de **mensagem** apenas para tickets **Abertos**.   |
-| **Ticket pendente**        | Filtro: envia webhook de **mensagem** apenas para tickets **Pendentes**. |
-| **Mensagens de grupo**     | Habilita o envio de eventos de **mensagens de grupos**.                  |
-| **Enviar mídia em base64** | Inclui o **conteúdo da mídia em base64** no campo `mediaBase64` do JSON. |
+| Bloco | Evento na tela | O que dispara / faz |
+| --- | --- | --- |
+| Eventos de mensagem | **Mensagem recebida** | *“Quando o cliente envia uma mensagem.”* |
+| Eventos de mensagem | **Mensagem enviada** | *“Quando o atendente ou o bot envia uma mensagem.”* |
+| Eventos de atendimento | **Novo ticket** | *“Quando um atendimento é aberto.”* — tanto quando o usuário cria o ticket quanto quando ele é aberto automaticamente por uma mensagem recebida |
+| Eventos de atendimento | **Ticket transferido** | *“Quando o atendimento muda de fila ou de atendente.”* |
+| Eventos de atendimento | **Ticket fechado** | *“Quando o atendimento é encerrado.”* |
+| Eventos de grupo | **Alterações em grupos** | *“Quando alguém entra, sai ou vira administrador, e quando o nome, a descrição ou as regras do grupo mudam.”* Não depende dos filtros de status |
+| Filtros das mensagens | **Mensagens de atendimentos em andamento** | *“Desligado, as mensagens de atendimentos com status Aberto não são enviadas.”* |
+| Filtros das mensagens | **Mensagens de atendimentos pendentes** | *“Desligado, as mensagens de atendimentos com status Pendente não são enviadas.”* |
+| Filtros das mensagens | **Incluir mensagens de grupos** | *“Desligado, nenhuma mensagem vinda de grupo é enviada.”* |
+| Formato do envio | **Enviar mídia em base64** | *“Inclui o arquivo no campo mediaBase64 do JSON. Deixa o envio mais pesado.”* |
 
-> 🔀 **Diferença importante entre as abas:** a aba **Canal** possui os eventos de **ciclo de vida do ticket** (Novo ticket, Ticket transferido, Ticket fechado). A aba **Fila** **não** possui esses eventos — ela envia apenas eventos de **mensagem** (com os filtros de status), e somente para tickets que estejam na fila vinculada.
+### Na aba **Integrações por Fila** (7 opções)
+
+| Bloco | Evento na tela | O que dispara / faz |
+| --- | --- | --- |
+| Eventos de mensagem | **Mensagem recebida** | Uma mensagem **recebida** em um ticket que esteja na fila vinculada |
+| Eventos de mensagem | **Mensagem enviada** | Uma mensagem **enviada** em um ticket que esteja na fila vinculada |
+| Eventos de grupo | **Alterações em grupos** | *“Quando alguém entra, sai ou vira administrador, e quando o nome, a descrição ou as regras do grupo mudam.”* Não depende dos filtros de status |
+| Filtros das mensagens | **Mensagens de atendimentos em andamento** | Filtro: envia webhook de **mensagem** apenas para tickets com status **Aberto** |
+| Filtros das mensagens | **Mensagens de atendimentos pendentes** | Filtro: envia webhook de **mensagem** apenas para tickets com status **Pendente** |
+| Filtros das mensagens | **Incluir mensagens de grupos** | Desligado, mensagens de **grupos** não geram envio |
+| Formato do envio | **Enviar mídia em base64** | Inclui o conteúdo da mídia em `mediaBase64`, quando houver mídia |
+
+> 👥 **“Alterações em grupos” não é a mesma coisa que “Incluir mensagens de grupos”:** “Alterações em grupos” é um **evento** e dispara envio quando o grupo muda; “Incluir mensagens de grupos” é um **filtro** e só decide se as mensagens de atendimentos de grupo saem. **Não há opções separadas para entrada e para saída de membros:** o mesmo interruptor “Alterações em grupos” cobre entrada, saída, promoção a administrador e mudanças de nome, descrição e regras.
+>
+> ⚠️ **Para confirmar no backend:** a tela não mostra o formato do JSON nem o nome interno do evento de alteração de grupos, e não informa se ele depende de “Incluir mensagens de grupos”, do tipo de canal ou de o ticket estar na fila vinculada. O termo “regras do grupo” também não é detalhado na tela.
+
+### Valores iniciais ao abrir o formulário
+
+* **Canal:** **Integração Ativada** começa desligada e todos os eventos começam desligados, **exceto** os dois filtros de status (**Mensagens de atendimentos em andamento** e **Mensagens de atendimentos pendentes**), que já vêm ligados.
+* **Fila:** **Mensagem recebida** e os dois filtros de status já vêm ligados; os demais (inclusive **Alterações em grupos** e **Incluir mensagens de grupos**) vêm desligados.
+
+### Avisos que a tela mostra
+
+Nas abas Canal e Fila, o seletor de eventos mostra um aviso vermelho em duas situações:
+
+* Nenhum evento de mensagem, de atendimento ou de grupo marcado: **“Nenhum evento marcado: nada será enviado para a URL. Marque ao menos um evento de mensagem, de atendimento ou de grupo.”**
+* Eventos de mensagem marcados, mas nenhum status marcado em **Filtros das mensagens**: **“Nenhuma mensagem será enviada: os eventos de mensagem estão ligados, mas nenhum status está marcado em "Filtros das mensagens". Marque "Mensagens de atendimentos em andamento" e/ou "Mensagens de atendimentos pendentes".”**
+
+Marcar **somente “Alterações em grupos”** é uma configuração válida: esse evento não passa pelos filtros de status e a tela não mostra o aviso de “sem status”.
+
+> 🔀 **Diferença importante entre as abas:** a aba **Canal** possui os eventos de **ciclo de vida do ticket** (Novo ticket, Ticket transferido, Ticket fechado). A aba **Fila** **não** possui esses eventos — ela envia apenas eventos de **mensagem** (com os filtros de status) e **Alterações em grupos**, e somente para tickets que estejam na fila vinculada (a dependência da fila para o evento de grupo precisa ser confirmada no backend).
 
 ***
 
@@ -137,8 +174,8 @@ Ela define **de quais tickets você quer receber o webhook de mensagem**.
 
 #### 📌 Regra simples:
 
-* Se **“Ticket em atendimento” (aberto) estiver ativado** → você receberá webhook das **mensagens** de tickets com status **Aberto**.
-* Se **“Ticket pendente” estiver ativado** → você receberá webhook das **mensagens** de tickets com status **Pendente**.
+* Se **“Mensagens de atendimentos em andamento” (Aberto) estiver ativado** → você receberá webhook das **mensagens** de tickets com status **Aberto**.
+* Se **“Mensagens de atendimentos pendentes” estiver ativado** → você receberá webhook das **mensagens** de tickets com status **Pendente**.
 * Se **os dois estiverem desativados** ❌ → você **não receberá nenhum webhook de mensagem**.
 
 #### 🧠 Exemplo prático
@@ -153,29 +190,30 @@ Existe 1 ticket **Aberto** e 1 ticket **Pendente**:
 
 > ⚠️ **Atenção:** se você ativar “Mensagem recebida” / “Mensagem enviada”, mas deixar **Aberto e Pendente desativados**, **nenhuma mensagem será enviada** para o seu webhook.
 
-> 💡 Esses dois interruptores influenciam **apenas os eventos de mensagem**. Os eventos de **Novo ticket, Ticket transferido e Ticket fechado** (aba Canal) são enviados independentemente deles.
+> 💡 Esses dois interruptores influenciam **apenas os eventos de mensagem**. Os eventos de **Novo ticket, Ticket transferido e Ticket fechado** (aba Canal) e **Alterações em grupos** (abas Canal e Fila) são enviados independentemente deles.
 
 ***
 
 ## 🧪 **Testando o webhook**
 
-Dentro do formulário (canal ou fila), clique em **Testar integração**:
+O botão **Testar integração** funciona de forma diferente conforme a aba:
 
-1. O Whazing envia uma requisição de **teste real** para a URL (feita **pelo servidor**, com o mesmo cabeçalho de autenticação usado nos envios reais);
-2.  O corpo enviado no teste é:
+* **Canal e Fila:** fica liberado quando a **URL** já está preenchida — pode ser usado antes de salvar. O teste usa a URL e o token digitados no formulário.
+* **Agenda, Kanban, Kanban Pro e Comentários do Instagram:** só fica liberado **depois de salvar**, porque usa a URL e o token já gravados (o token salvo não volta para o navegador). Com o webhook ainda não salvo, a dica é **“Salve o webhook antes de enviar o teste.”**
 
-    ```json
-    {
-      "event": "test",
-      "origin": "webhook-config",
-      "timestamp": "2026-08-15T12:00:00.000Z"
-    }
-    ```
-3. O resultado mostra **Status HTTP** e **Duração**:
-   * ✅ Sucesso → a URL respondeu com status **2xx**;
-   * ❌ Falha → a URL não respondeu ou respondeu com erro (status **4xx/5xx**, tempo excedido, URL inacessível etc.).
+Ao clicar, o Whazing envia uma requisição de **teste real** pelo servidor, com o mesmo cabeçalho de autenticação usado nos envios reais. A janela **Teste de Integração** mostra **Status HTTP** e **Duração**:
 
-> 💡 O teste **não** depende dos eventos marcados: ele serve apenas para confirmar que a URL está acessível e aceita a requisição. Para confirmar que os **eventos** estão funcionando, gere um evento real (ex.: envie uma mensagem) e verifique se o destino recebeu.
+* ✅ **Requisição enviada com sucesso** → a URL respondeu com status **2xx**;
+* ❌ **Falha ao enviar requisição** → a URL não respondeu ou respondeu com erro (status **4xx/5xx**, tempo excedido, URL inacessível etc.);
+* no teste de Canal/Fila, o tempo limite é de **15 segundos** (valor definido no serviço do frontend). Para os demais escopos, o frontend não mostra o tempo limite — confirme no backend.
+
+A tela avisa que o **corpo enviado é um exemplo no mesmo formato do evento real, com o campo extra `"test": true`**:
+
+> *“O corpo enviado é um exemplo no mesmo formato do evento real, com o campo extra "test": true. Use esse campo no seu fluxo para descartar o teste, senão ele será tratado como um evento de verdade.”*
+
+> ⚠️ **Para confirmar no backend:** o frontend não mostra o JSON completo do teste. A versão anterior desta página trazia um corpo fixo com `"event": "test"` e `"origin": "webhook-config"`; esse formato precisa ser confirmado antes de ser usado como referência. Nos testes de Agenda, Kanban, Kanban Pro e Instagram, os comentários do código do frontend citam eventos de exemplo (`appointment.test`, `kanban.test`, `kanbanpro.test`, `instagram.comment.test`), mas o corpo exato também não aparece na tela.
+
+> 💡 O teste **não** depende dos eventos marcados: ele serve apenas para confirmar que a URL está acessível e aceita a requisição. Para confirmar que os **eventos** estão funcionando, gere um evento real (ex.: envie uma mensagem ou faça uma alteração em um grupo) e verifique se o destino recebeu.
 
 ***
 
@@ -187,7 +225,9 @@ O campo **Bearer Token / API Key** é opcional. Quando preenchido, o Whazing env
 X-N8N-API-KEY: seu-token-aqui
 ```
 
-> ⚠️ **Importante:** apesar do nome na tela (“Bearer Token”), o token é enviado no cabeçalho **`X-N8N-API-KEY`** (padrão usado pelo N8N), e **não** no cabeçalho `Authorization: Bearer`. Se o seu destino validar o cabeçalho `Authorization`, a autenticação não será reconhecida — nesse caso, valide pela `X-N8N-API-KEY`.
+> ⚠️ **Importante:** apesar do nome na tela (“Bearer Token”), o campo de autenticação informa: **“Token enviado no cabeçalho X-N8N-API-KEY das requisições (padrão do N8N, não é Authorization: Bearer).”** Se o seu destino validar o cabeçalho `Authorization`, a autenticação não será reconhecida — nesse caso, valide pela `X-N8N-API-KEY`.
+>
+> 🔎 **Para confirmar no backend:** essa descrição aparece no mesmo formulário para Canal, Fila, Agenda, Kanban, Kanban Pro e Instagram. A página [Instagram na API](../../api/endpoints/instagram.md) cita também `Authorization: Bearer` nos envios do Instagram; confirme no backend o cabeçalho real de cada escopo.
 
 ***
 
@@ -208,17 +248,18 @@ Verifique, nesta ordem:
 
 1. **Integração Ativada** (canal) está ligada? Ou a integração (fila) está **vinculada a uma fila** e o ticket está **nessa fila**?
 2. A **URL** está correta e acessível (use o botão **Testar integração**)?
-3. Os **eventos** estão marcados? Lembre-se: sem eventos marcados, nada é enviado.
-4. **“Ticket em atendimento” / “Ticket pendente”** estão ativados? Se ambos estiverem desligados, **nenhuma mensagem** gera webhook.
-5. É uma **mensagem de grupo**? Então **“Mensagens de grupo”** precisa estar ativada.
-6. O envio pode estar em **retentativa** (atraso de 3s + até 2 novas tentativas com 3 min de intervalo).
+3. Os **eventos** estão marcados? Lembre-se: sem eventos de mensagem, de atendimento ou de grupo marcados, nada é enviado.
+4. **“Mensagens de atendimentos em andamento” / “Mensagens de atendimentos pendentes”** estão ativados? Se ambos estiverem desligados, **nenhuma mensagem** gera webhook (os eventos de atendimento e **Alterações em grupos** não dependem deles).
+5. É uma **mensagem de grupo**? Então **“Incluir mensagens de grupos”** precisa estar ativada.
+6. É uma **alteração em grupo** (alguém entrou, saiu ou virou administrador; nome, descrição ou regras mudaram)? Então **“Alterações em grupos”** precisa estar ativada no bloco **Eventos de grupo**.
+7. O envio pode estar em **retentativa** (atraso de 3s + até 2 novas tentativas com 3 min de intervalo).
 
 ### 2. Teste falha
 
 * Confira se a URL usa `https://` e está acessível de fora (firewall/SSL);
 * Se o destino exige autenticação, confira o **token**;
 * Se o destino responde com erro (ex.: 401/403/404/500), o teste mostra o **status HTTP** — corrija no destino;
-* O tempo limite do teste é de **10 segundos**: URLs muito lentas podem falhar no teste, mas funcionar em produção.
+* No teste de **Canal e Fila**, o tempo limite é de **15 segundos** (valor definido no serviço do frontend): URLs muito lentas podem falhar no teste, mas funcionar em produção. Nos demais escopos, o frontend não mostra o tempo limite — confirme no backend.
 
 ### 3. Como confirmar que está funcionando de verdade
 

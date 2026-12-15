@@ -173,7 +173,9 @@ const dataToSend = {
 
 ## 💬 Evento: **Mensagem Recebida ou Enviada**
 
-Enviado a cada **nova mensagem** (enviada ou recebida), respeitando os eventos marcados (**“Mensagem recebida”**, **“Mensagem enviada”**, **“Ticket em atendimento”**, **“Ticket pendente”**, **“Mensagens de grupo”** e **“Enviar mídia em base64”**).
+Enviado a cada **nova mensagem** (enviada ou recebida), respeitando os eventos marcados (**“Mensagem recebida”**, **“Mensagem enviada”**), os filtros de status (**“Mensagens de atendimentos em andamento”** e **“Mensagens de atendimentos pendentes”**) e as opções **“Incluir mensagens de grupos”** e **“Enviar mídia em base64”**.
+
+> 💡 Os nomes acima são os que aparecem na tela atual. **“Alterações em grupos”** é outro evento, tratado na seção própria mais abaixo — ele **não** é uma mensagem e não depende dos filtros de status.
 
 > ⚠️ **Atenção:** diferente dos eventos de ticket acima, o evento de **mensagem não possui o campo `Type`** — a identificação do evento é feita pelos próprios campos (`fromMe`, `ticket.status`, etc.).
 
@@ -240,6 +242,22 @@ const dataToSend = {
 ```
 
 > 💡 Em **mensagens de grupo**, o campo `contact` traz o contato do **ticket do grupo** e o campo `contactmessage` traz **quem realmente enviou a mensagem** dentro do grupo. Para conversas individuais, `contactmessage` é `null`.
+
+***
+
+## 👥 Evento: **Alterações em grupos**
+
+Na aba **Integrações por Canal**, o bloco **Eventos de grupo** tem o interruptor **“Alterações em grupos”**, que vem **desligado** por padrão.
+
+O que a tela informa:
+
+* **Quando dispara:** *“Quando alguém entra, sai ou vira administrador, e quando o nome, a descrição ou as regras do grupo mudam.”*
+* **Descrição do bloco:** *“Disparam quando um grupo muda: entrada, saída, administrador, nome, descrição e regras. Não dependem dos filtros de status.”*
+* **Um interruptor só:** não existem opções separadas para entrada e para saída de membros. O mesmo interruptor cobre entrada, saída, promoção a administrador e mudanças de nome, descrição e regras.
+* **Não depende dos status:** desligar “Mensagens de atendimentos em andamento” e “Mensagens de atendimentos pendentes” não impede esse evento de ser enviado. Marcar só “Alterações em grupos” já é uma configuração válida (a tela não mostra aviso de configuração vazia).
+* **É diferente de “Incluir mensagens de grupos”:** esse outro interruptor fica em **Filtros das mensagens** e controla apenas o envio de **mensagens** vindas de atendimentos de grupo.
+
+> ⚠️ **Para confirmar no backend:** a tela não mostra o formato do JSON nem o nome interno desse evento. Também não informa se ele depende do canal ser de um tipo específico nem se depende de “Incluir mensagens de grupos”. O que a tela confirma é o texto acima sobre o gatilho e a independência dos filtros de status. O termo “regras do grupo” não é detalhado na tela.
 
 ***
 

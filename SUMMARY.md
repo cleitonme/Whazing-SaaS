@@ -342,6 +342,7 @@
     * [Webhook de Canal](integracoes/webhooks/modelo-webhook-canal.md)
     * [Webhook de Integrações](integracoes/webhooks/modelo-webhook-integracoes.md)
     * [Webhook da Agenda, Kanban e Kanban Pro](integracoes/webhooks/webhook-agenda-kanban-kanbanpro.md)
+    * [Webhook de Comentários do Instagram](integracoes/webhooks/webhook-instagram.md)
   * [Telefonia](integracoes/telefonia/README.md)
     * [Wavoip](integracoes/telefonia/configurar_wavoip.md)
     * [WaCalls](integracoes/telefonia/wacalls.md)

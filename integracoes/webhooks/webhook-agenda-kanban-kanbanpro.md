@@ -36,7 +36,7 @@ Os três escopos usam **exatamente o mesmo formulário** — o que muda são os 
 | **Calendários** _(só na Agenda)_                                    | Opcional. **Deixe em branco para receber eventos de todos os calendários** — ou escolha apenas de onde quer receber |
 | **Quadros** _(só no Kanban Pro)_                                    | Opcional. **Deixe em branco para receber eventos de todos os quadros** — ou escolha apenas de onde quer receber     |
 | **Eventos**                                                         | Marque os eventos que devem ser enviados (listas abaixo)                                                            |
-| **Bearer Token / API Key** _(em "Mostrar configurações avançadas")_ | Opcional. Enviado no cabeçalho `Authorization` da requisição — para o destino que exige autenticação                |
+| **Bearer Token / API Key** _(em "Mostrar configurações avançadas")_ | Opcional. A tela informa que o token é enviado no cabeçalho `X-N8N-API-KEY` (padrão do N8N, não é `Authorization: Bearer`) — veja a observação para revisão no fim da página |
 
 > 💡 **O Kanban tradicional não tem filtro por quadro** porque, nele, o card é o próprio contato — não existe a figura de "quadro" como no Kanban Pro.
 
@@ -101,7 +101,17 @@ Os três escopos usam **exatamente o mesmo formulário** — o que muda são os 
 
 ## 🔔 O que chega no sistema externo
 
-Cada envio é uma requisição `POST` em `application/json`, com os dados do evento (identificação do evento, informações do agendamento ou do card, calendário/quadro de origem, contato, datas etc.). O token configurado vai no cabeçalho `Authorization`.
+Cada envio é uma requisição `POST` em `application/json`, com os dados do evento (identificação do evento, informações do agendamento ou do card, calendário/quadro de origem, contato, datas etc.).
+
+## 📸 Instagram
+
+Os comentários do Instagram têm uma aba própria, com filtro por canais do Instagram e o evento **Novo comentário no Instagram**. Veja [Webhook de Comentários do Instagram](webhook-instagram.md).
+
+***
+
+## ⚠️ Observação para revisão
+
+O formulário desta tela informa que o token de **Bearer Token / API Key** vai no cabeçalho **`X-N8N-API-KEY`** ("padrão do N8N, não é `Authorization: Bearer`"). A descrição anterior desta página dizia que o envio era em `Authorization`. **Confirme no backend** qual cabeçalho é usado nos envios reais de Agenda, Kanban e Kanban Pro.
 
 ***
 

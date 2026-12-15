@@ -8,7 +8,9 @@ icon: square-up-right
 
 Este modelo de dados corresponde aos webhooks configurados na aba **Integrações por Fila** da tela **Webhooks** (integrações do tipo **N8N**, vinculadas a uma fila).
 
-A cada **nova mensagem recebida ou enviada** em um ticket que esteja na **fila vinculada** à integração, o WHAZING dispara automaticamente uma requisição `POST` para o seu endpoint configurado — respeitando os eventos marcados (**“Mensagem recebida”**, **“Mensagem enviada”**, **“Ticket em atendimento”**, **“Ticket pendente”**, **“Mensagens de grupo”** e **“Enviar mídia em base64”**).
+A cada **nova mensagem recebida ou enviada** em um ticket que esteja na **fila vinculada** à integração, o WHAZING dispara automaticamente uma requisição `POST` para o seu endpoint configurado — respeitando os eventos marcados (**“Mensagem recebida”**, **“Mensagem enviada”**), os filtros de status (**“Mensagens de atendimentos em andamento”** e **“Mensagens de atendimentos pendentes”**) e as opções **“Incluir mensagens de grupos”** e **“Enviar mídia em base64”**.
+
+> 💡 A aba **Fila** também tem o evento **“Alterações em grupos”** no bloco **Eventos de grupo** — ele não é uma mensagem e não depende dos filtros de status. Veja a seção própria mais abaixo.
 
 Se desejar sugerir o envio de novos campos, abra uma **issue** no repositório!
 
@@ -97,12 +99,30 @@ const dataToSend = {
 | --- | --- |
 | **Mensagem recebida** | Só envia se a mensagem foi **recebida** (`fromMe = false`). |
 | **Mensagem enviada** | Só envia se a mensagem foi **enviada** (`fromMe = true`). |
-| **Ticket em atendimento** | Só envia mensagens de tickets com status **Aberto** (`open`). |
-| **Ticket pendente** | Só envia mensagens de tickets com status **Pendente** (`pending`). |
-| **Mensagens de grupo** | Se desligado, mensagens de **grupos** não geram envio. |
+| **Mensagens de atendimentos em andamento** | Só envia mensagens de tickets com status **Aberto** (`open`). |
+| **Mensagens de atendimentos pendentes** | Só envia mensagens de tickets com status **Pendente** (`pending`). |
+| **Incluir mensagens de grupos** | Se desligado, mensagens de **grupos** não geram envio. |
 | **Enviar mídia em base64** | Se ligado, inclui o conteúdo da mídia em `mediaBase64` (quando houver mídia). |
 
-> ⚠️ Se **“Ticket em atendimento”** e **“Ticket pendente”** estiverem **desligados**, nenhuma mensagem será enviada, mesmo com “Mensagem recebida”/“Mensagem enviada” ativadas.
+> ⚠️ Se **“Mensagens de atendimentos em andamento”** e **“Mensagens de atendimentos pendentes”** estiverem **desligados**, nenhuma mensagem será enviada, mesmo com “Mensagem recebida”/“Mensagem enviada” ativadas.
+
+> 💡 **“Alterações em grupos”** não entra nesta tabela: ele não filtra mensagens, e sim dispara envio quando o grupo muda. Veja a seção a seguir.
+
+***
+
+## 👥 Evento de alteração de grupo (aba Fila)
+
+Na aba **Integrações por Fila**, o bloco **Eventos de grupo** tem o interruptor **“Alterações em grupos”**, que vem **desligado** por padrão.
+
+O que a tela informa:
+
+* **Quando dispara:** *“Quando alguém entra, sai ou vira administrador, e quando o nome, a descrição ou as regras do grupo mudam.”*
+* **Descrição do bloco:** *“Disparam quando um grupo muda: entrada, saída, administrador, nome, descrição e regras. Não dependem dos filtros de status.”*
+* **É um evento, não um filtro:** ele dispara envio por conta própria e não depende de “Mensagens de atendimentos em andamento”/“Mensagens de atendimentos pendentes”. Marcar só “Alterações em grupos” já é uma configuração válida (a tela não mostra aviso de configuração vazia).
+* **Um interruptor só:** não existem opções separadas para entrada e para saída de membros.
+* **É diferente de “Incluir mensagens de grupos”:** esse outro interruptor fica em **Filtros das mensagens** e controla apenas o envio de **mensagens** de atendimentos de grupo.
+
+> ⚠️ **Para confirmar no backend:** a tela não mostra o formato do JSON nem o nome interno desse evento, e não informa se ele depende de “Incluir mensagens de grupos”, do tipo de canal ou de o ticket estar na fila vinculada. O termo “regras do grupo” também não é detalhado na tela.
 
 ***
 
