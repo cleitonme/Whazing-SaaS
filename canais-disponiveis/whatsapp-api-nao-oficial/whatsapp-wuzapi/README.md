@@ -14,7 +14,7 @@ A **WuzAPI (WhatsMeow)** é uma forma de conectar seu WhatsApp ao sistema **sem 
 
 Sim. É possível **migrar entre as 3 APIs não oficiais** — **Baileys**, **API Plus** e **WuzAPI** — **sem perder dados**. Veja o passo a passo em [Migração entre APIs Não Oficiais](../migracao-entre-apis-nao-oficiais.md).
 
-> 🆘 **Sessão não conecta ou o QR Code não aparece?** Veja o guia [WuzAPI não conecta ou não lê o QR Code](wuzapi-nao-conecta-ou-nao-ler-qrcode.md).
+> 🆘 **Sessão não conecta ou o QR Code não aparece?** Antes de tudo, mantenha a WuzAPI atualizada com o comando de instalação/atualização abaixo. Depois, veja o guia [WuzAPI não conecta ou não lê o QR Code](wuzapi-nao-conecta-ou-nao-ler-qrcode.md).
 
 ***
 

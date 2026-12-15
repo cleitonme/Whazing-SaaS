@@ -6,11 +6,43 @@ icon: whatsapp
 
 Este guia ajuda a identificar problemas quando uma sessão é criada no painel, mas o WhatsApp não conecta, o QR Code não aparece ou a sessão fica eternamente em “conectando”.
 
-> ⚠️ **Antes de começar:** confirme que está usando uma conta do **WhatsApp Business**, recomendada para essa integração. O procedimento abaixo verifica a instalação, os serviços Docker e a conexão de rede até o WhatsApp.
+> ⚠️ **Antes de começar:** a causa mais comum de “não conecta” ou “não lê o QR Code” é a **WuzAPI desatualizada**. O WhatsApp (Meta) muda com frequência, e versões antigas param de conectar ou de ler o QR Code. Por isso, **o primeiro passo é sempre atualizar a WuzAPI**.
+>
+> Confirme também que está usando uma conta do **WhatsApp Business**, recomendada para essa integração. O procedimento abaixo verifica a atualização, a instalação, os serviços Docker e a conexão de rede até o WhatsApp.
 
 ***
 
-## 🩺 1. Verifique os logs do WuzAPI
+## ⬆️ 1. Atualize a WuzAPI para a versão mais recente
+
+Mantenha sempre a **versão mais recente** da WuzAPI. É a mesma versão do Whazing e é recomendada para todas as instalações.
+
+No servidor, execute o comando abaixo (o mesmo usado na instalação):
+
+```bash
+curl -sSL wuzapi.whazing.com.br | sudo bash
+```
+
+> 💡 Rode o comando sempre que este guia não resolver o problema ou quando o Whazing pedir a atualização da WuzAPI.
+
+Depois do comando, confira se os containers estão ativos:
+
+```bash
+docker ps -a
+```
+
+Verifique se `wuzapi`, `postgreswuzapi` e `rabbitmqwuzapi` aparecem como ativos. Confira também os logs para ver se a WuzAPI subiu sem erros:
+
+```bash
+docker logs --tail 100 wuzapi
+```
+
+Em seguida, tente conectar a sessão ou gerar um novo QR Code no painel.
+
+Veja também: [Instalação ou atualização do servidor](./README.md#instalação-ou-atualização-do-servidor).
+
+***
+
+## 🩺 2. Verifique os logs do WuzAPI
 
 Os logs mostram os erros registrados pelo serviço. No servidor, execute:
 
@@ -26,7 +58,7 @@ Com os logs abertos, tente criar ou conectar a sessão no painel. Observe a mens
 
 | Mensagem ou sintoma no log | O que verificar |
 |---|---|
-| `failed to dial whatsapp web websocket` ou `i/o timeout` | Conexão de saída do container até o WhatsApp. Siga as etapas 5 a 9. |
+| `failed to dial whatsapp web websocket` ou `i/o timeout` | Conexão de saída do container até o WhatsApp. Siga as etapas 6 a 10. |
 | `connection refused` ou `no such host` | Serviço, endereço configurado ou resolução DNS. Confira as redes Docker e as configurações do painel. |
 | Erros de PostgreSQL ou banco de dados | Estado e logs do container `postgreswuzapi`. |
 | Erros de RabbitMQ ou AMQP | Estado e logs do container `rabbitmqwuzapi`. |
@@ -49,7 +81,7 @@ Veja também: [Acessando os Logs](../../../instalacao-and-vps/acessando_logs.md)
 
 ***
 
-## 🐳 2. Confira se os containers estão ativos
+## 🐳 3. Confira se os containers estão ativos
 
 Execute:
 
@@ -63,7 +95,7 @@ Não é necessário reiniciar todos os containers como primeiro passo. Primeiro 
 
 ***
 
-## 🌐 3. Confira as redes Docker
+## 🌐 4. Confira as redes Docker
 
 Veja em quais redes o container `wuzapi` está conectado:
 
@@ -73,13 +105,13 @@ docker inspect -f '{{range $name,$net := .NetworkSettings.Networks}}{{$name}}: {
 
 O container pode aparecer em mais de uma rede. Ter várias redes não garante, por si só, que a comunicação entre os containers ou o acesso à internet estejam funcionando.
 
-> ⚠️ **Não conecte automaticamente o WuzAPI à rede padrão `bridge`.** Adicionar outra rede pode alterar a rota de saída usada pelo container. Primeiro confira a rota na etapa 6.
+> ⚠️ **Não conecte automaticamente o WuzAPI à rede padrão `bridge`.** Adicionar outra rede pode alterar a rota de saída usada pelo container. Primeiro confira a rota na etapa 7.
 >
 > Se o Whazing e o WuzAPI precisarem se comunicar diretamente por nomes de container, eles devem compartilhar uma rede Docker apropriada. Não use `docker network connect bridge wuzapi` sem antes verificar a configuração da instalação.
 
 ***
 
-## 🔥 4. Confira o UFW sem desativar o firewall
+## 🔥 5. Confira o UFW sem desativar o firewall
 
 Verifique o estado e as políticas do UFW:
 
@@ -101,7 +133,7 @@ Veja também: [Como verificar e reiniciar o Firewall (UFW) no Linux](../../../so
 
 ***
 
-## 📡 5. Teste a conexão da WuzAPI no próprio servidor
+## 📡 6. Teste a conexão da WuzAPI no próprio servidor
 
 Se a instalação disponibiliza a API na porta `8080` do host, teste:
 
@@ -109,7 +141,7 @@ Se a instalação disponibiliza a API na porta `8080` do host, teste:
 curl -i --max-time 5 http://127.0.0.1:8080
 ```
 
-Qualquer resposta HTTP — inclusive uma mensagem de erro HTTP — indica que há um serviço respondendo nessa porta. Se o comando retornar conexão recusada ou timeout, confira o estado do container e os logs da etapa 1.
+Qualquer resposta HTTP — inclusive uma mensagem de erro HTTP — indica que há um serviço respondendo nessa porta. Se o comando retornar conexão recusada ou timeout, confira o estado do container e os logs da etapa 2.
 
 Confira também se a URL e o Admin Token cadastrados no painel em **SaaS → Canais** correspondem aos valores exibidos na instalação. Por exemplo:
 
@@ -121,7 +153,7 @@ Use a URL apropriada para a sua instalação; não copie o exemplo se o seu ende
 
 ***
 
-## 🔌 6. Compare a conexão HTTPS do servidor e do container
+## 🔌 7. Compare a conexão HTTPS do servidor e do container
 
 Um `ping` funcionando no servidor não comprova que o container consegue abrir uma conexão HTTPS. O teste a seguir compara a conexão TCP/HTTPS do host com a do container.
 
@@ -160,7 +192,7 @@ docker run --rm --network container:wuzapi curlimages/curl:latest \
 
 ***
 
-## 🧭 7. Identifique a rota de saída do container
+## 🧭 8. Identifique a rota de saída do container
 
 Use um container auxiliar para consultar a rota de rede do `wuzapi`:
 
@@ -187,7 +219,7 @@ Neste servidor, a interface de saída para a internet era `eth0`. Em outra insta
 
 ***
 
-## 🧱 8. Confira se existe NAT para a rede usada pelo container
+## 🧱 9. Confira se existe NAT para a rede usada pelo container
 
 No host, execute:
 
@@ -203,7 +235,7 @@ A ausência dessa regra pode permitir que o pacote saia com um endereço privado
 
 ***
 
-## 🛠️ 9. Teste a correção de NAT
+## 🛠️ 10. Teste a correção de NAT
 
 > Os valores abaixo correspondem a este servidor: subnet `172.16.0.0/24` e interface externa `eth0`. Em outro servidor, confirme a rota e a subnet antes de usar os valores.
 
@@ -214,7 +246,7 @@ sudo iptables -t nat -I POSTROUTING 1 \
   -s 172.16.0.0/24 -o eth0 -j MASQUERADE
 ```
 
-Repita o teste HTTPS da etapa 6 dentro do container.
+Repita o teste HTTPS da etapa 7 dentro do container.
 
 Se o teste passar depois de adicionar a regra, a causa era a ausência de NAT para a rede Docker usada pelo WuzAPI.
 
@@ -222,7 +254,7 @@ Se o teste passar depois de adicionar a regra, a causa era a ausência de NAT pa
 
 ***
 
-## 💾 10. Torne a regra NAT permanente no UFW
+## 💾 11. Torne a regra NAT permanente no UFW
 
 Faça uma cópia de segurança do arquivo antes de alterá-lo:
 
@@ -262,17 +294,17 @@ sudo iptables -t nat -C POSTROUTING \
   && echo "Regra NAT carregada"
 ```
 
-Depois, repita o teste HTTPS da etapa 6 e confira os logs:
+Depois, repita o teste HTTPS da etapa 7 e confira os logs:
 
 ```bash
 docker logs --tail 100 wuzapi
 ```
 
-> Os valores `172.16.0.0/24` e `eth0` são específicos deste servidor. Se a subnet do container ou a interface externa forem diferentes, ajuste a regra conforme as etapas 7 e 8.
+> Os valores `172.16.0.0/24` e `eth0` são específicos deste servidor. Se a subnet do container ou a interface externa forem diferentes, ajuste a regra conforme as etapas 8 e 9.
 
 ***
 
-## 🔄 11. Reinicie a WuzAPI após corrigir a rede
+## 🔄 12. Reinicie a WuzAPI após corrigir a rede
 
 Depois de confirmar que o teste de rede do container funciona, reinicie a WuzAPI:
 
@@ -301,7 +333,7 @@ docker restart wuzapi postgreswuzapi rabbitmqwuzapi
 
 ***
 
-## 🧹 12. QR Code aparece, mas a sessão não conecta
+## 🧹 13. QR Code aparece, mas a sessão não conecta
 
 Se o QR Code aparece, mas a leitura não conclui a conexão:
 
@@ -313,7 +345,7 @@ Veja também: [WhatsApp desconecta ou mensagens não chegam](../../../solucao-de
 
 ***
 
-## 🗑️ 13. Último recurso: reinstalação
+## 🗑️ 14. Último recurso: reinstalação
 
 Se os testes de rede funcionarem, os containers estiverem ativos e os logs ainda indicarem falha, considere reinstalar a WuzAPI. Siga o procedimento em [Desinstalar WUZAPI](./#desinstalar-wuzapi).
 
@@ -325,6 +357,7 @@ Se os testes de rede funcionarem, os containers estiverem ativos e os logs ainda
 
 | Sintoma | Causa provável | O que fazer |
 |---|---|---|
+| Não conecta ou não lê o QR Code com frequência | WuzAPI desatualizada | Atualize com `curl -sSL wuzapi.whazing.com.br \| sudo bash` e tente novamente. |
 | `i/o timeout` ao conectar ao WhatsApp | Saída HTTPS do container ou NAT ausente | Compare o `curl` no host e no container; confira a rota e o NAT. |
 | Host conecta, container dá timeout | Problema na rede de saída do Docker | Verifique `ip route` no container e a regra `MASQUERADE`. |
 | `Network unreachable` no teste IPv6 | Container sem rota IPv6 | Teste a conexão IPv4; não habilite IPv6 sem configurar uma rota válida. |
