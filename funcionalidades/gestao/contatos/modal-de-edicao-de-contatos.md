@@ -53,8 +53,11 @@ Uma faixa no topo mostra **por qual canal** o contato foi cadastrado (ex.: "What
 | **ID do grupo** | Somente leitura | Aparece no lugar do número quando o contato é um **grupo** |
 | **E-mail** | E-mail do cliente | Validado pelo sistema; se o e-mail estiver inválido, o aviso aparece no próprio campo |
 | **Documento** | CPF ou CNPJ | Usado pelos **gateways de cobrança** (Asaas, Mercado Pago etc.). Aceita só números, confere o dígito verificador e **salva apenas os dígitos** |
+| **Data de nascimento** | Data de nascimento do contato | **Opcional**. Campo de data com ícone de bolo. Abre o calendário ou aceita digitação no formato `AAAA-MM-DD`. Data inválida mostra o aviso **“Informe uma data de nascimento real. Use o calendário ou digite no formato AAAA-MM-DD.”** Pode ser limpo pelo **X**; se ficar vazio, o contato é salvo sem data |
 
 > ℹ️ **Grupos:** o campo de número vira o **ID do grupo**, e o sistema mostra um aviso com o código `...@g.us` — é esse código que você usa para enviar mensagens ao grupo pela API.
+
+> 🎂 **Data de nascimento:** o campo aparece na aba **Dados Contato**, logo abaixo de **Documento**, tanto no cadastro novo quanto na edição. Uma data trazida pela [importação de contatos](importarcontatos.md) também aparece aqui quando você edita o contato. Ela é usada, por exemplo, pelos **Avisos de Aniversário**.
 
 > 💡 **Campos que só aparecem quando existem:** **@username** (Telegram/Instagram) e **código do país** ficam visíveis apenas se o contato já tiver esses dados.
 
@@ -125,7 +128,7 @@ Classifique o contato com **rótulos coloridos** (ex.: VIP, Pendente):
 
 ## ℹ️ Aba **Adicionais**
 
-Campos livres para qualquer informação extra do cliente (ex.: "empresa", "cidade", "aniversário"). Cada item tem um **nome** (Descrição) e um **valor** (Informação), e você pode adicionar ou remover quantos quiser.
+Campos livres para qualquer informação extra do cliente (ex.: "empresa", "cidade", "cargo"). Cada item tem um **nome** (Descrição) e um **valor** (Informação), e você pode adicionar ou remover quantos quiser.
 
 A aba também tem:
 
@@ -243,7 +246,7 @@ Aparece apenas quando o contato é um **grupo** e você é **administrador ou su
 
 | Quero... | Onde |
 | --- | --- |
-| Cadastrar/editar nome, telefone, e-mail, documento | **Dados Contato** |
+| Cadastrar/editar nome, telefone, e-mail, documento, data de nascimento | **Dados Contato** |
 | Bloquear bot / integrações / campanhas / avaliação / transcrição | **Dados Contato → Preferências e Automações** |
 | Silenciar os avisos de um contato | **Dados Contato → Notificações da conversa** |
 | Definir o responsável | **Dados Contato → Carteira** |

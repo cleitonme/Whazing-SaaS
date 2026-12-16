@@ -1,155 +1,260 @@
 ---
-description: Como importar contatos usando um arquivo CSV no WHAZING
+description: Como importar contatos usando uma planilha Excel ou CSV no WHAZING
 icon: file-import
 ---
 
 # Importar Contatos
 
-A importação permite cadastrar **vários contatos de uma vez** usando uma planilha no formato `.csv`, em vez de digitar um por um.
+A importação permite cadastrar ou atualizar **vários contatos de uma vez** usando uma planilha do **Excel** (`.xlsx` ou `.xls`) ou um arquivo **CSV**.
 
-> 💡 **Novidade:** agora o telefone é **opcional**. Você pode importar um contato informando **somente o e-mail**, sem preencher número nenhum. É útil para listas de clientes que você atende por e-mail ou que ainda não têm WhatsApp cadastrado.
+O processo agora acontece em **quatro etapas**: você envia a planilha, confere qual coluna corresponde a cada campo do contato, revisa o que será feito antes de confirmar e acompanha o resultado. Assim, você vê o que vai ser importado antes de alterar qualquer cadastro.
+
+> 💡 **Importante:** a importação pode **criar contatos novos** e **atualizar contatos que já existem**. Na etapa de revisão, você escolhe o que fazer com os contatos já cadastrados e precisa confirmar antes de atualizar.
 
 ***
 
-## 🛠️ 1. Baixe e edite o arquivo modelo
-
-O próprio sistema oferece um modelo pronto para você preencher:
+## 🧭 1. Antes de começar
 
 1. Abra **Contatos** no menu lateral.
-2. Clique no botão **Importar / Exportar** e escolha **Importar**.
-3. No rodapé da janela **Importar Contatos**, clique em **Baixar Modelo com Exemplos**.
-4. Abra o arquivo no **Excel**, no **Bloco de Notas**, no **Notepad++** ou no **VS Code** e substitua os exemplos pelos seus contatos.
-
-O modelo traz estas linhas de exemplo (a última demonstra um contato **sem telefone**):
-
-```csv
-nome;numero;email;empresa;aniversario;cargo;cidade;observacoes
-Maria Silva;5551999999999;maria@email.com;ACME Ltda;10/10/1990;Gerente;Florianópolis;Cliente importante
-Ana Lima;;ana@email.com;Consultoria XYZ;05/01/1988;Analista;Curitiba;Contato sem telefone
-```
-
-> ⚠️ **Atenção ao salvar:** use **ponto e vírgula (`;`)** como separador e salve como **CSV codificado em UTF-8**. No Excel, escolha **“CSV (Separado por ponto e vírgula) (*.csv)”**. Se salvar como “CSV UTF-8” e o Excel usar vírgula, a importação pode não reconhecer as colunas.
-
-***
-
-## 🧾 2. Quais colunas preencher
-
-Mantenha os nomes das colunas **exatamente** como no modelo (`nome`, `numero`, `email`). Não traduza, não abreve e não troque a ordem: o sistema usa esses nomes para encontrar cada informação.
-
-| Coluna | Obrigatória? | O que preencher |
-| ------ | ------------ | --------------- |
-| **nome** | Sim | Nome do contato. Se ficar em branco e houver um telefone válido, o sistema usa o próprio número como nome. |
-| **numero** | Não | Telefone do WhatsApp **com o código do país** (ex.: `55` para Brasil). Digite apenas números. |
-| **email** | Sim, quando não há telefone | E-mail do contato. Precisa ser um endereço válido (com `@` e domínio). |
-| **outras colunas** | Não | Qualquer coluna extra (ex.: `empresa`, `cargo`, `cidade`, `observacoes`) é salva como **Informação adicional** do contato. |
-
-### 📞 Regras do telefone
-
-* O número deve ter **pelo menos 10 dígitos**, contando o código do país.
-* Valores muito curtos (como `123`) são tratados como **sem telefone** — nesse caso o e-mail passa a ser obrigatório.
-* Quando há telefone, o sistema **consulta o WhatsApp** para confirmar que o número existe. Se o número não tiver WhatsApp ativo, a linha é descartada.
-* Quando **não há telefone**, essa consulta não acontece: o contato é criado apenas com nome e e-mail.
-
-### ✉️ Regras do e-mail
-
-* O e-mail é validado pelo sistema; endereços incompletos ou inválidos fazem a linha ser descartada.
-* Contatos sem telefone **não recebem mensagens pelo WhatsApp**; eles ficam disponíveis para atendimento por **e-mail** (quando o canal de e-mail estiver configurado).
-
-> 💡 **Dica:** você pode criar quantas colunas personalizadas quiser. Todas as colunas além de `nome`, `numero` e `email` viram **Informações adicionais** — e é lá que elas aparecem no [modal do contato](modal-de-edicao-de-contatos.md).
-
-***
-
-## 🚀 3. Importando o arquivo
-
-1. No menu lateral, abra **Contatos**.
 2. Clique em **Importar / Exportar** e depois em **Importar**.
-3. A janela **Importar Contatos** será aberta. Se quiser relembrar as regras, clique em **📋 Informações sobre Colunas Personalizadas** para abrir o quadro explicativo.
-4. Em **Selecionar arquivo**, escolha o seu `.csv`. O sistema aceita **somente arquivos `.csv`** e avisa se você tentar outro formato.
-5. Se quiser, preencha as opções abaixo (todas são opcionais).
-6. Clique em **Iniciar**.
-7. Aguarde. O sistema avisa que a importação **pode demorar um pouco** e atualiza a lista ao terminar.
-8. Ao final, aparece a mensagem **“Contatos importados com sucesso!”** com a contagem:
-   * **Novos contatos:** quantos cadastros foram criados;
-   * **Atualizados:** quantos contatos que já existiam foram alterados.
+3. A janela **Importar contatos por planilha** será aberta. Ela começa na etapa **Planilha**.
 
-> ℹ️ **Sobre os botões:** **Cancelar** fecha a janela sem importar nada, **Baixar Modelo com Exemplos** baixa a planilha modelo e **Iniciar** envia o arquivo.
+Se uma importação anterior ainda estiver em andamento, a janela abre direto em **Resultado** para você acompanhar o andamento.
+
+> ℹ️ Se quiser ver um exemplo pronto, clique em **Baixar modelo**. Ele baixa uma planilha Excel chamada `modelo-contatos.xlsx`, com uma aba **Modelo** e três exemplos de preenchimento.
 
 ***
 
-## ⚙️ 4. Opções da importação
+## 📄 2. Etapa **Planilha**: envie o arquivo
 
-Essas opções valem para **todos os contatos do arquivo**. Se você deixar uma delas vazia, nada é alterado naquele item.
+1. Em **Selecionar planilha**, escolha o seu arquivo **.xlsx**, **.xls** ou **.csv**.
+2. O sistema lê o arquivo **no seu navegador**. Enquanto isso, aparece o aviso **“Lendo a planilha...”**.
+3. Quando terminar, aparece a mensagem **“Planilha lida: X linha(s) e Y coluna(s).”**
+4. Clique em **Continuar** para ir para a etapa **Colunas**.
+
+Regras do arquivo:
+
+* O sistema lê **somente a primeira aba** da planilha, quando o arquivo é do Excel.
+* A **primeira linha preenchida** deve conter os nomes das colunas.
+* Linhas totalmente em branco são ignoradas.
+* O arquivo precisa ter pelo menos uma linha de dados.
+* O limite é de **5.000 linhas** de dados. Se passar disso, a mensagem pede para dividir o arquivo em partes menores.
+
+Em **Importações recentes**, você vê as últimas importações feitas pela empresa. Cada item mostra a data e a hora, a situação e o resumo (**linhas, criados, atualizados e ignorados**). As situações possíveis são: **Na fila**, **Em andamento**, **Concluída**, **Concluída com pendências**, **Falhou** ou **Rascunho**.
+
+### Erros ao ler a planilha
+
+| Mensagem | O que significa |
+| --- | --- |
+| **A planilha não tem abas** | O arquivo não tem nenhuma aba para ler. |
+| **A planilha está vazia** | Nenhuma célula preenchida foi encontrada. |
+| **A planilha não tem linhas de dados** | Só existe o cabeçalho. Inclua pelo menos um contato. |
+| **Arquivo de planilha inválido** | O arquivo está danificado ou não é uma planilha válida. |
+| **A planilha tem mais de 5.000 linhas. Divida o arquivo.** | O limite de linhas foi ultrapassado. |
+
+> 💡 **Dica:** o modelo baixado já traz as colunas **Nome**, **Telefone**, **E-mail**, **CPF/CNPJ** e **Data de nascimento**, com exemplos de datas nos formatos aceitos.
+
+***
+
+## 🗂️ 3. Etapa **Colunas**: diga o que é cada coluna
+
+Nesta etapa, o sistema mostra os campos do contato e você escolhe **de qual coluna da planilha** vem cada informação. O sistema já tenta adivinhar pelo nome do cabeçalho (por exemplo, `nome`, `telefone`, `email`, `cpf`, `nascimento`), mas você pode trocar a escolha.
+
+| Campo do contato | Para que serve | Dica exibida na tela |
+| --- | --- | --- |
+| **Nome** | Nome do contato. É recomendado mapear. | Sem nome, o telefone vira o nome do contato. |
+| **Telefone** | Número do WhatsApp. | Telefone com **DDI e DDD**. Quando a validação no WhatsApp está ligada, a linha só entra se o número existir no WhatsApp. |
+| **E-mail** | Endereço de e-mail do contato. | Precisa ser um e-mail válido. |
+| **CPF/CNPJ** | Documento do contato. | Documento inválido é ignorado e aparece no relatório. |
+| **Data de nascimento** | Data de nascimento do contato (usada, por exemplo, nos Avisos de Aniversário). | Aceita data do Excel, `DD/MM/AAAA` ou `AAAA-MM-DD`. |
+
+### Quando a linha pode ser importada
+
+Cada linha precisa ter:
+
+* **um telefone válido**; ou
+* **nome e um e-mail válido** (para contatos somente com e-mail, sem telefone).
+
+Se não houver telefone nem e-mail mapeados, ou se houver e-mail sem nome, aparece o aviso: **“Mapeie um telefone ou um e-mail (com nome) para que os contatos possam ser importados.”** O botão **Conferir planilha** fica bloqueado até essa regra ser atendida.
+
+### Formato das datas
+
+Quando a coluna de **Data de nascimento** é mapeada, aparece o campo **Formato das datas**. Ele define a ordem usada quando a data vem com barras ou pontos, como `03/04/1990`:
+
+* **Dia/Mês/Ano** (padrão);
+* **Mês/Dia/Ano**;
+* **Ano-Mês-Dia**.
+
+Datas no formato `AAAA-MM-DD` são reconhecidas direto. Se o dia e o mês puderem ser confundidos, aparece o aviso **“Há datas em que dia e mês podem ser confundidos. Confira o formato escolhido antes de importar.”**
+
+> ⚠️ Confira o formato antes de importar. Por exemplo, `03/04/1990` pode ser 3 de abril ou 4 de março, conforme a configuração escolhida.
+
+### Informações adicionais
+
+As colunas que **não foram usadas** em nenhum dos campos acima e que têm algum dado preenchido aparecem na lista **Informações adicionais**. Elas viram informações extras do contato (como empresa, cargo ou cidade).
+
+* Você pode **renomear** o nome de cada informação no campo **Nome da informação**.
+* Pode **remover** uma informação pelo ícone de lixeira, se não quiser importá-la.
+* Colunas totalmente vazias não entram na lista.
+
+O sistema bloqueia o avanço e mostra um aviso quando:
+
+* **Um nome de informação adicional está vazio** — “Informe um nome”.
+* **Dois campos usam a mesma coluna da planilha** — aparece um aviso com os nomes dos campos repetidos.
+* **Duas informações adicionais têm o mesmo nome** — cada nome só pode ser usado uma vez por contato.
+
+### Validar números no WhatsApp
+
+A opção **Validar números no WhatsApp** vem **ligada** por padrão.
+
+* **Ligada (recomendado):** só entram números que existem no WhatsApp. A consulta deixa a importação mais lenta, porque cada número é verificado.
+* **Desligada:** todos os números são importados sem essa verificação, o que acelera planilhas grandes.
+
+> ⚠️ Com a validação desligada, números que não existem no WhatsApp também são cadastrados. Use essa opção apenas quando tiver certeza de que os números são válidos.
+
+Ainda nesta etapa aparece a **Prévia das primeiras linhas**, que mostra como ficaram as primeiras linhas da planilha com as colunas já organizadas. Quando tudo estiver certo, clique em **Conferir planilha**.
+
+***
+
+## ✅ 4. Etapa **Revisão**: confira o que será feito
+
+O sistema analisa as linhas e mostra um resumo antes de importar:
+
+* **Linhas:** total de linhas analisadas;
+* **Novos:** contatos que serão criados;
+* **Já existem:** contatos que já estão cadastrados;
+* **Com pendência:** linhas com erro ou aviso.
+
+Se nenhuma linha puder ser importada, aparece o aviso **“Nenhuma linha válida para importar. Corrija a planilha e confira de novo.”** e o botão **Importar** fica bloqueado.
+
+### Pendências e relatório
+
+Em **Pendências por linha**, cada problema aparece com o número da linha, a mensagem e a situação. Os itens com ícone de **alerta laranja** são avisos; os com ícone de **erro vermelho** impedem a importação da linha.
+
+Alguns exemplos de mensagens:
+
+| Mensagem | O que aconteceu |
+| --- | --- |
+| **Sem telefone ou e-mail; linha ignorada** | A linha não tem telefone nem e-mail. |
+| **Sem nome e sem telefone; linha ignorada** | Faltou nome e também faltou telefone. |
+| **E-mail inválido e sem telefone para contato** | O e-mail está inválido e não há telefone para o contato entrar. |
+| **E-mail inválido ignorado; o contato entrou pelo telefone** | O telefone foi usado; o e-mail inválido foi deixado de fora. |
+| **CPF/CNPJ inválido ignorado** | O documento foi deixado de fora do cadastro. |
+| **Data de nascimento inválida ignorada** | A data não foi reconhecida e ficou de fora. |
+| **Contato repetido na planilha; esta linha foi ignorada** | O mesmo contato aparece mais de uma vez no arquivo. Só a primeira ocorrência é usada. |
+| **Número não encontrado no WhatsApp** | A validação no WhatsApp está ligada e o número não foi encontrado. |
+
+Clique em **Baixar relatório** para baixar uma planilha Excel com **Linha**, **Situação** e **Problema** de cada pendência. Na tela, a lista mostra até 50 pendências e avisa quando existem mais.
+
+Abaixo aparece a **Prévia dos contatos**, com as primeiras linhas já organizadas e a situação de cada uma.
+
+### O que fazer com contatos que já existem
+
+Escolha uma das opções:
+
+| Opção | O que faz |
+| --- | --- |
+| **Atualizar existentes** (padrão) | Os contatos já cadastrados recebem os dados da planilha. **Campo em branco não apaga** o que já está gravado. |
+| **Pular existentes** | Os contatos já cadastrados não são alterados. Só os novos são criados. |
+
+Ao escolher **Atualizar existentes**, aparece a lista **“Campos que podem ser atualizados”** e você precisa marcar **“Confirmo que quero atualizar os contatos que já existem”**. Sem essa confirmação, o botão **Importar** fica bloqueado.
+
+> ⚠️ A lista de campos que podem ser atualizados não inclui **Telefone** e **E-mail**, que são usados para identificar o contato.
+
+### Aplicar a todos os contatos importados (opcional)
+
+Você pode definir configurações que valem para **todos os contatos desta importação**:
 
 | Opção | Para que serve | Observações |
-| ----- | -------------- | ----------- |
-| 🏷️ **Etiquetas** | Classifica todos os contatos importados com as etiquetas escolhidas. | Pode escolher várias. Em um contato que já existe, as etiquetas escolhidas **substituem** as anteriores. Se a lista estiver vazia, cadastre etiquetas na administração do sistema. |
-| 🧳 **Carteira** | Define o responsável pelos contatos. | Apenas **1** responsável. A lista mostra a foto e se a pessoa está **Online** ou **Offline**. Em contato existente, substitui a carteira anterior. |
-| 📋 **KANBAN compartilhado** | Coloca os contatos em uma etapa do Kanban (CRM). | Apenas **1** etapa. Em contato existente, o contato é movido para a etapa escolhida. A lista mostra os Kanbans disponíveis para você. |
-| 🗂️ **Kanban Pro** | Cria (ou move) o card do contato em um quadro e etapa do Kanban Pro. | Escolha o **quadro** e depois a **etapa**. Aplicado a todos os contatos do arquivo. |
+| --- | --- | --- |
+| 🏷️ **Etiquetas** | Classifica os contatos com as etiquetas escolhidas. | Pode escolher várias. |
+| 🧳 **Carteira** | Define o responsável pelos contatos. | Apenas **1** responsável. |
+| 📋 **KANBAN compartilhado** | Coloca os contatos em uma etapa do Kanban (CRM). | Apenas **1** etapa. |
+| 🗂️ **Kanban Pro** | Coloca os contatos em um quadro e uma etapa do Kanban Pro. | Escolha o **quadro** e depois a **etapa**. |
 
-> 💡 As opções de Carteira e Kanban respeitam o que o seu usuário pode acessar. Se alguma lista aparecer vazia, provavelmente não há opção cadastrada ou liberada para o seu perfil.
+Se deixar uma opção vazia, nada é aplicado naquele item. As listas respeitam o que o seu usuário pode acessar.
 
-***
+> ℹ️ **Precisa de confirmação no backend:** o frontend não mostra se as etiquetas, a carteira ou o Kanban escolhidos **substituem** os valores atuais de um contato que já existe ou se são somados a eles.
 
-## 🔎 5. O que acontece com cada linha
-
-O sistema analisa linha por linha e decide sozinho o que fazer:
-
-| Situação da linha | O que o sistema faz |
-| ----------------- | ------------------- |
-| Tem telefone válido e o número **está no WhatsApp** | Cria o contato ou atualiza o cadastro existente. |
-| Tem telefone, mas o número **não está no WhatsApp** | Descarta a linha. |
-| **Não tem telefone** e tem nome + e-mail válido | Cria o contato **sem número**, usando o e-mail como identificação. |
-| **Não tem telefone** e o e-mail está inválido ou vazio | Descarta a linha. |
-| **Não tem nome** nem telefone válido | Descarta a linha. |
-| Nome em branco, mas com telefone válido | Usa o próprio número como nome do contato. |
-
-### 🔁 Contato que já existe
-
-* **Com telefone:** o sistema procura pelo número (ou pelo identificador LID do WhatsApp). Se encontrar, atualiza nome, e-mail, informações adicionais, etiquetas, carteira e Kanban conforme as opções escolhidas — e conta como **Atualizado**.
-* **Sem telefone:** a busca é feita **somente entre contatos que também estão sem telefone**, usando o e-mail. Ou seja, uma linha só com e-mail **não altera** um contato que já tem telefone, mesmo que o e-mail seja o mesmo — nesse caso é criado um novo cadastro.
-* As **Informações adicionais** do contato encontrado são **substituídas** pelas colunas da planilha.
-* Se você não escolher etiquetas, carteira ou Kanban, esses dados do contato existente **permanecem como estavam**.
-
-> ⚠️ **Importante:** a tela mostra apenas a contagem final. Ela **não detalha** o motivo de cada linha descartada. Se o número de “Novos contatos” for menor do que o esperado, confira telefones sem WhatsApp, e-mails inválidos e nomes vazios.
+Quando estiver tudo certo, clique em **Importar**. Para mudar algo nas colunas, use **Voltar às colunas**.
 
 ***
 
-## ⚠️ 6. Erros comuns e como evitar
+## ⏳ 5. Importação em segundo plano
 
-| Mensagem / problema | Causa provável | Como resolver |
-| ------------------- | -------------- | ------------- |
-| **“Nenhum arquivo selecionado!”** | Você clicou em **Iniciar** sem escolher o arquivo. | Selecione o `.csv` no campo de upload. |
-| **“O arquivo deve estar no formato CSV!”** | O arquivo tem outra extensão (`.xlsx`, `.txt` etc.). | Salve novamente como **CSV**. |
-| **“O arquivo CSV deve conter a coluna ‘nome’ e pelo menos uma das colunas ‘numero’ ou ‘email’”** | O cabeçalho está incompleto ou com outro nome. | Use exatamente `nome` e `numero` e/ou `email` na primeira linha. |
-| **“Arquivo CSV deve conter pelo menos o cabeçalho e uma linha de dados”** | O arquivo está vazio ou só tem o cabeçalho. | Inclua ao menos um contato. |
-| Nomes com acentos “estranhos” | Arquivo salvo em outra codificação. | Salve em **UTF-8**. |
-| Todas as colunas caem em uma só | Separador diferente de ponto e vírgula. | Use `;` e salve como CSV separado por ponto e vírgula. |
-| Nenhum contato importado | Telefones sem WhatsApp, e-mails inválidos ou nomes vazios. | Revise a planilha e tente novamente. |
+Depois de clicar em **Importar**, a importação é enviada em blocos e processada pelo servidor. Durante o envio, aparece a mensagem:
 
-> ⚠️ Revise a planilha antes de enviar: a importação **altera contatos existentes** e substitui as informações adicionais deles.
+**“Importando em segundo plano. Você pode fechar esta janela; a importação continua.”**
+
+A tela mostra uma barra de progresso, o contador **“X de Y”** e, quando disponível, quantos contatos já foram criados, atualizados e ignorados.
+
+Se fechar e abrir a janela de novo enquanto a importação está em andamento, ela retorna para a etapa **Resultado** e continua acompanhando o mesmo processamento.
+
+### Planilha já importada
+
+Se o sistema reconhecer que **o mesmo arquivo** já foi importado recentemente, aparece a janela **Planilha já importada** com a data e as contagens da importação anterior. Escolha:
+
+* **Cancelar** — não importa de novo;
+* **Importar mesmo assim** — continua com a nova importação.
+
+### Se ocorrer um erro
+
+Na etapa **Resultado**, aparece a mensagem de erro e, quando possível, o botão **Tentar de novo**. O aviso explica: **“Os blocos já confirmados foram importados. Tentar de novo retoma do primeiro bloco não confirmado.”** Ou seja, o que já foi importado não é refeito.
+
+***
+
+## 📊 6. Etapa **Resultado**: veja o que aconteceu
+
+Ao terminar, a tela mostra quatro contadores:
+
+* **Criados:** contatos novos cadastrados;
+* **Atualizados:** contatos existentes que receberam os dados da planilha;
+* **Ignorados:** linhas que não foram importadas;
+* **Com pendência:** linhas com erro ou aviso.
+
+Também aparece o aviso **“Os contatos importados já aparecem na lista.”** A lista de contatos é atualizada quando há contatos criados ou atualizados.
+
+As pendências continuam disponíveis, com **Baixar relatório**, e uma notificação confirma o fim da importação com a contagem de criados e atualizados.
+
+Para terminar, use:
+
+* **Tentar de novo** — aparece quando houve erro e ainda dá para continuar do primeiro bloco não confirmado;
+* **Importar outra planilha** — limpa os dados da tela e volta para a etapa **Planilha**.
+
+***
+
+## 🔎 O que ainda precisa ser confirmado no backend
+
+O frontend não mostra estas regras; confirme no backend antes de publicar como definitivo:
+
+* **Como um contato existente é identificado:** se a busca é feita pelo telefone, pelo identificador LID do WhatsApp, pelo e-mail, ou por uma combinação deles.
+* **Contatos somente com e-mail:** se a busca considera apenas contatos sem telefone, como dizia a documentação anterior.
+* **Regra de atualização:** quais campos exatamente são sobrescritos, como as **Informações adicionais** são tratadas no contato existente e se campos em branco preservam o valor atual em todos os casos.
+* **Etiquetas, carteira e Kanban:** se os valores escolhidos substituem os atuais ou são adicionados.
+* **Limite de tamanho do arquivo:** o frontend não exibe um limite em MB.
+* **Funcionamento do segundo plano:** tempo de retenção dos dados, comportamento ao fechar o navegador e regras de retomada no servidor.
 
 ***
 
 ## ❓ Perguntas frequentes
 
 **Posso importar um contato só com e-mail, sem telefone?**
-Sim. Basta preencher `nome` e `email` e deixar `numero` vazio. O contato é criado sem número.
+Sim. Mapeie **Nome** e **E-mail** e deixe a coluna de telefone sem mapear ou vazia nas linhas. Cada linha somente com e-mail precisa de nome e de um e-mail válido.
 
 **Preciso colocar o código do país no telefone?**
-Sim, quando houver telefone. Inclua o DDI (ex.: `55` para Brasil) e digite apenas números.
+Sim. Informe o telefone com **DDI e DDD** (por exemplo, `55` para Brasil) e use apenas números.
 
-**O contato sem telefone pode receber mensagens no WhatsApp?**
-Não. Ele fica cadastrado para consulta e para atendimento por e-mail. Se depois você adicionar um número no [modal do contato](modal-de-edicao-de-contatos.md), ele passa a poder ser atendido pelo WhatsApp.
+**Posso importar uma planilha do Excel (`.xlsx`)?**
+Sim. O sistema aceita **.xlsx**, **.xls** e **.csv**. Ele lê a primeira aba do arquivo.
 
-**Posso importar planilha do Excel (`.xlsx`)?**
-Não. O sistema aceita apenas `.csv`. No Excel, use **Salvar como → CSV (Separado por ponto e vírgula)**.
+**Posso importar mais de uma aba?**
+Não. Somente a primeira aba é lida.
 
 **As etiquetas antigas do contato são mantidas?**
-Se você escolher etiquetas na importação, elas **substituem** as atuais. Se não escolher nenhuma, as etiquetas existentes continuam iguais.
+O frontend não confirma essa regra para a nova importação. Confirme no backend antes de usar etiquetas em contatos que já existem.
 
-**E se eu não escolher carteira nem Kanban?**
-Nada muda nesses campos para os contatos que já existem.
+**O que acontece com uma linha repetida dentro da mesma planilha?**
+Só a primeira ocorrência é usada. As repetições aparecem como **“Contato repetido na planilha; esta linha foi ignorada”**.
 
 **A importação apaga contatos?**
 Não. Ela só cria e atualiza. Para excluir, use as ações da [lista de contatos](lista-de-contatos.md).
@@ -162,13 +267,17 @@ Quem tem acesso à tela de Contatos. Em empresas com a tela restrita por configu
 ## ✅ Resumo rápido
 
 | Quero... | Onde |
-| -------- | ---- |
-| Baixar a planilha pronta | **Importar Contatos → Baixar Modelo com Exemplos** |
-| Importar só com e-mail | Preencher `nome` e `email`; deixar `numero` vazio |
-| Classificar todos de uma vez | **Etiquetas** |
-| Definir o responsável | **Carteira** (1 responsável) |
-| Colocar no funil de vendas | **KANBAN compartilhado** ou **Kanban Pro** |
-| Ver o resultado | Notificação **Novos contatos / Atualizados** |
+| --- | --- |
+| Baixar uma planilha de exemplo | **Importar → Planilha → Baixar modelo** |
+| Importar um arquivo | **Importar → Planilha → Selecionar planilha** |
+| Escolher de qual coluna vem cada campo | **Colunas** |
+| Criar informações extras | **Colunas → Informações adicionais** |
+| Conferir antes de importar | **Colunas → Conferir planilha** |
+| Evitar números sem WhatsApp | **Colunas → Validar números no WhatsApp** (ligado) |
+| Escolher o que fazer com contatos existentes | **Revisão → Atualizar existentes** ou **Pular existentes** |
+| Classificar todos de uma vez | **Revisão → Aplicar a todos os contatos importados** |
+| Baixar os problemas encontrados | **Revisão** ou **Resultado** → **Baixar relatório** |
+| Acompanhar a importação | **Resultado** (a janela pode ser fechada e reaberta) |
 | Ver os contatos importados | [Lista de Contatos](lista-de-contatos.md) |
 
 > 💬 Em caso de dúvidas, consulte nossa documentação oficial ou fale com o atendimento oficial: [whazing.com.br/#contact](https://www.whazing.com.br/#contact) · WhatsApp/telefone: [+55 48 3197-0877](https://wa.me/554831970877) ou [+55 48 3197-0599](https://wa.me/554831970599) — segunda a sexta-feira, das 09h às 17h (horário de Brasília – BRT).

@@ -81,10 +81,10 @@ O botão **Importar / Exportar** reúne as rotinas de entrada e saída de contat
 | **Sincronizar Contatos** | Lê a agenda de um WhatsApp conectado e traz os contatos para o sistema. Permite escolher o canal e já aplicar etiquetas, carteira, Kanban ou Kanban Pro. | Administradores |
 | **Sincronizar Grupos** | Atualiza a lista de grupos dos canais de WhatsApp. Pede confirmação antes de começar e pode demorar. | Administradores |
 | **Importar do Grupo** | Importa os participantes de um grupo. Escolha o canal, o grupo e, se quiser, etiquetas, carteira, Kanban e Kanban Pro. Ao final, mostra novos contatos, atualizados e erros. | Administradores |
-| **Importar** | Abre a importação por planilha CSV. Veja o passo a passo em [Importar Contatos](importarcontatos.md). | Quem tem acesso à tela |
+| **Importar** | Abre a importação por planilha (Excel ou CSV), em etapas. Veja o passo a passo em [Importar Contatos](importarcontatos.md). | Quem tem acesso à tela |
 | **Exportar** | Gera uma planilha `.xlsx` com os contatos **conforme os filtros atuais** e baixa o arquivo. | Administradores |
 
-> 💡 A importação por planilha é o único caminho para cadastrar um contato **somente com e-mail**, sem telefone.
+> 💡 A [importação por planilha](importarcontatos.md) é o único caminho para cadastrar um contato **somente com e-mail**, sem telefone.
 
 ***
 
