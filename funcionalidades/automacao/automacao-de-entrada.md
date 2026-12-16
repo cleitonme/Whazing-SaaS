@@ -38,6 +38,8 @@ Os principais campos são:
 * Condições
 * Ações
 
+As condições são adicionadas uma a uma: clique em **Adicionar condição**, escolha o tipo e preencha o valor. Para remover uma condição, use a lixeira ao lado dela. A regra precisa ter **pelo menos uma condição** para ser salva.
+
 <figure><img src="../../.gitbook/assets/novaautomacao.png" alt=""><figcaption></figcaption></figure>
 
 ***
@@ -285,6 +287,27 @@ Essa condição é útil para criar um tratamento especial para novos leads.
 
 ***
 
+## 👥 Grupo
+
+A condição **Grupo** permite criar uma regra para um grupo específico de WhatsApp.
+
+Escolha o grupo na lista, que mostra os grupos cadastrados e permite buscar pelo nome.
+
+#### ⚠️ Importante
+
+* A regra passa a valer **somente para aquele grupo** e deixa de valer em conversas individuais.
+* O chatbot escolhido também precisa estar liberado para atender esse grupo. Veja [Atendimento em grupos](chatbotinterno-1/README.md#atendimento-em-grupos).
+
+#### Exemplo
+
+**Grupo:** Clientes VIP
+
+**Então:**
+
+→ Executar chatbot **Recepção VIP**
+
+***
+
 ## 🔀 Combinar várias condições
 
 Uma das principais vantagens da nova Automação de Entrada é poder **combinar várias condições**.
@@ -343,19 +366,49 @@ Exemplo:
 
 ***
 
+#### 💼 Direcionar para a carteira do contato
+
+Marque **Direcionar para a carteira do contato** para que o atendimento vá primeiro para o atendente que já é responsável por aquele contato na carteira.
+
+Como funciona:
+
+* **Contato com carteira:** o atendimento abre diretamente com o atendente responsável pelo contato.
+* **Contato sem carteira:** o atendimento fica na fila escolhida em **Enviar para uma fila**.
+
+Por isso, ao marcar **Direcionar para a carteira do contato**, a opção **Enviar para uma fila** também é marcada e a fila passa a ser obrigatória: ela é o destino de quem não tem carteira. O sistema não deixa salvar sem escolher essa fila.
+
+> ⚠️ **Carteira e chatbot não podem ser usados juntos.** Ao marcar a carteira, a opção **Executar chatbot** fica desativada e aparece o aviso: _"Não é possível usar chatbot junto com a carteira. Para rotear pela carteira dentro de um fluxo, use o destino ‘Carteira do contato’ numa condição do chatbot."_
+
+A ação aparece no resumo como **Carteira do contato (sem carteira: vai para a fila)** e também na coluna **Ação** da lista de automações.
+
+***
+
+#### ⚠️ Fila com integração ativa
+
+Algumas filas têm uma **integração ativa** (por exemplo, um atendimento automatizado ligado à fila). Quando você escolhe uma dessas filas:
+
+* a lista de filas mostra o nome da integração ao lado da fila;
+* aparece um aviso de que a fila possui a integração ativa e que o atendimento será processado por ela;
+* a opção **Executar chatbot** fica desativada, pois o chatbot não pode ser executado junto com essa fila.
+
+A lista de automações mostra um selo **Integração ativa** com o nome da integração.
+
+***
+
 ## 🧩 É possível utilizar fila e chatbot juntos
 
-Você pode configurar as duas ações na mesma automação.
+Você pode configurar as duas ações na mesma automação, desde que a fila escolhida **não tenha integração ativa**.
 
 Por exemplo:
 
 **Então:**
 
 → Fila: **Vendas**
-
 → Chatbot: **Qualificação de Leads**
 
 Dessa forma, o Ticket pode ser direcionado para a equipe correta e também iniciar automaticamente o chatbot configurado.
+
+> ⚠️ **Exceções:** não é possível combinar **fila com integração ativa** e chatbot, nem **carteira do contato** e chatbot. Nesses casos, a opção de chatbot fica desativada.
 
 ***
 
@@ -383,21 +436,27 @@ Por exemplo:
 
 🆕 Novo contato
 
+👥 Grupo: —
+
 **Então**
+
+→ Carteira do contato (sem carteira: vai para a fila)
 
 → Fila: —
 
 → Chatbot: —
 
-Esse resumo facilita a conferência da regra antes de salvá-la.
+Esse resumo facilita a conferência da regra antes de salvá-la. Se a fila tiver integração ativa, o aviso correspondente também aparece no resumo.
 
 ***
 
-## 🔢 Prioridade
+## 🔢 Prioridade e ordem das regras
 
-As automações possuem o campo **Prioridade**.
+Quando um novo Ticket entra, a regra de Automação de Entrada **mais específica que corresponder** é executada primeiro.
 
-Ele permite organizar a ordem de importância das regras quando existem várias automações de entrada configuradas.
+O campo **Prioridade** serve como **desempate quando duas regras têm a mesma especificidade**: a de **maior prioridade vence**.
+
+Se nenhuma regra corresponder, o sistema usa a **configuração padrão do canal**. Para revisar essa configuração, acesse [Canais e configurações](../../canais-disponiveis/tela-de-canais-e-configuracoes.md).
 
 > 💡 Quando você possui muitas automações, recomendamos utilizar prioridades organizadas e nomes claros para facilitar a manutenção.
 
@@ -517,6 +576,40 @@ Assim, somente novos contatos provenientes de anúncios e que chegaram pelo What
 
 ***
 
+### Exemplo 7 — Cliente recorrente vai para o vendedor da carteira
+
+**Condição:**
+
+🏷️ Etiqueta: **Cliente**
+
+**Então:**
+
+→ Carteira do contato
+
+→ Fila: **Atendimento Geral** (para contatos sem carteira)
+
+Resultado:
+
+Se o contato já tem vendedor na carteira, o atendimento abre direto com ele. Se não tem, fica na fila **Atendimento Geral**.
+
+***
+
+### Exemplo 8 — Regra para um grupo específico
+
+**Condição:**
+
+👥 Grupo: **Clientes VIP**
+
+**Então:**
+
+→ Chatbot: **Recepção VIP**
+
+Resultado:
+
+As mensagens desse grupo passam por essa regra. O chatbot precisa estar liberado para atender o grupo. Em conversas individuais, a regra não vale.
+
+***
+
 ## ⚠️ Substituição dos módulos antigos
 
 A partir da **versão 3.0**, a nova **Automação de Entrada** substitui funcionalidades que anteriormente estavam separadas.
@@ -537,6 +630,7 @@ A nova Automação de Entrada reúne essas possibilidades em uma única ferramen
 * Kanban Pro;
 * Canal;
 * Novo contato;
+* Grupo;
 * Palavra-chave.
 
 #### ⚠️ Antes de atualizar
@@ -569,6 +663,10 @@ Você pode identificar:
 
 → Canal
 
+**É uma conversa de grupo?**
+
+→ Grupo
+
 **O que ele escreveu?**
 
 → Palavra-chave
@@ -578,6 +676,8 @@ E então decidir:
 → **Qual fila deve atender?**
 
 → **Qual chatbot deve executar?**
+
+→ **O atendimento deve ir para a carteira do contato?**
 
 Isso transforma a entrada de novos Tickets em um processo automático e personalizado.
 
@@ -608,6 +708,10 @@ Configure:
 e/ou
 
 **Executar chatbot**
+
+ou
+
+**Direcionar para a carteira do contato**
 
 ↓
 

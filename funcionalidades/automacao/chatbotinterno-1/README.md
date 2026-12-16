@@ -12,9 +12,12 @@ O **ChatFlow** é o editor visual de chatbot do Whazing. Com ele você monta **f
 2. [A interface do editor](./#a-interface-do-editor)
 3. [Criando um fluxo — passo a passo](./#criando-um-fluxo--passo-a-passo)
 4. [Tipos de blocos (interações)](./#tipos-de-blocos-interações)
+   * [Atualizar contato](./#atualizar-contato)
+   * [Encaminhar para chat externo](./#encaminhar-para-chat-externo)
 5. [Ordem das Interações](./#ordem-das-interações)
 6. [Configuração de Condições](./#configuração-de-condições)
    * [Sem resposta (inatividade)](./#sem-resposta-inatividade)
+   * [Carteira do contato no destino](./#carteira-do-contato-no-destino)
 7. [Conexões entre etapas](./#conexões-entre-etapas)
 8. [Configurações do bot](./#configurações-do-bot)
    * [Ausência de resposta](./#ausência-de-resposta)
@@ -77,7 +80,7 @@ Contém um campo de **busca** e os blocos organizados por categoria:
 
 * **💬 Mensagens** — texto, arquivos, figurinhas, contato, botões, listas, carrosséis, PIX, localização.
 * **🧮 Lógica** — delay e forçar execução de condições.
-* **🎯 Atendimento** — tag, CRM/Kanban, Kanban Pro, follow-up, anotação interna 🆕, atualizar contato 🆕, limpar variáveis 🆕 e consultar faturas (Cobranças) 🆕.
+* **🎯 Atendimento** — tag, CRM/Kanban, Kanban Pro, follow-up, encaminhar para chat externo, anotação interna, atualizar contato, limpar variáveis e consultar faturas (Cobranças).
 * **🔌 Integrações** — HTTP Request.
 
 Para usar: **clique** no bloco (cria uma nova etapa com ele) ou **arraste** para o canvas.
@@ -311,6 +314,52 @@ O fluxo salva automaticamente. Use o botão **Testar** para simular a conversa a
 * Adiciona o cliente a um **follow-up (funil)** ou o **remove** (opção "Remover cliente Follow-up").
 * Requer funis de follow-up cadastrados no sistema.
 
+#### 🌐 Encaminhar para chat externo
+
+* Envia ao cliente um **link para continuar a conversa pelo navegador**, reduzindo o consumo de mensagens da **API Oficial**.
+* Funciona **apenas nos canais WABA e Hub WhatsApp**. Nos outros canais o cliente não é afetado e o fluxo continua normalmente.
+* Ao adicionar o bloco, a opção **Enviar o link do chat externo** vem ligada.
+* **Mensagem enviada ao cliente** — opcional, até **1.024 caracteres**. Em branco, usa o texto de **Configurações → Atendimento**.
+* **Texto do botão** — opcional, até **20 caracteres**. Em branco, usa o texto de **Configurações → Atendimento**.
+* O editor mostra uma **prévia** de como o cliente vai receber a mensagem e o botão.
+* Enquanto o chat externo estiver **ativo ou pendente**, as listas e os botões seguintes vão para o navegador, e não pelo WhatsApp. O fluxo aguarda a resposta do cliente no chat externo.
+
+**Se o cliente continuar escrevendo pelo WhatsApp:**
+
+* **Enviar o link novamente** — reenvia o link.
+* **Enviar o link no máximo uma vez** — não fica reenviando sempre.
+* **Enviar até X vezes e depois encaminhar para um atendente** — escolha de **1 a 10** (padrão **3**) e, se quiser, a **fila do atendente**. Em branco, mantém a fila atual.
+* **Enviar até X vezes e voltar automaticamente para o WhatsApp** — também usa o valor de **1 a 10** (padrão **3**).
+* **Continuar o fluxo atual** — segue o fluxo sem reenviar o link.
+
+**Depois de enviar o link:**
+
+* **Continuar o fluxo**;
+* **Transferir para uma fila (atendente)** — a fila é opcional; em branco, mantém a atual;
+* **Encerrar o fluxo**.
+
+**Opções avançadas:**
+
+* **Intervalo mínimo entre reenvios (minutos)** — de **1 a 1.440**, padrão **5**.
+* **Pedir senha ao abrir o link** — usar a configuração geral, pedir senha ou não pedir.
+* **Mensagens pelo WhatsApp enquanto o cliente usa o chat externo** — responder normalmente, ignorar (o atendente ainda vê a mensagem) ou responder com uma mensagem curta e o link. A mensagem curta pode ser personalizada.
+* **Etiqueta ao enviar o link** — opcional.
+* **Etiqueta se o cliente insistir no WhatsApp** — opcional.
+* **Registrar observação no histórico** — liga ou desliga o registro da ação no atendimento.
+
+**Exemplo:** uma loja usa a API Oficial e quer reduzir o gasto de mensagens no menu de qualificação. O fluxo envia o link do chat externo na abertura; se o cliente continuar no WhatsApp, o bot reenvia o link até 3 vezes e depois passa para a fila **Atendimento**.
+
+**Como configurar:**
+
+1. No fluxo, adicione o bloco **Encaminhar para chat externo** na etapa desejada.
+2. Deixe a opção **Enviar o link do chat externo** ligada.
+3. Preencha a mensagem e o texto do botão ou deixe em branco para usar os textos gerais.
+4. Escolha o que fazer se o cliente insistir no WhatsApp e depois de enviar o link.
+5. Ajuste as opções avançadas, se precisar.
+6. Salve o fluxo e teste no **Simulador**.
+
+> 💡 Para entender o chat externo também no atendimento manual, veja [Chat externo por link](../../../canais-disponiveis/api-oficial/chat-externo-por-link.md).
+
 #### 🗒️ Adicionar anotação interna 🆕
 
 * Cria uma **anotação interna no atendimento** automaticamente quando o fluxo passa por este bloco.
@@ -323,16 +372,27 @@ O fluxo salva automaticamente. Use o botão **Testar** para simular a conversa a
 
 #### ✏️ Atualizar contato 🆕
 
-* Altera o **nome** e/ou o **e-mail do contato** do atendimento direto pelo fluxo, sem precisar editar a ficha na mão.
+* Altera o **nome**, o **e-mail** e a **data de nascimento** do contato do atendimento direto pelo fluxo, sem precisar editar a ficha na mão.
 * Campos:
   * **Nome do contato** — até 255 caracteres; aceita texto e variáveis.
   * **E-mail do contato** — até 255 caracteres; aceita texto e variáveis.
+  * **Data de nascimento** — opcional; aceita `AAAA-MM-DD` ou `DD/MM/AAAA` e variáveis. Datas em branco são ignoradas. O padrão brasileiro `DD/MM/AAAA` é convertido automaticamente.
 * Cada campo tem o botão **`{}`** para inserir variáveis do sistema ou as variáveis já salvas no fluxo.
-* **Campo em branco é ignorado** — se você preencher só o e-mail, o nome do contato continua como estava (e vice-versa).
-* O e-mail digitado é **validado no editor**: um texto sem formato de e-mail mostra _"Informe um e-mail válido ou use uma variável."_. Quando o valor é uma variável (`{{...}}`), essa checagem de formato não é aplicada no editor.
-* **Não envia mensagem** ao cliente.
+* **Campo em branco é ignorado** — se você preencher só o e-mail, o nome e a data continuam como estavam (e assim por diante).
+* O **e-mail digitado** é validado no editor: um texto sem formato de e-mail mostra _"Informe um e-mail válido ou use uma variável."_. Quando o valor é uma variável (`{{...}}`), essa checagem de formato não é aplicada no editor.
+* A **data digitada** também é validada no editor: uma data inexistente ou em formato não reconhecido mostra _"Informe uma data real (AAAA-MM-DD ou DD/MM/AAAA) ou use uma variável."_. Quando o valor é uma variável (`{{...}}`), essa checagem não é aplicada no editor.
+* **Mensagens de aviso opcionais:**
+  * **Mensagem se a data for inválida** — enviada ao contato quando a data não for válida. Aceita variáveis.
+  * **Mensagem se o e-mail for inválido** — enviada ao contato quando o e-mail não for válido. Aceita variáveis.
+  * No **Simulador**, é enviada no máximo uma mensagem de aviso. Se a data e o e-mail estiverem inválidos, a mensagem de data tem prioridade.
+* **Duas saídas fixas no canvas:**
+  * **✅ Contato atualizado** — quando os dados foram atualizados com sucesso (data de nascimento e e-mail válidos).
+  * **⚠️ Não atualizou (data ou e-mail inválido)** — quando algum dado foi recusado: data de nascimento inexistente, formato de data não reconhecido ou e-mail inválido.
+  * O fluxo escolhe uma das duas saídas na hora, **sem esperar uma nova resposta do cliente**. Em fluxos antigos, sem essas saídas, o bloco mantém o comportamento anterior.
+* O bloco **pode enviar as mensagens de aviso** configuradas. Sem texto de aviso configurado, não envia mensagem ao cliente.
+* A data de nascimento também fica visível na ficha do contato. Veja [Modal de edição de contatos](../../gestao/contatos/modal-de-edicao-de-contatos.md).
 
-> 💡 No **Simulador**, o histórico mostra o que foi atualizado e o que foi ignorado (ex.: e-mail inválido ou nome com mais de 255 caracteres).
+> 💡 No **Simulador**, o histórico mostra o que foi atualizado e o que foi ignorado (ex.: e-mail inválido, data de nascimento inválida ou nome com mais de 255 caracteres).
 
 #### 🧹 Limpar variáveis 🆕
 
@@ -505,6 +565,7 @@ Ao atender uma condição, o bot executa a ação escolhida em **"Rotear para"**
 | **Fila**           | Transfere o atendimento para a **fila** selecionada. A partir daí o ticket **sai do bot** e as condições/configurações do fluxo não têm mais efeito. Permite definir uma **mensagem de transferência**. |
 | **Usuário**        | Transfere para um **usuário** específico. O ticket sai do bot (se estiver sem fila, continua sem fila). Permite definir uma **mensagem de transferência**.                                              |
 | **Fila + Usuário** | Transfere para a **fila e o usuário** escolhidos ao mesmo tempo. Permite definir uma **mensagem de transferência**.                                                                                     |
+| **Carteira do contato** | Envia a conversa para o **atendente responsável pelo contato na carteira**. Se o contato não tiver carteira, vai para o destino escolhido na condição.                                             |
 | **Fechar Ticket**  | **Finaliza automaticamente** o atendimento. Permite definir uma **mensagem de encerramento**.                                                                                                           |
 | **Fazer Nada**     | Não faz nada. Ideal combinado com "Qualquer resposta" por último para o bot **não repetir** a mensagem de "não entendi" — mas lembre-se de deixá-la por último.                                         |
 | **Fluxo**          | Transfere para **outro fluxo de chatbot** (ideal para dividir fluxos grandes e facilitar a manutenção).                                                                                                 |
@@ -513,7 +574,20 @@ Ao atender uma condição, o bot executa a ação escolhida em **"Rotear para"**
 
 > 💡 **Automação na fila:** se a fila de destino tiver uma **automação vinculada** (veja [Automações](./#automações-integrações)), o badge da integração aparece ao lado da condição, e a automação é **executada automaticamente** quando o atendimento é transferido para essa fila.
 
-> 💡 **Condição "Sem resposta":** quando o tipo da condição é **"Sem resposta"** (inatividade), as opções **"Etapa"** e **"Fazer Nada"** não aparecem em "Rotear para" — apenas **Fila**, **Usuário**, **Fila + Usuário**, **Fechar Ticket** e **Fluxo**. Ao escolher **Fluxo**, informe o **"Fluxo de destino"**: quando o cliente ficar o tempo configurado sem responder, o bot **transfere a conversa para o fluxo escolhido**, que passa a conduzir o atendimento a partir dali.
+> 💡 **Condição "Sem resposta":** quando o tipo da condição é **"Sem resposta"** (inatividade), as opções **"Etapa"** e **"Fazer Nada"** não aparecem em "Rotear para" — apenas **Fila**, **Usuário**, **Fila + Usuário**, **Carteira do contato**, **Fechar Ticket** e **Fluxo**. Ao escolher **Fluxo**, informe o **"Fluxo de destino"**: quando o cliente ficar o tempo configurado sem responder, o bot **transfere a conversa para o fluxo escolhido**, que passa a conduzir o atendimento a partir dali.
+
+#### 💼 Carteira do contato no destino
+
+A ação **Carteira do contato** envia a conversa para o **atendente que já é responsável por aquele contato na carteira**. Nem todo contato tem carteira, por isso é preciso definir um destino alternativo.
+
+Campos:
+
+* **Mensagem ao enviar para o atendente da carteira** — mensagem opcional enviada ao contato pela carteira.
+* **Se o contato não tiver carteira** — escolha obrigatória entre:
+  * **Enviar para uma fila** — escolha a **fila para contatos sem carteira** e, se quiser, a mensagem de transferência.
+  * **Enviar para um atendente** — escolha o **atendente para contatos sem carteira** e, se quiser, a mensagem de transferência.
+* O destino alternativo também vale quando o **atendente da carteira foi desativado**.
+* O fluxo **não deixa salvar** sem escolher o destino de quem não tem carteira. Se faltar a escolha, a fila ou o atendente, o editor mostra um aviso indicando o bloco com problema.
 
 ***
 
@@ -536,7 +610,7 @@ Para evitar que o bot fique repetindo mensagens, adicione uma condição **"Qual
 * **Conexão direta:** se você arrastar do puxador geral de uma etapa (quando não há condições roteáveis) para outra etapa, o sistema **cria automaticamente uma condição "Qualquer resposta"** apontando para o destino.
 * **Etapa não pode se conectar a ela mesma.**
 * O nó **Início** possui uma **conexão fixa** para a etapa de Boas-vindas (ela não pode ser alterada pelas condições).
-* Ações **terminais** (Fila, Usuário, Fechar, Nada, Fluxo, Fila + Usuário) **não têm puxador** — na etapa aparece um **selo** com a ação (ex.: "Fila") indicando o fim do fluxo.
+* Ações **terminais** (Fila, Usuário, Carteira do contato, Fechar, Nada, Fluxo, Fila + Usuário) **não têm puxador** — na etapa aparece um **selo** com a ação (ex.: "Fila") indicando o fim do fluxo.
 * Cada linha de conexão exibe um **rótulo** com o resumo da condição (ex.: "Respostas: 1, 2") para facilitar a leitura do fluxo.
 
 ***

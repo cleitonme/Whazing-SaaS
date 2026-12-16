@@ -66,9 +66,17 @@ Uma faixa no topo mostra **por qual canal** o contato foi cadastrado (ex.: "What
 Abaixo dos dados aparece o interruptor **"Validar se o número possui WhatsApp"**, que só é exibido quando há um número preenchido (não aparece em grupos).
 
 * **Ligado (padrão):** ao salvar, o sistema **confere no WhatsApp** se o número existe. Se existir, ele guarda também a **foto do perfil**, o **identificador do WhatsApp (LID)** e o **apelido do perfil (pushname)** — o **nome digitado por você é mantido**. Se **não** existir, o cadastro **não é concluído** e aparece o aviso **"Não encontramos Whatsapp no número que você tentou cadastrar"**.
-* **Desligado:** o sistema grava o número **sem conferir** no WhatsApp — útil para um número novo, que ainda não está no aplicativo.
+* **Desligado:** o sistema grava o número **sem conferir** no WhatsApp — útil para um número novo, que ainda não está no aplicativo. Com o interruptor desligado, a tela mostra o aviso: _"Nesta gravação a validação não será feita, porque você a desligou aqui."_
 
-> ⚠️ **Grupos não passam por essa validação**, porque o identificador de grupo é diferente de um número de telefone.
+Ao lado do interruptor aparece um **selo** com o resultado da **última verificação gravada** para o número. O interruptor indica apenas o que você quer fazer na próxima gravação; ele ligado não significa que o número já foi confirmado.
+
+| Selo | O que significa |
+| --- | --- |
+| **Validado** | Confirmamos que este número tem WhatsApp. |
+| **Não validado** | Ninguém confirmou se este número tem WhatsApp. O cadastro foi salvo do jeito que você digitou. |
+| **Não foi possível validar** | A verificação não pôde ser feita. Pode ser porque nenhum canal conectado permite essa consulta — a API oficial do WhatsApp não oferece essa verificação — ou porque a consulta falhou. Se a consulta falhou, o número pode estar certo; para tentar de novo, salve o contato outra vez mais tarde. |
+
+> ⚠️ **Grupos não passam por essa validação** e não mostram o selo, porque o identificador de grupo é diferente de um número de telefone.
 
 ### 🔒 Número escondido (configuração HideNumber)
 
