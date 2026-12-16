@@ -142,7 +142,7 @@ Use o botão **Nova Etapa** na barra, ou arraste um bloco da paleta para o canva
 
 **5. Conecte as etapas**
 
-Arraste do **puxador (●)** que aparece na linha de cada condição até a etapa de destino. A conexão **Fila/Usuário/Fechar** não tem puxador — ela encerra o bot (veja [Conexões entre etapas](./#conexões-entre-etapas)).
+Arraste do **puxador (●)** que aparece na linha de cada condição até a etapa de destino. As ações **Fila**, **Usuário**, **Carteira do contato** e **Fechar** não têm puxador — elas encerram o bot (veja [Conexões entre etapas](./#conexões-entre-etapas)).
 
 **6. Configure o bot**
 
@@ -392,6 +392,8 @@ O fluxo salva automaticamente. Use o botão **Testar** para simular a conversa a
 * O bloco **pode enviar as mensagens de aviso** configuradas. Sem texto de aviso configurado, não envia mensagem ao cliente.
 * A data de nascimento também fica visível na ficha do contato. Veja [Modal de edição de contatos](../../gestao/contatos/modal-de-edicao-de-contatos.md).
 
+> ℹ️ **O bloco altera apenas nome, e-mail e data de nascimento.** Ele não altera o telefone nem o resultado do selo de validação do número. Esses dados continuam sendo tratados no cadastro do contato.
+
 > 💡 No **Simulador**, o histórico mostra o que foi atualizado e o que foi ignorado (ex.: e-mail inválido, data de nascimento inválida ou nome com mais de 255 caracteres).
 
 #### 🧹 Limpar variáveis 🆕
@@ -636,6 +638,8 @@ Ao clicar no nó **Configurações**, um **painel/modal** abre com as opções g
   * **Ação** — encaminhar para **Fila**, para **Usuário**, **Fechar Ticket**, ou **Fluxo de destino** (transferir para outro fluxo). Ao escolher **Fluxo de destino**, selecione na lista qual fluxo receberá o cliente: quando o prazo for atingido, o bot transfere a conversa para esse fluxo.
 * **Mensagem de ausência:** mensagem enviada automaticamente quando o prazo é atingido, antes do encaminhamento.
 
+> 💡 **Carteira do contato:** esta configuração geral oferece apenas **Fila**, **Usuário**, **Fechar Ticket** e **Fluxo de destino**. A ação **Carteira do contato** aparece nas condições de cada etapa, inclusive na condição **Sem resposta**.
+
 > 💡 **Configuração geral x por etapa:** além desta configuração geral do bot, cada **etapa** pode ter sua própria condição **"Sem resposta"**, com tempo e ação individuais — veja [Sem resposta (inatividade)](./#sem-resposta-inatividade). Assim, uma etapa pode ter um tempo, outra pode ter outro, e uma etapa pode não ter regra nenhuma.
 
 > **📸 Sugestão de print:** Painel "Configurações" do bot na seção "Ausência de resposta" com a ação "Fluxo de destino" selecionada.
@@ -825,8 +829,10 @@ O sistema **confere o arquivo** antes de aplicar: se estiver tudo certo, mostra 
 
 No modo **Substituir**, aparece ainda a opção **"Importar também as configurações do fluxo"**:
 
-* **Marcada:** entram também as configurações gerais do bot do arquivo — mensagem de boas-vindas, sem resposta, fora de horário, despedida, máximo de tentativas e distribuição automática.
+* **Marcada:** entram também as configurações gerais do nó **Configurações** do arquivo — boas-vindas, resposta inválida, sem resposta, fora de horário, encerramento e palavras de reinício.
 * **Desmarcada (padrão):** as configurações atuais do seu bot **são preservadas** — apenas etapas e conexões são trocadas.
+
+> ⚠️ **Distribuição automática:** a distribuição dos atendimentos vale pela configuração da fila. O campo antigo de distribuição automática que estiver no arquivo é ignorado.
 
 > 💡 As etapas importadas entram com **identificações novas** — ao mesclar, elas não se confundem com as que já existem, e as conexões internas do arquivo continuam funcionando.
 
