@@ -30,6 +30,7 @@ Tudo o que o sistema pode fazer **sozinho** para você: responder, organizar, di
 
 * [**Campanhas**](campanha/README.md) — disparo em massa com controle de envio.
   * [Campanha WhatsApp Não Oficial (novo módulo)](campanha/campanha-whatsapp-nao-oficial.md)
+  * [Disparo de mensagens de aniversário](campanha/disparo-aniversario.md) — avisos automáticos para contatos com data de nascimento cadastrada.
   * [Tracking Links](campanha/tracking-links.md) — links que mostram de onde veio o contato.
   * [Formulários](campanha/formularios.md)
 

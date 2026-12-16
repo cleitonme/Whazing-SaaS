@@ -212,6 +212,7 @@
       * [Campanha de SMS](funcionalidades/automacao/campanha/campanha-sms.md)
       * [Relatórios e acompanhamento](funcionalidades/automacao/campanha/relatorios-e-acompanhamento.md)
       * [Tracking Links](funcionalidades/automacao/campanha/tracking-links.md)
+      * [Disparo de mensagens de aniversário](funcionalidades/automacao/campanha/disparo-aniversario.md)
       * [Formulários](funcionalidades/automacao/campanha/formularios.md)
     * [Agendamento de Status (Stories) WhatsApp](funcionalidades/automacao/agendamento-de-status-stories-whatsapp.md)
     * [Agendamento de Publicações no Instagram](funcionalidades/automacao/agendamento-de-publicacoes-no-instagram.md)

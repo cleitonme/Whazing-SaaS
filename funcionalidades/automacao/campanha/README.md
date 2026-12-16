@@ -5,7 +5,7 @@ icon: bullhorn
 
 # Campanhas
 
-Campanha é o envio de uma **mesma mensagem** (ou de uma sequência delas) para **uma lista de contatos**. O Whazing tem **seis tipos de campanha** e cada um usa um canal diferente:
+Campanha é o envio de uma **mesma mensagem** (ou de uma sequência delas) para **uma lista de contatos**. O Whazing tem **seis tipos de campanha** e o módulo de **Avisos de Aniversário**. Cada tipo usa um canal diferente:
 
 | Tipo | O que envia | Onde fica no menu |
 | --- | --- | --- |
@@ -15,6 +15,7 @@ Campanha é o envio de uma **mesma mensagem** (ou de uma sequência delas) para 
 | **WhatsApp Oficial** | **Templates** aprovados, pela API Oficial (Meta) | Campanhas → **WhatsApp Oficial** |
 | **E-mail** | E-mails de marketing | Campanhas → **E-mail** |
 | **SMS** | Mensagens de texto por SMS, com créditos | Campanhas → **SMS** |
+| **Avisos de Aniversário** | Mensagens automáticas para contatos com data de nascimento cadastrada | Campanhas → **Avisos de Aniversário** (ou busca por “aniversário”) |
 
 > ⚠️ **Campanha tem risco.** Envio em massa pode gerar denúncias e bloqueio do número — no WhatsApp não oficial, o risco é de **banimento permanente**. Use listas menores, intervalos variados e envie só para quem espera o seu contato. As campanhas de WhatsApp oficial e de e-mail respeitam as regras de cada canal, mas nenhuma configuração elimina o risco.
 
@@ -36,19 +37,21 @@ A tela antiga saiu do menu e **não cria mais campanhas novas**. Ela continua ac
 | Enviar **template aprovado** pela Meta, com a conta oficial | **WhatsApp Oficial** |
 | Enviar **e-mail marketing** | **E-mail** |
 | Enviar **SMS** | **SMS** (precisa de créditos) |
+| Parabenizar automaticamente contatos que fazem aniversário | **Avisos de Aniversário** |
 
 > 💡 **WhatsApp não oficial × oficial:** no não oficial você escreve a mensagem livremente, mas o envio é monitorado e pode ser bloqueado. No oficial você usa **templates aprovados pela Meta** — o envio é permitido e cobrado pela Meta, mas o conteúdo precisa passar pela aprovação.
 
 ## 🔑 Antes de começar (vale para todos)
 
-* **Perfil admin ou supervisor** — as telas de campanha são restritas a esses perfis.
-* **Recurso no plano ou adicional** — cada tipo tem o seu adicional (WhatsApp não oficial, Chamadas, WhatsApp Oficial, E-mail, SMS). Sem ele, a tela mostra como contratar.
+* **Perfil admin ou supervisor** — as telas de campanha e de Avisos de Aniversário são restritas a esses perfis.
+* **Recurso no plano ou adicional** — cada tipo tem o seu adicional (WhatsApp não oficial, Chamadas, WhatsApp Oficial, E-mail, SMS). Sem ele, a tela mostra como contratar. Para **Avisos de Aniversário**, a tela do módulo não informa a disponibilidade no plano; confirme no seu plano ou com o suporte.
 * **Canal conectado** — o tipo de canal precisa combinar com a campanha:
   * WhatsApp não oficial → número não oficial conectado;
   * Chamadas → canal **WhatsApp Plus**;
   * WhatsApp Oficial → canal **WABA/API Oficial** conectado;
   * E-mail → conta de e-mail cadastrada em **Canais**;
   * SMS → canal **SMS** configurado e com créditos.
+  * Avisos de Aniversário → canal de WhatsApp **oficial ou não oficial** conectado (os formatos aceitos dependem do canal).
 * **Contatos com opt-out respeitado** — quem pediu para não receber campanhas é ignorado automaticamente.
 
 ## 📄 As páginas deste módulo
@@ -59,6 +62,7 @@ A tela antiga saiu do menu e **não cria mais campanhas novas**. Ela continua ac
 * [Campanha WhatsApp Oficial (API Oficial)](campanha-api-oficial.md) — envio de templates aprovados pela Meta.
 * [Campanha de E-mail](campanha-email.md) — editor, remetentes, agendamento e dashboard.
 * [Campanha de SMS](campanha-sms.md) — créditos, segmentos e disparo.
+* [Disparo de mensagens de aniversário](disparo-aniversario.md) — avisos automáticos para contatos com data de nascimento cadastrada.
 * [Relatórios e acompanhamento](relatorios-e-acompanhamento.md) — onde ver o resultado de cada tipo.
 
 ## 🧰 Recursos que ajudam as campanhas
