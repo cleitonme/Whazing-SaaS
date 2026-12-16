@@ -126,7 +126,36 @@ Quando ativada, os usuários podem reabrir tickets fechados. Quando desativada, 
 
 Quando ativada, um usuário pode entrar como colaborador em um ticket já atribuído a outro usuário, sem precisar da aprovação do responsável.
 
-**Exemplo:** o ticket está com João; Maria precisa ajudar e entra como participante diretamente.
+Ao tentar abrir um atendimento que já está com outra pessoa, o sistema mostra um aviso com os dados do responsável e o botão **Participar deste atendimento**. Ao clicar, o usuário passa a participar do ticket e a conversa é aberta.
+
+**Exemplo:** o ticket está com João; Maria precisa ajudar e clica em **Participar deste atendimento** para entrar como colaboradora.
+
+### Permitir ingressar em tickets de filas que não faço parte
+
+Esta opção funciona em conjunto com **Permitir ingressar automaticamente como participante**. Ela só aparece na tela quando a opção anterior está ativada e só tem efeito nesse caso.
+
+Ela define o que acontece quando o ticket está em uma fila da qual o usuário não faz parte:
+
+* **Desativada:** o botão **Participar deste atendimento** não aparece para o usuário comum que não participa da fila do ticket. Assim, ele não tenta entrar em um atendimento sem acesso à fila, evitando o erro de falta de permissão.
+* **Ativada:** qualquer usuário pode clicar em **Participar deste atendimento** e entrar como colaborador, mesmo que não faça parte da fila do ticket.
+
+> **Observação:** administradores e supervisores já podem participar de tickets de outras filas mesmo com esta opção desativada.
+
+**Quando usar:** quando a empresa quer permitir que qualquer atendente ajude em tickets de outras equipes, sem precisar incluí-lo em cada fila. Use com cuidado, pois a opção amplia o acesso a atendimentos de outras filas. Se a empresa separa os setores por fila, mantenha-a desativada.
+
+**Exemplo:** o ticket está na fila **Financeiro**, com João, e Maria só faz parte da fila **Vendas**.
+
+* Com a opção **desativada**, Maria não vê o botão para participar desse ticket.
+* Com a opção **ativada**, Maria vê o botão e pode entrar no atendimento como colaboradora.
+
+#### Como configurar
+
+1. Acesse **Configurações → Atendimento**.
+2. Abra a aba **Permissões**.
+3. Ative **Permitir ingressar automaticamente como participante**.
+4. Ative **Permitir ingressar em tickets de filas que não faço parte**, que passa a aparecer abaixo da opção anterior.
+
+As duas opções são salvas automaticamente ao alternar a chave. Não existe botão "Salvar" nesta tela. Para permitir apenas o ingresso em tickets da própria fila, deixe a segunda opção desativada.
 
 ### Permitir assumir tickets bloqueados
 
