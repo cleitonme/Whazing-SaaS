@@ -27,6 +27,7 @@ Ao entrar, você vê uma página com **cartões**, um para cada tela de seguran�
 | **Proteção de mídia** | Decide se fotos, áudios e documentos podem ser abertos por qualquer pessoa com o link: [Proteção de mídia](protecao-de-midia.md) |
 | **Alertas de segurança** | Escolhe por onde os administradores são avisados de eventos suspeitos (e-mail, push, navegador e webhook): [Alertas de segurança](alertas-de-seguranca.md) |
 | **Logs de Falhas de Login** | Mostra o histórico de tentativas de acesso, com IP, navegador e empresa: [Logs de tentativas de acesso](logs-de-tentativas.md) |
+| **Bloqueios Temporários** | Mostra quem está bloqueado por excesso de tentativas e permite liberar o acesso na hora: [Painel para Liberar Acesso de Bloqueados no SaaS](bloqueios-temporarios.md) |
 
 > 💡 **Dica:** as telas são independentes. Você pode ligar os alertas sem mexer na proteção de mídia, por exemplo.
 
@@ -39,6 +40,7 @@ Os itens abaixo passaram a existir nesta atualização e agora estão documentad
 * **Alertas de segurança** — avisos de eventos suspeitos por e-mail, push, navegador e webhook: [Alertas de segurança](alertas-de-seguranca.md);
 * **Verificação em duas etapas no painel** — política global, métodos, e-mail do código e recuperação de acesso do cliente: [Verificação em duas etapas](verificacao-em-duas-etapas.md);
 * **Logs de tentativas de acesso** — consulta das falhas de login e de bloqueios de segurança: [Logs de tentativas de acesso](logs-de-tentativas.md).
+* **Bloqueios temporários** — tela para ver quem está bloqueado por excesso de tentativas e liberar o acesso na hora, com histórico de bloqueios e liberações: [Painel para Liberar Acesso de Bloqueados no SaaS](bloqueios-temporarios.md).
 
 ## 🔄 O que mudou em recursos que já existiam
 
@@ -55,6 +57,7 @@ Os itens abaixo passaram a existir nesta atualização e agora estão documentad
 3. **Configurar os alertas de segurança** — no mínimo, deixar o e-mail ligado.
 4. **Escolher a política de duas etapas** (sugerido ou obrigatório) e liberar pelo menos um método.
 5. **Consultar os logs** de tempos em tempos para ver se há tentativas repetidas.
+6. **Liberar bloqueios temporários** quando alguém precisar entrar antes do tempo acabar: [Bloqueios Temporários](bloqueios-temporarios.md).
 
 ***
 
@@ -76,5 +79,6 @@ Para não prometer o que o sistema não faz, estes pontos **não estão descrito
 * [Proteção de mídia](protecao-de-midia.md)
 * [Alertas de segurança](alertas-de-seguranca.md)
 * [Logs de tentativas de acesso](logs-de-tentativas.md)
+* [Painel para Liberar Acesso de Bloqueados no SaaS](bloqueios-temporarios.md)
 * [Verificação de contato no cadastro de teste](../verificacao-de-contato-no-cadastro-de-teste.md)
 * [Exigir troca de senha no próximo login](../exigir-troca-de-senha.md)

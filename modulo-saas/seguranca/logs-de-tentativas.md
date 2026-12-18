@@ -111,6 +111,7 @@ A cor do selo ajuda a separar **ataque** de **restrição de política**:
 | **Senha redefinida** | Redefinição de senha concluída |
 | **Duas etapas confirmada** | Código da verificação em duas etapas aceito |
 | **Duas etapas ativada** | Usuário ativou a verificação em duas etapas |
+| **Bloqueio temporário liberado pelo administrador** | Um administrador do SaaS liberou manualmente um bloqueio por excesso de tentativas: [Bloqueios Temporários](bloqueios-temporarios.md) |
 
 ### 🔵 Azul — pedido do usuário
 
@@ -155,6 +156,7 @@ A cor do selo ajuda a separar **ataque** de **restrição de política**:
 4. Se aparecer **muitos registros de um mesmo IP**, considere bloquear esse endereço na infraestrutura (firewall/proxy).
 5. Se aparecer **muitos e-mails diferentes do mesmo IP**, é varredura: vale ativar/confirmar o [Turnstile](../ativar-cloudflare-turnstile-protecao-anti-bot.md) e revisar os [Alertas de segurança](alertas-de-seguranca.md).
 6. Registros de **duas etapas redefinida pelo administrador** e **login por chave mestra** merecem conferência: confirme se a ação foi autorizada.
+7. Se um bloqueio por excesso de tentativas estiver impedindo alguém de entrar, você pode liberar o acesso na hora em [Painel para Liberar Acesso de Bloqueados no SaaS](bloqueios-temporarios.md).
 
 ***
 
@@ -222,6 +224,7 @@ Não é possível confirmar pela tela — não há indicação de retenção nem
 ## 📚 Veja também
 
 * [🔐 Segurança](README.md)
+* [Painel para Liberar Acesso de Bloqueados no SaaS](bloqueios-temporarios.md)
 * [Alertas de segurança](alertas-de-seguranca.md)
 * [Verificação em duas etapas](verificacao-em-duas-etapas.md)
 * [Ativar Cloudflare Turnstile](../ativar-cloudflare-turnstile-protecao-anti-bot.md)

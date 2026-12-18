@@ -91,6 +91,7 @@
     * [Verificação em Duas Etapas](modulo-saas/seguranca/verificacao-em-duas-etapas.md)
     * [Proteção de Mídia](modulo-saas/seguranca/protecao-de-midia.md)
     * [Logs de Tentativas de Acesso](modulo-saas/seguranca/logs-de-tentativas.md)
+    * [Painel para Liberar Acesso de Bloqueados no SaaS](modulo-saas/seguranca/bloqueios-temporarios.md)
   * [📝 Verificação de Contato no Cadastro de Teste](modulo-saas/verificacao-de-contato-no-cadastro-de-teste.md)
   * [🔑 Exigir Troca de Senha no Próximo Login](modulo-saas/exigir-troca-de-senha.md)
 
