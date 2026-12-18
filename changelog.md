@@ -1,5 +1,41 @@
 # Changelog e Atualizações
 
+## 🚀 Versão 3.2.3 BETA
+
+### 🔧 Painel SaaS e Administração
+
+- **Empresas bloqueadas:** adicionada opção para liberar o acesso de empresas bloqueadas diretamente pelo Painel SaaS.
+- **Empresas inativas:** novo filtro na listagem de empresas para identificar empresas sem atividade, considerando um período sem login de usuários e sem canais conectados.
+- **Teste de configuração S3:** adicionado botão para testar as configurações de armazenamento S3 diretamente pelo Painel SaaS.
+- **Cadastro de integrações:** adicionado botão para validar os dados cadastrados, facilitando a identificação de configurações incorretas.
+
+### 🧠 Recepção Inteligente
+
+- **Personalizações:** adicionadas novas opções de personalização da Recepção Inteligente.
+- **IA compartilhada:** melhorias na apresentação das informações, com novos indicadores e cards para visualizar o consumo e a disponibilidade dos recursos.
+
+### 🔌 Gerenciador API Plus
+
+- **Servidores próprios:** adicionada exibição de informações do servidor, lista de tokens e outros dados para facilitar o gerenciamento de instalações próprias.
+- **Servidores Whazing:** adicionada possibilidade de importar tokens por planilha ou copiar e colar utilizando os formatos disponibilizados no Gestor.
+- **Validação de tokens:** implementada validação dos tokens para facilitar a identificação e o gerenciamento dos acessos.
+
+### 🤖 Inteligência Artificial
+
+- **Configuração de provedores:** melhorias no gerenciamento dos provedores de IA, com botão para testar a conexão diretamente pelo backend e atualização automática da lista de modelos disponíveis no provedor configurado.
+- **OpenAI:** atualização do suporte a novos modelos da OpenAI.
+- **Provedores de Embedding:** ampliado o suporte a outros provedores de geração de embeddings, incluindo provedores personalizados, como o 9Router.
+- **Troca de modelos e provedores:** ao alterar o modelo ou provedor de embeddings, os dados já processados precisarão ser reprocessados, pois cada modelo utiliza uma estrutura vetorial diferente. A alteração invalida os dados anteriores para garantir a compatibilidade das consultas.
+
+### 🛍️ Catálogo e Copilot
+
+- **Consulta ao catálogo:** o Copilot passa a oferecer suporte à consulta de produtos do catálogo.
+
+### 📞 Chamadas e Discador
+
+- **Seleção de dispositivos de áudio:** correção no posicionamento dos botões de seleção dos dispositivos de entrada e saída de áudio na tela do discador.
+- **Chamadas pela API Plus:** adicionado suporte à realização de chamadas diretamente pela API Plus com suporte a chamada de video, sem necessidade de utilizar o Wacalls. Este recurso não oferece suporte à transferência de chamadas.
+
 ## 🚀 Versão 3.2.2 BETA
 
 ### 🔧 Correções e Melhorias Gerais
