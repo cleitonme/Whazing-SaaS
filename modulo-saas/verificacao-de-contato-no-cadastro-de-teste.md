@@ -83,11 +83,13 @@ Se o envio de e-mail (SMTP) estiver **desabilitado**, o aviso fica **vermelho**:
 
 ### WhatsApp
 
-> "O código por WhatsApp usa a URL e o token de Comunicação → **Notificações WhatsApp**, os mesmos da mensagem de boas-vindas."
+> "O código por WhatsApp usa a URL e o token de Comunicação → **Notificações WhatsApp**, os mesmos da mensagem de boas-vindas. Você pode preenchê-los manualmente ou usar o assistente com uma API de Automação e Integrações - API."
 
 Se a URL da API não estiver configurada, o aviso fica **vermelho**:
 
-> "A verificação por WhatsApp está escolhida, mas a URL da API não está configurada. Preencha URL e token em Comunicação → **Notificações WhatsApp**: nenhum cadastro será concluído até lá."
+> "A verificação por WhatsApp está escolhida, mas a URL da API não está configurada. Preencha URL e token em Comunicação → **Notificações WhatsApp** ou use uma API de Automação e Integrações - API: nenhum cadastro será concluído até lá."
+
+Quando o modo inclui WhatsApp, aparece acima do campo de mensagem o painel **Assistente de API (opcional)**. Escolha uma API em **Selecione a API da empresa** e clique em **Usar esta API**: a tela grava a URL e o token para você. O preenchimento manual continua valendo. Veja os detalhes em [Assistente de API e Montar JSON](integracao-api-envio-de-mensagens-e-alertas/assistente-de-api-e-montar-json.md).
 
 Quando já existe URL configurada, a tela mostra o endereço abaixo do aviso. O **token nunca aparece**.
 
@@ -96,6 +98,8 @@ Quando já existe URL configurada, a tela mostra o endereço abaixo do aviso. O 
 ## 💬 Mensagem do código por WhatsApp
 
 Quando o modo inclui WhatsApp, aparece um campo de texto grande com a mensagem enviada e um botão de **variáveis** (ícone `mdi-variable`) para inserir no texto.
+
+O texto de ajuda da tela diz: *"Com o envio em JSON habilitado, esta mensagem precisa ser um JSON válido, igual à mensagem de boas-vindas. Use Montar JSON para gerar o texto ou um template aprovado."* Por isso, com **Habilitar envio no formato JSON** ligado, aparece abaixo do campo o botão **Montar JSON**, que gera o JSON a partir do texto, de um template oficial aprovado ou de um modelo da API Plus. Sem o envio em JSON, o botão fica apagado.
 
 Variáveis disponíveis:
 
@@ -111,7 +115,21 @@ Variáveis disponíveis:
 
 ### Botão — Testar envio de e-mail
 
-Aparece quando o modo **não** é só WhatsApp. Envia um e-mail de teste para confirmar que o SMTP está funcionando.
+Aparece quando o modo **não** é só WhatsApp. Abre a janela **Teste de envio de e-mail**: informe um endereço em **Enviar para** e clique em **Enviar teste**. O resultado mostra se o e-mail saiu e, em caso de falha, o erro do servidor. Veja os detalhes em [Guia Simples para Configurar o Gmail](configurar-gmail.md).
+
+### Testar envio de WhatsApp
+
+Aparece quando o modo **não** é só e-mail. Fica abaixo da mensagem do código e serve para conferir a configuração de WhatsApp **antes** de usar no cadastro.
+
+1. Em **Telefone de destino**, digite o número que vai receber o teste (o campo aceita só números e valida a quantidade de dígitos).
+2. Clique em **Enviar teste**.
+3. Leia o resultado na faixa que aparece (verde quando deu certo, vermelha quando falhou). A faixa pode ser fechada pelo **X**.
+
+A própria tela explica: *"Envia um código fictício (123456) usando a URL e o token salvos, sem criar cadastro nem alterar configurações."*
+
+> ℹ️ O teste usa a **URL e o token já salvos**. Se você acabou de alterar a URL ou o token, confirme que o aviso **"Configuração alterada!"** apareceu antes de testar.
+>
+> 💡 O teste mostra o resultado na própria tela. Se faltar o telefone, a tela avisa; se o número for inválido, mostra a mensagem de telefone inválido; se não conseguir falar com o servidor, avisa para verificar a conexão e tentar de novo.
 
 ***
 
@@ -150,8 +168,9 @@ Detalhes do diálogo:
 3. Em **Verificação de contato antes de ativar**, escolha o modo (**E-mail**, **WhatsApp** ou **E-mail e WhatsApp**).
 4. Ajuste **validade**, **tentativas** e **reenvios** se quiser (os padrões costumam servir).
 5. Confira os avisos de transporte. Se estiverem vermelhos, clique em **Abrir** e corrija a configuração indicada.
-6. Se usar WhatsApp, revise a mensagem e as variáveis.
-7. Faça um cadastro de teste de verdade, do começo ao fim.
+6. Se usar WhatsApp, revise a mensagem e as variáveis. Se quiser, use **Testar envio de WhatsApp** para mandar um código fictício para o seu número.
+7. Se usar e-mail, clique em **Testar envio de e-mail** e confirme que o e-mail de teste chega.
+8. Faça um cadastro de teste de verdade, do começo ao fim.
 
 > ✅ Deu certo quando o código chega, o cadastro é concluído e, ao errar o código, aparece **"Código inválido"**.
 
@@ -173,7 +192,7 @@ Detalhes do diálogo:
 
 1. Veja se o aviso de transporte está **vermelho** na tela;
 2. para e-mail, teste em **Comunicação → Recuperação de Senha (SMTP)**;
-3. para WhatsApp, confira **URL e token** em **Comunicação → Notificações WhatsApp**;
+3. para WhatsApp, confira **URL e token** em **Comunicação → Notificações WhatsApp** e use o botão **Testar envio de WhatsApp** (ele envia um código fictício);
 4. confira spam/lixo eletrônico no caso do e-mail.
 
 ### Ninguém consegue concluir o cadastro

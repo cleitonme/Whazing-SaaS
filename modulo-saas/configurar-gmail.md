@@ -22,7 +22,12 @@ Acesse:
 
 **Painel SaaS → Comunicação → Recuperação de Senha (SMTP)**
 
-Nessa tela estão as configurações de envio de e-mail para recuperação de senha.
+Nessa tela estão as configurações de envio de e-mail para recuperação de senha. No topo ficam duas chaves:
+
+* **Permitir recuperação de senha** — libera o link "Esqueci minha senha" na tela de login. Desligada, as rotas públicas de recuperação ficam fechadas. Também exige o envio de e-mails abaixo ligado.
+* **Habilitar envio Emails** — liga o servidor de envio. Os campos abaixo (SMTP, usuário, senha etc.) só aparecem com esta chave ligada.
+
+> ℹ️ As alterações são gravadas na hora: ao mudar um campo, aparece o aviso **"Configuração alterada!"**. Não existe botão "Salvar".
 
 ### Configurações SMTP
 
@@ -39,13 +44,21 @@ Nessa tela estão as configurações de envio de e-mail para recuperação de se
 
 Após preencher todas as informações no Whazing:
 
-1. Salve as configurações.
-2. Faça um teste de envio de e-mail para verificar se está funcionando corretamente.
+1. Confirme que **Permitir recuperação de senha** e **Habilitar envio Emails** estão ligados e que apareceu o aviso **"Configuração alterada!"**.
+2. Role a página até o botão **Testar envio de e-mail** (abaixo dos campos de personalização) e clique nele.
+3. Na janela **Teste de envio de e-mail**, digite em **Enviar para** um e-mail que você possa abrir agora (a dica do campo diz: **"Use um e-mail que você possa abrir agora."**).
+4. Clique em **Enviar teste**.
+5. Leia o resultado:
+   * verde: o e-mail de teste saiu (a tela mostra também o tempo, em **"Concluído em ... ms."**);
+   * vermelho: a tela mostra a mensagem de erro do servidor e o que fazer. Se quiser ver o erro completo para mandar ao suporte, abra **Detalhes técnicos (para o suporte)** e use **Copiar detalhes**.
+
+> ℹ️ O teste usa os dados preenchidos na tela. Ele mostra o erro exato do servidor, se houver, e não precisa de nenhum outro cadastro.
 
 Caso tenha problemas, confira:
 
 * Se a senha de app foi gerada corretamente.
 * Se o e-mail e senha foram digitados sem erros.
-* Se a opção "Acesso a apps menos seguros" está ativada na sua conta Google (caso necessário).
+* Se a opção "Acesso a apps menos seguros" está ativada na sua conta Google (caso necessário);
+* Se **Permitir recuperação de senha** está ligado (sem ele, o link "Esqueci minha senha" não aparece no login).
 
 Pronto! Agora seu Whazing está configurado para enviar e-mails pelo Gmail. 🚀

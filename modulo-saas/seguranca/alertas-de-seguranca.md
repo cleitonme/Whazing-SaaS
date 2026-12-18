@@ -159,7 +159,7 @@ Quem resolve isso é a pessoa que administra o servidor (configuração de ambie
 ### O aviso não chega por e-mail
 
 1. Confira se **E-mail** está ligado **e salvo**;
-2. teste o envio de e-mail em outra tela do painel (o SMTP é o mesmo);
+2. teste o envio de e-mail em **Painel SaaS → Comunicação → Recuperação de Senha (SMTP)** pelo botão **Testar envio de e-mail** (o SMTP é o mesmo);
 3. verifique a caixa de spam dos administradores.
 
 ### O teste do webhook falha

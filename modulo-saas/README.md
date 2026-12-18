@@ -11,6 +11,7 @@ No **Módulo SaaS** você controla sua instalação como administrador/revendedo
 * **Menu por empresa** — escolha o que cada empresa vê no menu e configure até 2 atalhos (Botão Coringa): [⚙️ Configurar Menu da Empresa](configurar-menu-da-empresa.md);
 * **Segurança e Monitoramento** — alertas de eventos suspeitos, proteção de mídia, verificação em duas etapas, logs de tentativas de acesso, bloqueios temporários (liberar acesso de bloqueados), verificação de contato no cadastro de teste e troca de senha obrigatória: [🔐 Segurança](seguranca/README.md);
 
+* **Comunicação** — notificações automáticas por WhatsApp e teste de envio, envio de e-mail (SMTP), assinatura de rastreamento (Meta Pixel, Google Tag Manager e Google Ads) e afiliados: [Integração API — Envio de Mensagens e Alertas](integracao-api-envio-de-mensagens-e-alertas/README.md), [Configurações de Rastreamento](rastreamento-meta-pixel-google-ads.md), [Programa de Afiliados (Indique e Ganhe)](programa-de-afiliados-indique-e-ganhe.md);
 * **Financeiro e planos** — criação de planos, adicionais, gateways de pagamento, NFS-e, afiliados, armazenamento e WaCalls;
 * **Backup** — programação de backups automáticos do banco de dados: [Backup do Banco](backup-banco-de-dados.md);
 * **Inteligência Artificial** — IA integrada, gerador de chatbot e transcrição de áudio;

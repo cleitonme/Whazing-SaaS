@@ -28,6 +28,8 @@ Nessa tela:
 
 Com essa opção ativada, os dados enviados pela API serão no formato **JSON**, útil para integração com APIs de botões ou com a API oficial do WhatsApp (templates).
 
+> 💡 **Atalho — Montar JSON:** com esta opção ligada, cada campo de mensagem ganha o botão **Montar JSON**. Ele abre a janela **Montar JSON da mensagem**, onde você escolhe o **Ponto de partida**: **Texto da mensagem atual**, **Template oficial aprovado (WABA/Hub)** ou **Modelo API Plus (Postman)**. O **JSON gerado (editável)** pode ser corrigido antes de clicar em **Usar este JSON**. Se a URL precisar terminar com `/apioficial` ou `/apiplus`, a janela avisa e oferece **Ajustar URL**. Veja o passo a passo em [Assistente de API e Montar JSON](assistente-de-api-e-montar-json.md).
+
 ***
 
 ### Habilitar envio WhatsApp enviar solicitar teste
@@ -284,3 +286,5 @@ Também é possível utilizar templates oficiais aprovados pela Meta.
 * Pode ser utilizado para mensagens simples, botões ou templates oficiais do WhatsApp.
 * Os templates utilizados na API Oficial precisam estar previamente aprovados na Meta.
 * É possível personalizar totalmente o JSON conforme a estrutura aceita pela API.
+* Para gerar o JSON sem digitar tudo, use o botão **Montar JSON** — ele só fica disponível com **Habilitar envio no formato JSON** ligado.
+* Para conferir se o envio funciona antes de depender dele, use o card **Testar configuração** — veja [Testar Notificações WhatsApp](testar-notificacoes-whatsapp.md).
