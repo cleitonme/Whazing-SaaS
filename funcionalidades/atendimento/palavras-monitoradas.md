@@ -18,7 +18,7 @@ O **Palavras Monitoradas** vigia as conversas do WhatsApp. Você cadastra palavr
 
 ## Onde fica
 
-1. Abra o **menu de Configurações**.
+1. Abra o menu **Configurações de Atendimento**.
 2. Clique no card **Palavras Monitoradas**.
 3. Só **administrador e supervisor** enxergam essa opção — o atendente comum não vê nem descobre quais palavras estão sendo vigiadas.
 

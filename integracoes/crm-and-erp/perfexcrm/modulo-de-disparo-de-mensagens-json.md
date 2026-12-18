@@ -41,7 +41,7 @@ Ideal para cobranças, lembretes, notificações e automações avançadas.
 ### 🔑 Obtendo dados da API
 
 1. Acesse o painel do Whazing
-2. Vá em: **Configurações → Canais / API**
+2. Vá em: **Automação e Integrações → API**
 3. Copie:
    * URL
    * Token

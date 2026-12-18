@@ -22,7 +22,7 @@ Na aba **Automação** da integração existe o card **Uso do chat externo**. El
 ## 📌 Antes de começar
 
 * Funciona **apenas em WABA e Hub WhatsApp**. Clientes de outros canais não são afetados e o fluxo segue normalmente.
-* O recurso precisa estar **ativo em Configurações → Atendimento**.
+* O recurso precisa estar **ativo em Configurações de Atendimento → Configurações do Atendimento**.
 * Quando o Chat Externo estiver ativo, as **próximas mensagens automáticas** serão enviadas pelo Chat Externo, e não pelo WhatsApp.
 
 ---
@@ -53,7 +53,7 @@ Estes campos aparecem nos modos **Sempre** e **Somente em determinadas condiçõ
 | **Mensagem enviada ao cliente** | Texto que acompanha o link | 1.024 caracteres |
 | **Texto do botão** | O que aparece no botão | 20 caracteres |
 
-* Se a mensagem ficar **em branco**, o sistema usa o texto padrão definido em **Configurações → Atendimento**.
+* Se a mensagem ficar **em branco**, o sistema usa o texto padrão definido em **Configurações de Atendimento → Configurações do Atendimento**.
 * Se o botão ficar **em branco**, usa o texto padrão **“Abrir Chat”**.
 
 A tela mostra **“Como o cliente vai receber”**, uma prévia da mensagem com o botão — útil para conferir o texto antes de salvar.
@@ -137,7 +137,7 @@ Dentro de **Opções avançadas** ficam os ajustes finos:
 ## ✅ Como saber se deu certo
 
 * O modo escolhido **não** é “Nunca usar automaticamente”.
-* Nos modos **Sempre** e **Condicional**, a mensagem e o botão estão preenchidos (ou os padrões definidos em Configurações → Atendimento).
+* Nos modos **Sempre** e **Condicional**, a mensagem e o botão estão preenchidos (ou os padrões definidos em Configurações de Atendimento → Configurações do Atendimento).
 * O cliente recebe o link no WhatsApp e, ao abrir, continua a conversa no navegador.
 * Se o cliente insistir no WhatsApp, a regra de insistência escolhida é aplicada.
 
@@ -151,7 +151,7 @@ Dentro de **Opções avançadas** ficam os ajustes finos:
 Não. Ele funciona apenas em **WABA** e **Hub WhatsApp**; os outros canais seguem o fluxo normal.
 
 **Preciso ativar em outro lugar?**
-Sim. O recurso precisa estar ativo em **Configurações → Atendimento**, além de configurado aqui.
+Sim. O recurso precisa estar ativo em **Configurações de Atendimento → Configurações do Atendimento**, além de configurado aqui.
 
 **O atendente pode enviar o link mesmo com “Nunca usar automaticamente”?**
 Sim. Nesse modo a IA não envia sozinha, mas o atendente ainda pode enviar.

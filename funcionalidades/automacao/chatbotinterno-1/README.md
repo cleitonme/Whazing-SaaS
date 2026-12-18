@@ -116,7 +116,7 @@ Na parte inferior do editor, mostra a **quantidade de etapas e de conexões** do
 
 **1. Abra o Chatbot**
 
-Acesse o menu do chatbot (ex.: **Configurações → Chatbot**) e **crie um novo fluxo** ou **edite um existente**.
+Acesse o menu do chatbot (**Automação e Integrações → ChatBot**) e **crie um novo fluxo** ou **edite um existente**.
 
 **2. Monte a etapa de Boas-vindas**
 
@@ -319,8 +319,8 @@ O fluxo salva automaticamente. Use o botão **Testar** para simular a conversa a
 * Envia ao cliente um **link para continuar a conversa pelo navegador**, reduzindo o consumo de mensagens da **API Oficial**.
 * Funciona **apenas nos canais WABA e Hub WhatsApp**. Nos outros canais o cliente não é afetado e o fluxo continua normalmente.
 * Ao adicionar o bloco, a opção **Enviar o link do chat externo** vem ligada.
-* **Mensagem enviada ao cliente** — opcional, até **1.024 caracteres**. Em branco, usa o texto de **Configurações → Atendimento**.
-* **Texto do botão** — opcional, até **20 caracteres**. Em branco, usa o texto de **Configurações → Atendimento**.
+* **Mensagem enviada ao cliente** — opcional, até **1.024 caracteres**. Em branco, usa o texto de **Configurações de Atendimento → Configurações do Atendimento**.
+* **Texto do botão** — opcional, até **20 caracteres**. Em branco, usa o texto de **Configurações de Atendimento → Configurações do Atendimento**.
 * O editor mostra uma **prévia** de como o cliente vai receber a mensagem e o botão.
 * Enquanto o chat externo estiver **ativo ou pendente**, as listas e os botões seguintes vão para o navegador, e não pelo WhatsApp. O fluxo aguarda a resposta do cliente no chat externo.
 
@@ -651,7 +651,7 @@ Ao clicar no nó **Configurações**, um **painel/modal** abre com as opções g
   * **Ação** — encaminhar para **Fila**, para **Usuário**, ou **Sem Fila** (apenas interrompe o bot sem encaminhar).
   * ⚠️ Se o seu fluxo já usa as condições **"Dentro/Fora do Horário de Atendimento"**, essa configuração global **não é aplicada** (as condições têm prioridade).
 * **Distribuição automática (🔄 alterado):**
-  * A opção **"Auto Distribuir Atendimento"** que existia neste painel foi **removida** do editor. A decisão de como distribuir — **Aleatória**, **Balanceada**, **Porcentagem** ou **Rodízio por ordem de cadastro** —, os perfis que participam, a carteira do contato e o que fazer quando ninguém está disponível agora são definidos **na fila**, em **Central de Configurações → Atendimento → Distribuição Automática**.
+  * A opção **"Auto Distribuir Atendimento"** que existia neste painel foi **removida** do editor. A decisão de como distribuir — **Aleatória**, **Balanceada**, **Porcentagem** ou **Rodízio por ordem de cadastro** —, os perfis que participam, a carteira do contato e o que fazer quando ninguém está disponível agora são definidos **na fila**, em **Configurações de Atendimento → Distribuição Automática**.
   * Quando o fluxo encaminha o atendimento para uma fila (condição **Fila** ou **Fila + Usuário**), vale a configuração daquela fila.
   * Veja: [Distribuição Automática](../../gestao/distribuicao-automatica.md) e [Rodízio Automático de Atendimentos](rodizio-automatico-de-atendimentos.md).
 * **Encerrar Atendimento:** lista de **palavras** que, se digitadas pelo cliente, **encerram o atendimento**. Acompanhada da **mensagem de despedida** enviada ao cliente.
@@ -773,7 +773,7 @@ O botão **"Automações"** (na barra superior) abre o painel de **automações*
 * O botão **"+ Adicionar automação"** cria uma automação **sem sair do editor** — ao terminar a ativação, a **fila resultante é aplicada automaticamente** na condição.
 * O botão "Automações" só aparece se o **plano da empresa** incluir o recurso de integrações.
 
-> 💡 O rodízio de atendimentos funciona quando o chatbot encaminha o atendimento para uma fila que tenha a **Distribuição Automática** configurada (Central de Configurações → Atendimento). Veja: [Rodízio Automático de Atendimentos](rodizio-automatico-de-atendimentos.md).
+> 💡 O rodízio de atendimentos funciona quando o chatbot encaminha o atendimento para uma fila que tenha a **Distribuição Automática** configurada (Configurações de Atendimento → Distribuição Automática). Veja: [Rodízio Automático de Atendimentos](rodizio-automatico-de-atendimentos.md).
 
 ***
 

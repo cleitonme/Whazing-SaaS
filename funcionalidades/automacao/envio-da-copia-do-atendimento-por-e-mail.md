@@ -36,9 +36,9 @@ Depois que o atendimento é encerrado:
 
 No menu do sistema, acesse:
 
-**Configurações → Configurações de Atendimento → Envio da Cópia do Atendimento**
+**Configurações de Atendimento → Envio da Cópia do Atendimento**
 
-> 💡 A área de Configurações é acessada por usuários com perfil de **administrador** ou **supervisor**.
+> 💡 A área de Configurações de Atendimento é acessada por usuários com perfil de **administrador** ou **supervisor**.
 
 ***
 
@@ -210,7 +210,7 @@ Esse padrão vale inclusive para canais antigos, que foram criados antes da exis
 
 ### Como ligar a inclusão das anotações
 
-1. Em **Configurações → Configurações de Atendimento → Envio da Cópia do Atendimento**, escolha o **Canal** desejado.
+1. Em **Configurações de Atendimento → Envio da Cópia do Atendimento**, escolha o **Canal** desejado.
 2. Confirme que **Ativar envio automático** está ligado (as opções só aparecem com o envio ativado).
 3. Localize o interruptor **Incluir anotações internas** e ligue-o.
 4. Leia o aviso em vermelho e confirme que as anotações daquele atendimento podem ser vistas pelo cliente.

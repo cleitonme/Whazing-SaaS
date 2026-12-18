@@ -25,7 +25,7 @@ O **Catálogo** é a lista de produtos da sua empresa dentro do Whazing. Ele ser
 | O que você quer fazer | Onde ir |
 | --- | --- |
 | Cadastrar e organizar produtos | Menu **Cadastros → Produtos e catálogo** |
-| Configurar o envio no atendimento e a aparência da vitrine | **Configurações → Configurações do Catálogo** |
+| Configurar o envio no atendimento e a aparência da vitrine | **Configurações de Atendimento → Configurações do Catálogo** |
 | Enviar um produto durante uma conversa | **Atendimento** → menu de anexos (clipe) → **Enviar produto** |
 | Escolher um produto ao montar uma cobrança | Tela de **Cobranças** → item da cobrança ou da recorrência → **Adicionar do catálogo** |
 | Configurar a IA para consultar o catálogo | **Automação e Integrações → IA e Integrações** → editar a Recepção Inteligente → aba **Produtos** |
@@ -100,7 +100,7 @@ O catálogo trabalha com **permissões por ação**. O que aparece na tela depen
 1. **Cadastre alguns produtos** em **Cadastros → Produtos e catálogo** (o nome é o único campo obrigatório).
 2. **Envie uma foto** — ela é importante para o envio no atendimento e obrigatória para publicar no catálogo do WhatsApp.
 3. **Crie coleções** se quiser separar os produtos por assunto (opcional).
-4. **Ajuste os textos** de envio em **Configurações → Configurações do Catálogo**.
+4. **Ajuste os textos** de envio em **Configurações de Atendimento → Configurações do Catálogo**.
 5. **Gere o link público** no botão **Compartilhar** e envie para um cliente testar.
 6. Se usar **Recepção Inteligente**, ative o catálogo na aba **Produtos** da integração.
 

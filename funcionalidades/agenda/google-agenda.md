@@ -18,7 +18,7 @@ Existem **dois usos diferentes**, e um profissional pode usar os dois ao mesmo t
 
 ### 🗓️ 2. Sincronização da agenda total (calendário)
 
-* Cadastra-se no **calendário** da Agenda (dentro de **Configurações → Calendários**).
+* Cadastra-se no **calendário** da Agenda (dentro de **Configurações da agenda (⚙️) → aba Calendários**).
 * **O que faz:** os **agendamentos feitos aqui são criados no calendário externo** — o compromisso aparece no Google Calendar/Outlook da conta conectada.
 
 ***

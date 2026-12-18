@@ -150,7 +150,7 @@ Abra o painel administrativo.
 Caminho:
 
 ```
-Configurações → Canais-API
+Cadastros → Canais
 ```
 
 ***
@@ -261,7 +261,7 @@ docker container restart whazing-backend
 Painel:
 
 ```
-Configurações → Canais → Configurações
+Cadastros → Canais → Configurações
 ```
 
 Adicionar proxy.

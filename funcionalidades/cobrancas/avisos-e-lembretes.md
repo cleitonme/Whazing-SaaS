@@ -113,7 +113,7 @@ O envio aparece no **Histórico** da cobrança como **"Aviso enviado"** ou **"Fa
 
 ## 🧪 Testar o envio pela configuração
 
-Em **Configurações → Automação**, cada uma das quatro mensagens tem o botão **Testar envio**.
+Em **Cobranças → Configurações → Automação**, cada uma das quatro mensagens tem o botão **Testar envio**.
 
 * usa a **configuração já salva** — se você acabou de alterar o texto, **salve antes de testar**;
 * pede para escolher o **cliente**, e a **mensagem é real**;
@@ -131,7 +131,7 @@ Não. Os avisos de fatura gerada, lembrete e atraso levam o cliente ao link; se 
 
 ### Posso mudar o texto de um aviso já configurado?
 
-Sim, em **Configurações → Automação**. O novo texto passa a valer para os próximos envios.
+Sim, em **Cobranças → Configurações → Automação**. O novo texto passa a valer para os próximos envios.
 
 ### Recebi "duplicate". O cliente recebeu duas vezes?
 

@@ -41,7 +41,7 @@ Existem 2 modos:
 
 Vá em:
 
-👉 **Configurações → Configurações**
+👉 **Configurações de Atendimento → Configurações do Kanban**
 
 Aqui você controla como o Kanban funciona:
 

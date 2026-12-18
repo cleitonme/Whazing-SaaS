@@ -48,7 +48,7 @@ Isso torna a conexão mais coerente com a localização do dispositivo.
 ### ⚙️ Como configurar Proxy Regional (Cidade)
 
 1. Com o canal desconectado, acesse:\
-   **Configurações → Canais/API**
+   **Cadastros → Canais**
 2. Clique em **Configurações** no canal desejado.
 3. Role a página até localizar:\
    **Proxy Regional (Cidade)**

@@ -30,7 +30,7 @@ Na seção **"Metas de SLA"**, clique em **"Nova regra"** e preencha:
 | **Contar apenas o horário comercial** | Ligado: o prazo **só corre no expediente e feriados já configurados** no sistema (a noite e o fim de semana não contam). Desligado: o prazo corre em tempo real, 24 horas por dia |
 | **Ativa**                             | Liga/desliga a regra                                                                                                                                                              |
 
-1. Acesse **Configurações → Configurações → Metas de SLA**.
+1. Acesse **Configurações de Atendimento → Configurações de SLA**.
 2. Clique em **"Nova regra"**.
 3. Escolha **a quem vale**, defina os **prazos** e o **alerta**, e decida se conta **só o horário comercial**.
 4. Clique em **Salvar** (a tela confirma: **"Meta salva"**).

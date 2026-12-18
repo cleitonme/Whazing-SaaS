@@ -84,7 +84,7 @@ O Concatenador se aplica aos **canais de API Oficial** (WABA e Hub WhatsApp) —
 
 **"O agrupamento demora para enviar."** É o tempo de espera configurado trabalhando. Se for desconfortável, reduza para 2–3 segundos — o equilíbrio entre espera e economia fica a gosto da operação.
 
-**"A opção não aparece nas minhas configurações."** O Concatenador aparece em **Configurações → Atendimento**. Se a sua tela não tem essa seção, verifique com o administrador — ele pode variar conforme a versão/plano do sistema.
+**"A opção não aparece nas minhas configurações."** O Concatenador aparece em **Configurações de Atendimento → Configurações do Atendimento**. Se a sua tela não tem essa seção, verifique com o administrador — ele pode variar conforme a versão/plano do sistema.
 
 ***
 

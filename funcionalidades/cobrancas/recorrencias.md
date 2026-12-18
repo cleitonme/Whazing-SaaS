@@ -74,7 +74,7 @@ O **Total** exibido é o valor previsto de cada ocorrência.
 | **Aberta, pronta para pagamento** | A fatura já nasce **Em aberto**, com link e pronta para o cliente pagar |
 | **Preliminar (rascunho)** | A fatura nasce como **Rascunho**, para você revisar e enviar à mão |
 | **Só gerar a próxima quando a anterior estiver paga** | Com a fatura anterior em aberto, a geração espera o pagamento |
-| **Enviar a fatura automaticamente** | Usa o modelo de mensagem configurado em **Configurações → Automação** |
+| **Enviar a fatura automaticamente** | Usa o modelo de mensagem configurado em **Cobranças → Configurações → Automação** |
 | **Canal de envio** | Qual número/ canal envia a fatura. Em branco, usa o canal do último atendimento do cliente |
 
 > ⚠️ **Fatura preliminar não é enviada**: o envio automático fica desligado enquanto a geração for **rascunho**, porque ela precisa ser revisada antes. O próprio formulário avisa isso.

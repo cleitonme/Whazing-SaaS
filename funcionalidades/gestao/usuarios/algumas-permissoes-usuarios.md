@@ -1,6 +1,6 @@
 # Algumas Permissões de Usuários
 
-As permissões de cada usuário são gerenciadas a partir da tela **Configurações → Cadastros → Usuários**.
+As permissões de cada usuário são gerenciadas a partir da tela **Cadastros → Usuários**.
 
 <figure><img src="../../../.gitbook/assets/centralatendimento.png" alt=""><figcaption></figcaption></figure>
 

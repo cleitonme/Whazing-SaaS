@@ -10,7 +10,7 @@ O **Verificar Número** é a configuração do painel SaaS que faz o sistema **c
 
 No **Painel SaaS**:
 
-**Sistema → Configurações Gerais**
+**Painel SaaS → Sistema → Configurações Gerais**
 
 São duas opções, que trabalham juntas:
 

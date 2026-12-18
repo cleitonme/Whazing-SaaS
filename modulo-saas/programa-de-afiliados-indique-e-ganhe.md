@@ -23,7 +23,7 @@ No painel administrativo do sistema.
 Caminho:
 
 ```
-Painel SaaS → Configurações → Indique e Ganhe
+Painel SaaS → Comunicação → Marketing → módulo Indique e Ganhe
 ```
 
 <figure><img src="../.gitbook/assets/image (1) (1) (1) (1) (1) (1).png" alt=""><figcaption></figcaption></figure>

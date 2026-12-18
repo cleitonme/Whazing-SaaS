@@ -116,7 +116,7 @@ Isso significa que você pode configurar a fila para distribuir mesmo entre aten
 
 ### 1. Acesse a configuração
 
-Abra a Configurações de Atendimento e localize o card **"Distribuição Automática"** — identificado pela descrição _"Configure, por fila, quais perfis participam da distribuição automática de novos atendimentos (Aleatória ou Balanceada)."_.
+Abra **Configurações de Atendimento** e localize o card **"Distribuição Automática"** — identificado pela descrição _"Configure, por fila, quais perfis participam da distribuição automática de novos atendimentos (Aleatória ou Balanceada)."_.
 
 ### 2. Selecione a fila
 
@@ -467,7 +467,7 @@ Nenhuma fila foi cadastrada ainda — a tela avisa: _"Nenhuma fila cadastrada ai
 
 ### "Não encontro a Distribuição Automática"
 
-Ela fica na **Central de Configurações**, na área de **Atendimento**. Lembre-se de que apenas usuários **administrador** e **supervisor** acessam essa tela.
+Ela fica em **Configurações de Atendimento → Distribuição Automática**. Lembre-se de que apenas usuários **administrador** e **supervisor** acessam essa tela.
 
 ### "Posso mudar a fila depois?"
 

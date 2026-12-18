@@ -99,7 +99,7 @@ Não aparece em canais não oficiais, Instagram, Facebook, Telegram, WebChat, SM
 
 **"Mudei de ideia e quero voltar ao WhatsApp."** Clique em **"Voltar para WhatsApp"** no banner acima do campo de mensagem. A conversa segue normalmente pelo WhatsApp.
 
-**"Não achei a opção de ativar o chat externo."** Ela fica em **Configurações → Atendimento**, com o nome **"Modo alternativo (chat externo por link)"**. Somente administradores têm acesso às configurações.
+**"Não achei a opção de ativar o chat externo."** Ela fica em **Configurações de Atendimento → Configurações do Atendimento**, com o nome **"Modo alternativo (chat externo por link)"**. Somente administradores têm acesso às configurações.
 
 ***
 

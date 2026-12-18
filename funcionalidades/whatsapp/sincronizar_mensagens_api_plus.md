@@ -301,7 +301,7 @@ Imagine que uma empresa precise recuperar mensagens de um período específico.
 
 Ela acessa:
 
-**Configurações → Canais → Menu do canal → Sincronizar Mensagens**
+**Cadastros → Canais → Menu do canal → Sincronizar Mensagens**
 
 Depois seleciona:
 

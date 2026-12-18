@@ -46,7 +46,7 @@ Escolha o pacote, clique em **Comprar agora** e conclua o pagamento. Depois da c
 
 ## 📊 Acompanhando o limite: "Serviços de IA"
 
-Em **Configurações → Serviços de IA**, quem é administrador ou supervisor encontra o painel **"Serviços de IA"** com um cartão por recurso de IA (Copilot, Smart Reception, Embeddings, Resposta automática em redes sociais). Em cada cartão:
+Em **Automação e Integrações → Serviços de IA**, quem é administrador ou supervisor encontra o painel **"Serviços de IA"** com um cartão por recurso de IA (Copilot, Smart Reception, Embeddings, Resposta automática em redes sociais). Em cada cartão:
 
 * **Status** — etiqueta com a situação: **Ativo**, **Perto do limite**, **Limite esgotado** ou **Não contratado**;
 * **Limite mensal** — quanto o plano/adicional oferece;

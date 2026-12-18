@@ -9,7 +9,7 @@ Liberar grupos significa permitir que o Whazing **receba e abra atendimentos de 
 
 > ⚠️ Por padrão, os grupos vêm **desabilitados**. Este recurso também pode demandar mais recursos do sistema, o que pode causar travamentos ou perda de desempenho.
 
-> 🆕 **O que mudou:** a configuração de grupos agora fica em **Configurações → Atendimento → aba Grupos do WhatsApp** (antes ficava nas configurações gerais), e o canal passou a ser editado em abas. Esta página foi reorganizada para acompanhar as telas atuais.
+> 🆕 **O que mudou:** a configuração de grupos agora fica em **Configurações de Atendimento → Configurações do Atendimento → aba Grupos do WhatsApp** (antes ficava nas configurações gerais), e o canal passou a ser editado em abas. Esta página foi reorganizada para acompanhar as telas atuais.
 
 ***
 
@@ -33,7 +33,7 @@ Este passo é para quem administra a plataforma. Se você é cliente e o recurso
 3. Na tabela, confira a coluna **Funcionalidades**: o ícone de **grupo** representa a opção **Grupos** (passe o mouse sobre o ícone para ver o nome).
 4. Para liberar, clique no ícone de **lápis** do plano e ligue a opção **Grupos**, na seção **Funcionalidades**.
 
-> ⚠️ **Sem a opção Grupos no plano, a aba Grupos do WhatsApp nem aparece** em Configurações → Atendimento, e o recurso não é liberado.
+> ⚠️ **Sem a opção Grupos no plano, a aba Grupos do WhatsApp nem aparece** em Configurações de Atendimento → Configurações do Atendimento, e o recurso não é liberado.
 
 > 💡 **Limites de usuários, conexões e canais não liberam nem bloqueiam grupos.** No frontend, o que controla esse recurso é apenas a opção **Grupos** do plano.
 
@@ -41,7 +41,7 @@ Este passo é para quem administra a plataforma. Se você é cliente e o recurso
 
 ## 2. Libere os grupos nas configurações de atendimento
 
-1. Acesse **Configurações → Atendimento**.
+1. Acesse **Configurações de Atendimento → Configurações do Atendimento**.
 2. A página abre na aba **Exibição**, com a lista de abas à esquerda (no celular, em um seletor).
 3. Clique na aba **Grupos do WhatsApp**.
 
@@ -129,7 +129,7 @@ Com os grupos liberados, a aba **Grupos** do Atendimento passa a mostrar as conv
 
 ## ⚙️ Opções relacionadas (opcionais)
 
-Na aba **Mensagens** de Configurações → Atendimento existem opções que mudam como os grupos aparecem no atendimento:
+Na aba **Mensagens** de **Configurações de Atendimento → Configurações do Atendimento** existem opções que mudam como os grupos aparecem no atendimento:
 
 | Opção | O que faz |
 | --- | --- |
@@ -155,7 +155,7 @@ Na aba **Mensagens** de Configurações → Atendimento existem opções que mud
 
 ## 📌 Observação importante
 
-* Revise **os três pontos de configuração**: o plano, a opção global em **Atendimento → Grupos do WhatsApp** e a opção do canal.
+* Revise **os três pontos de configuração**: o plano, a opção global em **Configurações de Atendimento → Configurações do Atendimento → Grupos do WhatsApp** e a opção do canal.
 * Por padrão, os grupos vêm **desabilitados**.
 * A funcionalidade pode demandar mais recursos, o que pode causar travamentos ou perdas de desempenho no sistema.
 

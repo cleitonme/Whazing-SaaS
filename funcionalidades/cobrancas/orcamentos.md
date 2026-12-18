@@ -48,7 +48,7 @@ O desconto, o acréscimo e as notas internas funcionam igual aos da cobrança, e
 
 No menu **⋮** da linha, escolha **Enviar**.
 
-A janela é a mesma do envio de cobrança, mas usa a **mensagem padrão do orçamento** (configurada em **Configurações → Envio**). Ela é separada de propósito: uma proposta não deve falar de pagamento nem de vencimento.
+A janela é a mesma do envio de cobrança, mas usa a **mensagem padrão do orçamento** (configurada em **Cobranças → Configurações → Envio**). Ela é separada de propósito: uma proposta não deve falar de pagamento nem de vencimento.
 
 O envio **não abre cobrança** e **não gera dívida**: o documento continua sendo orçamento e ganha apenas o link da proposta.
 

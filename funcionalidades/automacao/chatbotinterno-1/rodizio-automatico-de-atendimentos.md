@@ -19,7 +19,7 @@ Em outras palavras: o **chatbot** direciona o cliente; a **fila** decide qual at
 
 > ⚙️ **Quem participa (🔄 alterado):** agora os perfis que podem receber são escolhidos **na configuração da fila** — Administrador, Supervisor Geral, Supervisor de Fila e/ou Usuário. Não vale mais a regra antiga de "somente o perfil Usuário", e administradores/supervisores deixaram de ficar de fora por padrão.
 
-> ⚠️ **Mudou no editor do chatbot:** a opção **"Auto Distribuir Atendimento"** não aparece mais no nó **Configurações** do fluxo — ela foi substituída pela configuração da própria fila (Central de Configurações → Atendimento → Distribuição Automática). Fluxos antigos que ainda guardam esse campo no JSON continuam funcionando: o que vale é a configuração da fila.
+> ⚠️ **Mudou no editor do chatbot:** a opção **"Auto Distribuir Atendimento"** não aparece mais no nó **Configurações** do fluxo — ela foi substituída pela configuração da própria fila (Configurações de Atendimento → Distribuição Automática). Fluxos antigos que ainda guardam esse campo no JSON continuam funcionando: o que vale é a configuração da fila.
 
 ***
 
@@ -29,7 +29,7 @@ Em outras palavras: o **chatbot** direciona o cliente; a **fila** decide qual at
 
 Acesse:
 
-**Configurações → Chatbot**
+**Automação e Integrações → ChatBot**
 
 Crie um novo fluxo ou edite um já existente.
 
@@ -49,7 +49,7 @@ Nas **condições do fluxo do chatbot**, adicione uma ação para:
 
 A ativação é feita na fila, e não mais no chatbot:
 
-1. Abra **Central de Configurações → Atendimento → Distribuição Automática**.
+1. Abra **Configurações de Atendimento → Distribuição Automática**.
 2. Em **"Selecione a fila"**, escolha a fila usada pelo chatbot.
 3. Escolha o modo (veja abaixo) e ajuste as demais opções.
 4. Clique em **Salvar**.

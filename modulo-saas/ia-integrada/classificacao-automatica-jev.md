@@ -151,7 +151,7 @@ O campo principal é:
 
 O cliente encontra tudo em:
 
-**Configurações → Classificação automática**
+**Configurações de Atendimento → Classificação automática**
 
 A tela mostra:
 

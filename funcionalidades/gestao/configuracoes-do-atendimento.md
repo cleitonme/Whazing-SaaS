@@ -8,7 +8,7 @@ As **Configurações do Atendimento** definem como o módulo de atendimento func
 
 ## Onde encontrar
 
-No menu do sistema, acesse **Configurações → Atendimento**.
+No menu do sistema, acesse **Configurações de Atendimento → Configurações do Atendimento**.
 
 A página abre com o título **Configurações do Atendimento** e é restrita a **administradores e supervisores**.
 
@@ -150,7 +150,7 @@ Ela define o que acontece quando o ticket está em uma fila da qual o usuário n
 
 #### Como configurar
 
-1. Acesse **Configurações → Atendimento**.
+1. Acesse **Configurações de Atendimento → Configurações do Atendimento**.
 2. Abra a aba **Permissões**.
 3. Ative **Permitir ingressar automaticamente como participante**.
 4. Ative **Permitir ingressar em tickets de filas que não faço parte**, que passa a aparecer abaixo da opção anterior.

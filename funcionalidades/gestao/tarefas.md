@@ -240,7 +240,7 @@ Clicando em **vencidas**, a lista abre filtrada em **Atrasadas**; clicando em **
 * **Duplicar** está disponível para todos: o sistema cria uma cópia da tarefa com os mesmos dados.
 * **Arrastar cartões no quadro** está disponível na tela para quem tem acesso ao módulo.
 
-**Configurações do sistema:** em **Configurações do sistema**, na seção **Módulo: Tarefas**, existem dois interruptores:
+**Configurações do sistema:** em **Configurações de Atendimento → Configurações de Tarefas**, na seção **Módulo: Tarefas**, existem dois interruptores:
 
 | Opção | O que muda |
 | --- | --- |

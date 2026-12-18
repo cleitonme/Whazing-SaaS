@@ -25,9 +25,7 @@ Quando o WhatsApp está conectado **diretamente ao Whazing (sem HUB intermediár
 
 Para isso:
 
-1. Acesse **Configurações**
-2. Clique em **Canais / API**
-3. Acesse **Templates**
+1. Acesse **Cadastros → Templates WhatsApp**
 
 <figure><img src="../../.gitbook/assets/image (1) (1) (1).png" alt=""><figcaption></figcaption></figure>
 

@@ -75,7 +75,7 @@ O caminho é o mesmo que o cliente já usa para qualquer canal:
 | Mensagens chegando                | **Atendimento**                                         |
 | Resposta automática a comentários | **Automação → Comentários e Direct do Instagram**       |
 | Agendamento de publicações        | **Automação → Agendamento de Publicações no Instagram** |
-| Webhook entregando                | **Configurações → Webhooks** (histórico)                |
+| Webhook entregando                | **Automação e Integrações → Webhooks/N8N** (histórico)  |
 
 > 💡 **Teste real obrigatório:** peça para alguém enviar uma mensagem no Direct/Messenger e responda pelo Whazing. Aprovar permissão não garante webhook funcionando.
 

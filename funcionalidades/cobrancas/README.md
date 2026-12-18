@@ -62,7 +62,7 @@ No topo da página também ficam:
 
 ## 🔐 Quem pode fazer o quê
 
-As ações do módulo são liberadas **por permissão**, e não pelo perfil do usuário. O administrador configura isso em **Configurações → Permissões** (veja [Configurações de cobrança](configuracoes-de-cobranca.md)).
+As ações do módulo são liberadas **por permissão**, e não pelo perfil do usuário. O administrador configura isso em **Cobranças → Configurações → Permissões** (veja [Configurações de cobrança](configuracoes-de-cobranca.md)).
 
 As ações disponíveis são:
 

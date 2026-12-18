@@ -49,4 +49,4 @@ Os grupos mais recentes da API são:
 * **[Kanban Pro](kanban-pro.md)** — boards, colunas, cards, checklists e reordenação;
 * **[Grupos do WhatsApp](grupos.md)** — administração de grupos pela API: listar (`GET /groups` e a rota antiga `GET /grupos`), criar, consultar convite, entrar, editar nome/descrição/imagem, permissões, membros, solicitações de entrada, link de convite e sair do grupo.
 
-> ⚠️ Novos endpoints podem demorar a chegar nesta documentação — **sempre baixe o modelo Postman** pelo sistema (Configurações → Canais → API) para ver a versão mais atual. As rotas de etiquetas estão detalhadas em [Etiquetas](etiquetas.md).
+> ⚠️ Novos endpoints podem demorar a chegar nesta documentação — **sempre baixe o modelo Postman** pelo sistema (Automação e Integrações → API) para ver a versão mais atual. As rotas de etiquetas estão detalhadas em [Etiquetas](etiquetas.md).

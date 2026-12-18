@@ -92,7 +92,7 @@ Se o link foi desativado, excluído ou o endereço está errado, o cliente vê a
 
 ## 🎨 Personalizar a vitrine
 
-A aparência e os dados da página ficam em **Configurações → Configurações do Catálogo**, na seção **Vitrine pública do catálogo**.
+A aparência e os dados da página ficam em **Configurações de Atendimento → Configurações do Catálogo**, na seção **Vitrine pública do catálogo**.
 
 | Campo | O que faz | Regras |
 | --- | --- | --- |

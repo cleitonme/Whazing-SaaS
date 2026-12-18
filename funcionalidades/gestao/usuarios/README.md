@@ -178,7 +178,7 @@ Mostra o **histórico de entradas** do usuário no sistema, útil para auditoria
 
 ## 👥 Equipes
 
-Na tela **Equipes** (Configurações → Cadastros → Equipes) você organiza os colaboradores em grupos para o **Chat Interno** — funciona como um grupo de WhatsApp entre a equipe: as mensagens trocadas ficam entre os membros do grupo.
+Na tela **Equipes** (**Cadastros → Equipes**) você organiza os colaboradores em grupos para o **Chat Interno** — funciona como um grupo de WhatsApp entre a equipe: as mensagens trocadas ficam entre os membros do grupo.
 
 * **Equipes não afetam o atendimento nem as filas.** Quem separa os atendimentos são as **filas**.
 * Você pode **cadastrar** (nome, foto e ativo/inativo), **editar**, **excluir** e **adicionar/remover usuários** de cada equipe.

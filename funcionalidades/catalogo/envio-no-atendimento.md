@@ -95,7 +95,7 @@ A mensagem de confirmação informa se o link foi enviado como **botão** ou com
 
 ## ⚙️ Configurar os textos padrão
 
-Em **Configurações → Configurações do Catálogo**, na seção **Envio de produto no atendimento**, você define o que acompanha os envios:
+Em **Configurações de Atendimento → Configurações do Catálogo**, na seção **Envio de produto no atendimento**, você define o que acompanha os envios:
 
 | Opção | O que faz | Regras |
 | --- | --- | --- |

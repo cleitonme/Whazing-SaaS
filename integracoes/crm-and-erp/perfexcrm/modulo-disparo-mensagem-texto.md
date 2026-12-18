@@ -41,7 +41,7 @@ Após instalar o módulo no PerfexCRM, siga os passos abaixo:
 Para configurar corretamente o módulo, você precisa gerar suas credenciais no Whazing:
 
 1. Acesse o **Painel Whazing**
-2. Vá em **Configurações → Canais / API**
+2. Vá em **Automação e Integrações → API**
 3. Crie ou utilize um canal existente
 4. Copie os dados de acesso (URL da API, Token, etc.)
 

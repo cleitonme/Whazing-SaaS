@@ -8,7 +8,7 @@ O recurso **Bloquear Múltiplos Logins** impede que um mesmo usuário acesse o s
 
 Antes de configurar por usuário, o administrador SaaS precisa garantir que a opção esteja visível para as empresas.
 
-Acesse: **SaaS → Configurações → Configurações Gerais**
+Acesse: **Painel SaaS → Sistema → Configurações Gerais**
 
 Localize o item **Ocultar opção Bloquear Múltiplos Logins** e verifique o estado do toggle:
 

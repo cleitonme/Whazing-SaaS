@@ -13,7 +13,7 @@ Primeiro, vamos configurar o canal de WhatsApp no Whazing.
 
 Acesse:
 
-**Configurações → Canais - API → API**
+**Automação e Integrações → API**
 
 Clique em **Adicionar** e selecione um canal de WhatsApp **API não oficial**.
 

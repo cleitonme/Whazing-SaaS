@@ -24,7 +24,7 @@ Durante a configuração, você deverá informar no Whazing:
 
 Esses dados devem ser cadastrados em:
 
-**Módulos SaaS → Canais → Configuração do WABA Incorporado**
+**Painel SaaS → Integrações → WhatsApp Oficial (WABA)**
 
 ***
 
@@ -156,7 +156,7 @@ Com todas essas etapas concluídas:
 ## 🔗 Conectando o WABA no Whazing
 
 1. Ative a opção de WABA Incorporado
-2. Acesse **Canais**
+2. Acesse **Cadastros → Canais**
 3. Clique em **Adicionar canal**
 
 <figure><img src="../../.gitbook/assets/image (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1).png" alt=""><figcaption></figcaption></figure>

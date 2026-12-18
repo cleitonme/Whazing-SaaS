@@ -52,7 +52,7 @@ Dentro do resumo automático diário aparece a opção **Enviar o resumo no grup
 
 ## 📝 Aba Resumos
 
-No topo da aba, a tela avisa: *“Os resumos usam a mesma IA e a mesma cota mensal do Copilot de atendimento da sua empresa.”* O botão **Configurar IA** leva direto para **Configurações → Serviços de IA** (veja [Limite de uso da IA](../../atendimento/assistente-ia-menu-copiloto/limite-de-uso-da-ia.md)).
+No topo da aba, a tela avisa: *“Os resumos usam a mesma IA e a mesma cota mensal do Copilot de atendimento da sua empresa.”* O botão **Configurar IA** leva direto para **Automação e Integrações → Serviços de IA** (veja [Limite de uso da IA](../../atendimento/assistente-ia-menu-copiloto/limite-de-uso-da-ia.md)).
 
 ### Filtros e botões
 

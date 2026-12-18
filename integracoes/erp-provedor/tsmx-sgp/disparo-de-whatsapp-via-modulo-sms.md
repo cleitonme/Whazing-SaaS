@@ -18,7 +18,7 @@ Se você ainda não possui um token, siga os passos:
 No Whazing
 
 1. Acesse:\
-   **Configurações → Canais/API → API**
+   **Automação e Integrações → API**
 2. Clique em **Adicionar**
 3. Preencha:
    * **Nome:** qualquer nome (ex: "API WhatsApp")

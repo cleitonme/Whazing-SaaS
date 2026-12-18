@@ -57,8 +57,8 @@ Acesse [https://www.connectionhub.com.br/](https://www.connectionhub.com.br/) e 
 
 ### 4. Cole o token no Whazing
 
-1. No Whazing, vá em **Configurações → Canais-API → Token Hub**.
-2. Cole o token no campo do **Connection Hub**.
+1. No Whazing, vá em **Cadastros → Canais** e abra o canal do Hub (ou adicione um canal do tipo **Connection Hub**).
+2. Cole o token no campo **Token Hub ConnectionHub**.
 3. Salve.
 
 ### 5. Adicione o canal

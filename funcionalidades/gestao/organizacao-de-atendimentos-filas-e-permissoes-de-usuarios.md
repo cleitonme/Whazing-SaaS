@@ -132,7 +132,7 @@ Quando um atendimento é transferido para outra fila:
 
 #### ⚙️ Configurações Gerais que Afetam a Visualização <a href="#configuracoes-gerais-que-afetam-a-visualizacao" id="configuracoes-gerais-que-afetam-a-visualizacao"></a>
 
-No menu **Configurações Gerais**, existem opções importantes que influenciam o comportamento dos tickets. Para alterar acesse Configurações - Configurações
+No card **Configurações do Atendimento**, existem opções importantes que influenciam o comportamento dos tickets. Para alterar, acesse **Configurações de Atendimento → Configurações do Atendimento**.
 
 ***
 
@@ -214,6 +214,6 @@ Mesmo que todos tenham acesso ao sistema, cada um verá apenas o que é permitid
 * 📂 Filas organizam e separam atendimentos
 * 👤 Usuários só veem filas que têm acesso
 * 🔄 Transferências mudam permissões de visualização
-* ⚙ Configurações Gerais podem restringir ainda mais
+* ⚙ Configurações do Atendimento podem restringir ainda mais
 * 🔒 Tickets podem ser privados
 * 🔄 Sempre deslogar e logar após alterar permissões
