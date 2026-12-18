@@ -4,7 +4,7 @@
 
 ### 🔧 Painel SaaS e Administração
 
-- **Empresas bloqueadas:** adicionada opção para liberar o acesso de empresas bloqueadas diretamente pelo Painel SaaS.
+- **Usuarios bloqueadas:** adicionada opção para liberar o acesso de usuarios bloqueadas diretamente pelo Painel SaaS.
 - **Empresas inativas:** novo filtro na listagem de empresas para identificar empresas sem atividade, considerando um período sem login de usuários e sem canais conectados.
 - **Teste de configuração S3:** adicionado botão para testar as configurações de armazenamento S3 diretamente pelo Painel SaaS.
 - **Cadastro de integrações:** adicionado botão para validar os dados cadastrados, facilitando a identificação de configurações incorretas.
