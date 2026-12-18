@@ -56,6 +56,8 @@ Se precisar, abra as **Configurações avançadas**.
 
 Este é o **prompt principal**: as instruções que definem como sua IA se comporta, o que ela pode e não pode fazer e como ela conversa com seus clientes.
 
+> 💡 Depois de criar, a aba **Personalidade** ganha também o card **Estilo de atendimento da IA** (tom de voz, formalidade, tamanho das respostas etc.). Veja [Estilo de atendimento da IA](estilo-de-atendimento.md).
+
 Exemplo:
 
 ```
@@ -105,6 +107,8 @@ Sua IA pode consultar uma **base de conhecimento** para responder melhor. Isso �
 ## ✅ Passo 8 — Revisão
 
 Confira tudo antes de criar sua integração:
+
+> 🧪 Nesta etapa aparece o botão **Testar conexão**. Ele valida os dados preenchidos agora, **sem salvar e sem conectar a um canal**. Veja [Configuração](../../configuracao.md#testar-a-conexão-antes-de-salvar).
 
 * Nome
 * Modelo
@@ -160,14 +164,20 @@ Acima das abas fica o card de status **“Sua integração está X% pronta”**,
 | Aba | O que configura | Documentação |
 | --- | --- | --- |
 | **Geral** | IA compartilhada do sistema ou própria API, provedor, modelo, URL base, API Key e teste de conexão | [Provedor personalizado](configurando-provedor-de-ia-personalizado-openai-compativel.md) |
-| **Personalidade** | Modelo de atendimento, prompt principal/secundário e **Qualificação de leads** | [Instruções eficientes](como-criar-instrucoes-eficientes-para-atendimento-automatico-com-ia.md) · [Qualificação](qualificacao-de-leads.md) |
+| **Personalidade** | Estilo de atendimento, modelo de atendimento, prompt principal/secundário e **Qualificação de leads** | [Estilo de atendimento](estilo-de-atendimento.md) · [Instruções eficientes](como-criar-instrucoes-eficientes-para-atendimento-automatico-com-ia.md) · [Qualificação](qualificacao-de-leads.md) |
 | **Comportamento** | Histórico de atendimentos anteriores e tempo de espera para resposta | [Comportamento](comportamento.md) |
 | **Automação** | Transferência por filas/palavras-chave, usuários, chatbot, etiquetas, Kanban, arquivos, chave PIX, agendamento e Chat Externo | [Etiquetas e Kanban](etiquetas-automaticas-e-kanban-com-ia.md) · [Arquivos](envio-de-arquivos-via-ia.md) · [PIX](botao-pix-automatico-no-atendimento.md) · [Agendamento pela IA](../../../funcionalidades/agenda/agendamento-pela-recepcao-inteligente.md) · [Chat Externo](chat-externo-na-recepcao-inteligente.md) |
 | **Conhecimento** | Base de conhecimento, busca na web, MCP e correspondência semântica | [Base de conhecimento](base-de-conhecimento.md) · [Busca na web](busca-na-web.md) · [MCP](mcp-e-ferramentas-de-ia.md) · [Busca semântica](busca-semantica.md) |
-| **Produtos** | Catálogo consultado pela IA: escopo, disponibilidade, fotos, links e escolha do produto | [Catálogo na Recepção Inteligente](catalogo-na-recepcao-inteligente.md) |
+| **Produtos** | Catálogo consultado pela IA: comportamento das respostas com produtos, escopo, disponibilidade, fotos, links e escolha do produto | [Catálogo na Recepção Inteligente](catalogo-na-recepcao-inteligente.md) · [Comportamento do catálogo](comportamento-do-catalogo-na-ia.md) |
 | **Voz** | Respostas por áudio (provedor, modelo e quando enviar áudio) | [Resposta por áudio](configuracao-de-resposta-por-audio.md) |
 | **Followup** | Follow-up automático e ausência de resposta | [Follow-up](follow-up-recepcao-inteligente.md) |
 | **Avançado** | Parâmetros técnicos (tokens, temperatura, tentativas) e Command Analyzer (IA 2) | [Provedor personalizado](configurando-provedor-de-ia-personalizado-openai-compativel.md) |
+
+### 🧪 Testar conexão no fim da edição
+
+No fim da tela de edição (abaixo das abas, em **Testar integração**), além do teste da IA, existe o bloco **Testar conexão**: ele usa os dados preenchidos agora e mostra **Conectado** ou **Erro na conexão**, com orientação do que revisar. Nada é salvo nem conectado a um canal. Veja [Configuração](../../configuracao.md#testar-a-conexão-antes-de-salvar).
+
+***
 
 ### ⚙️ Parâmetros Técnicos (aba Avançado)
 

@@ -28,6 +28,8 @@ Na integração, abra a aba **Conhecimento → Configuração de Busca Web**.
 * **Habilitar Busca Web** → Ativa ou desativa a busca na web
 * **Chave API Tavily** → Sua chave do Tavily (obtenha gratuitamente em [tavily.com](https://tavily.com) — 1.000 buscas/mês)
 * **Nome da Empresa** → Adicionado automaticamente às buscas para melhor relevância
+* **Máximo de Páginas** → Quantidade de páginas para buscar, de **1 a 10**
+* **Tamanho Máximo do Conteúdo** → Caracteres por página, de **500 a 5.000**
 
 ⚠️ Não use `https://` ou `www.` no domínio.
 
@@ -63,7 +65,9 @@ https://www.doc.whazing.com.br
 
   Ex.: `doc.site.com.br`
 
-* **Prompt Customizado (Opcional)** — deixe vazio para usar o prompt padrão. Use as variáveis do sistema.
+* **Prompt Customizado (Opcional)** — deixe vazio para usar o prompt padrão. No prompt personalizado, use `{searchResults}` para inserir os resultados da busca. Você também pode usar `{searchQuery}` (consulta pesquisada) e `{date}` (data da busca).
+
+> ⚠️ **O sistema confere o `{searchResults}` na hora de salvar.** Se o prompt personalizado estiver preenchido sem `{searchResults}`, o campo fica marcado com erro e mostra: *"Inclua {searchResults} no prompt para que a IA possa usar os resultados da busca na web."* A integração **não é salva** até corrigir o texto ou esvaziar o campo.
 
 ***
 
@@ -201,6 +205,8 @@ Se quiser personalizar, você pode usar as seguintes variáveis:
 ```
 
 ⚠️ Se deixar vazio, o sistema usa o modelo padrão automaticamente.
+
+⚠️ **Sem a variável `{searchResults}` o prompt não é aceito.** A tela avisa: *"Inclua {searchResults} no prompt para que a IA possa usar os resultados da busca na web."*
 
 ***
 

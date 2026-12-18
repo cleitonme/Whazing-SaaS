@@ -25,10 +25,11 @@ A tela é exclusiva para os perfis **Admin** e **Supervisor**.
 
 | Tipo                     | Passos do wizard                                                                        |
 | ------------------------ | --------------------------------------------------------------------------------------- |
-| **Recepção Inteligente** | Nome → Modelo → IA → Personalidade → Ações Automáticas → Fonte de Informações → Revisão |
+| **Recepção Inteligente** | Nome → Modelo → IA → Personalidade → Qualificação de Leads → Ações Automáticas → Fonte de Informações → Revisão |
 | **Demais integrações**   | Nome → Configuração (dados de conexão) → Revisão                                        |
 
-4. Ao finalizar, a integração aparece na lista como um cartão.
+4. Na etapa **Revisão**, clique em **Testar conexão** para conferir os dados antes de criar (veja abaixo).
+5. Ao finalizar, a integração aparece na lista como um cartão.
 
 > 💡 Todas as integrações são criadas pelo wizard — não existe mais o formulário antigo de criação.
 
@@ -77,6 +78,58 @@ Cada cartão na lista possui 4 ações:
 | ✏️ **Editar**   | Abre as configurações avançadas da integração (dados de conexão, opções e "Ausência de Resposta") |
 | 📋 **Duplicar** | Cria uma cópia da integração com o nome "(cópia)"                                                 |
 | 🗑️ **Excluir** | Remove a integração (não é possível excluir integrações já usadas ou atribuídas a uma fila)       |
+
+***
+
+## 🧪 Testar a conexão antes de salvar
+
+O botão **Testar conexão** valida os dados da integração **sem salvar e sem conectar a um canal**. Ele usa exatamente o que está preenchido na tela naquele momento.
+
+Onde ele aparece:
+
+* **Ao criar** — na etapa **Revisão** do wizard, antes de clicar para criar a integração;
+* **Ao editar** — no fim da tela de edição, abaixo das configurações de **Cliente sem resposta**.
+
+A própria tela explica: *"Usa os dados preenchidos agora. Nada é salvo nem conectado a um canal."* Ao clicar, o botão mostra **Testando conexão...** até terminar.
+
+### Quais integrações podem ser testadas
+
+* **Recepção Inteligente** — confere o provedor de IA, o modelo, a URL base (quando própria) e a API Key;
+* **Typebot**;
+* **2ª via de boletos e Desbloqueio de confiança** — Asaas, IXC, SGP/TSMX, Atlaz, HubSoft e ReceitaNET;
+* **Criar Chamado Atlaz**;
+* **Criar Chamado GLPI** e **Consultar Chamado GLPI**.
+
+> ⚠️ A tela de teste não aparece para o tipo **N8N** antigo. Os demais tipos não listados também não oferecem o botão.
+
+### Resultado do teste
+
+| Resultado | O que significa |
+| --- | --- |
+| ✅ **Conectado** | O serviço aceitou os dados preenchidos. A conexão está funcionando |
+| ❌ **Erro na conexão** | Algo falhou. A mensagem abaixo do título explica o motivo e o que revisar |
+
+Nas integrações comuns, o sucesso mostra: *"O serviço aceitou os dados preenchidos."*
+
+No **Typebot**, o sucesso mostra: *"O endereço do serviço respondeu. O identificador do fluxo só será confirmado ao iniciar uma conversa real."*
+
+Na **Recepção Inteligente**, o sucesso mostra: *"A IA respondeu com os dados atuais. A conexão está funcionando."*
+
+### Mensagens de erro e o que fazer
+
+| Mensagem | O que revisar |
+| --- | --- |
+| **Faltam dados para o teste** | Preencha os campos obrigatórios que a própria mensagem lista (ex.: URL, API Key, Client ID, Client Secret, Username, Password, APP Token, USER Token, App SGP) |
+| **Revise a URL. Use um endereço completo que comece com http:// ou https://.** | Corrija o endereço informado |
+| **O serviço respondeu, mas não aceitou os dados de acesso...** | Revise token, chave, usuário e senha |
+| **Não foi possível falar com o serviço...** | Confira a URL e se o sistema está ligado e acessível |
+| **O serviço respondeu de forma diferente do esperado...** | Confira a URL e os dados informados |
+| **Revise o provedor de IA, o modelo e a chave de API...** | Na Recepção Inteligente: dados de IA incompletos ou sem crédito/limite disponível |
+| **Não foi possível concluir o teste agora...** | Tente novamente em alguns instantes |
+
+> 💡 O resultado do teste é limpo quando você troca o **tipo** da integração. Depois de corrigir um dado, clique em **Testar conexão** de novo.
+
+> ⚠️ **Testar não salva.** Depois de um teste bem-sucedido, clique em **Salvar** (na edição) ou finalize o wizard (na criação) para guardar a integração.
 
 ***
 

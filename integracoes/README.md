@@ -31,7 +31,10 @@ O cadastro de uma integração é feito por um **assistente guiado (wizard)**:
 
 1. Clique em **Adicionar** e escolha o tipo de integração;
 2. Siga os passos do wizard (nome, dados de conexão e revisão);
-3. O sistema abre o assistente **"Vamos ativar sua integração"**, que cria (ou reutiliza) a **fila**, vincula os **canais** e confirma a ativação.
+3. Na etapa **Revisão**, use **Testar conexão** para validar os dados preenchidos antes de criar;
+4. O sistema abre o assistente **"Vamos ativar sua integração"**, que cria (ou reutiliza) a **fila**, vincula os **canais** e confirma a ativação.
+
+> 🧪 O botão **Testar conexão** também aparece no fim da edição de cada integração. Ele confere os dados sem salvar e sem conectar a um canal. Veja [Configuração](configuracao.md#testar-a-conexão-antes-de-salvar).
 
 💡 O passo a passo completo está em [Configuração](configuracao.md).
 

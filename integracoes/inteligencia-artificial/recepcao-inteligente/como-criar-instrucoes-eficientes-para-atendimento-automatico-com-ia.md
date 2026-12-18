@@ -32,6 +32,14 @@ Você pode **trocar de modelo a qualquer momento** — ao selecionar, o prompt p
 
 ***
 
+### 🎨 Estilo de atendimento
+
+Acima do prompt, o card **Estilo de atendimento da IA** permite escolher o **como** a IA fala: tom de voz, formalidade, tamanho das respostas, cumprimento, dados que ela pode pedir, forma de apresentar o catálogo e quando encaminhar para uma pessoa. As opções não substituem as regras de segurança, preço ou transferência.
+
+📖 [Estilo de atendimento da IA — passo a passo](estilo-de-atendimento.md)
+
+***
+
 ### 🔧 Variáveis disponíveis
 
 O sistema insere automaticamente informações atuais no prompt, usando as variáveis. Na tela, basta **clicar em uma variável para copiá-la**:

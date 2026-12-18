@@ -21,6 +21,10 @@ Esse recurso ajuda a reduzir a carga da equipe, garantindo que o cliente seja di
 
 ## 🆕 Novidades
 
+* **Estilo de atendimento** — escolha tom de voz, formalidade, tamanho das respostas, cumprimento, dados que a IA pode pedir e quando encaminhar para uma pessoa. [Como configurar →](estilo-de-atendimento.md)
+* **Comportamento do catálogo** — defina quando e como a IA apresenta produtos, a ordem, os campos destacados e o que fazer sem resultado. [Como configurar →](comportamento-do-catalogo-na-ia.md)
+* **Modelos prontos de follow-up** — prompts de follow-up prontos, com prévia e atalhos de comando. [Follow-up →](follow-up-recepcao-inteligente.md)
+* **Testar conexão** — valide os dados da integração antes de salvar, sem conectar a um canal. [Configuração →](../../configuracao.md#testar-a-conexão-antes-de-salvar)
 * **Qualificação de leads** — a IA faz perguntas, registra as respostas e classifica o contato para a equipe. [Como configurar →](qualificacao-de-leads.md)
 * **Simulador reformulado** — janela flutuante, escolha de contato e leituras reais (Base de Conhecimento, catálogo, busca web e MCP), sem nenhuma escrita real. [Como testar →](simulador-de-conversa.md)
 * **Catálogo** — a IA consulta produtos, informa disponibilidade, envia fotos e registra a escolha do cliente. [Catálogo na Recepção →](catalogo-na-recepcao-inteligente.md)
@@ -80,11 +84,11 @@ Após criar, o botão **Editar** abre as **informações avançadas** em abas:
 | Aba | O que configura | Documentação |
 | --- | --- | --- |
 | **Geral** | IA do sistema ou própria API, provedor, modelo, URL base, API Key e teste de conexão | [Criar e ativar](como-ativar-a-integracao.md) · [Provedor personalizado](configurando-provedor-de-ia-personalizado-openai-compativel.md) |
-| **Personalidade** | Modelo de atendimento, prompt principal/secundário e **Qualificação de leads** | [Instruções eficientes](como-criar-instrucoes-eficientes-para-atendimento-automatico-com-ia.md) · [Qualificação](qualificacao-de-leads.md) |
+| **Personalidade** | Estilo de atendimento, modelo de atendimento, prompt principal/secundário e **Qualificação de leads** | [Estilo de atendimento](estilo-de-atendimento.md) · [Instruções eficientes](como-criar-instrucoes-eficientes-para-atendimento-automatico-com-ia.md) · [Qualificação](qualificacao-de-leads.md) |
 | **Comportamento** | Histórico de atendimentos anteriores e tempo de espera para resposta | [Comportamento](comportamento.md) |
 | **Automação** | Transferência por filas, usuários, chatbot, etiquetas, Kanban, arquivos, chave PIX, agendamento e **Chat Externo** | [Etiquetas e Kanban](etiquetas-automaticas-e-kanban-com-ia.md) · [Arquivos](envio-de-arquivos-via-ia.md) · [PIX](botao-pix-automatico-no-atendimento.md) · [Agendamento pela IA](../../../funcionalidades/agenda/agendamento-pela-recepcao-inteligente.md) · [Chat Externo](chat-externo-na-recepcao-inteligente.md) |
-| **Conhecimento** | Base de conhecimento, busca na web, MCP e busca semântica | [Base de conhecimento](base-de-conhecimento.md) · [Busca na web](busca-na-web.md) · [MCP](mcp-e-ferramentas-de-ia.md) · [Busca semântica](busca-semantica.md) |
-| **Produtos** | Catálogo consultado pela IA: escopo, estoque, fotos, links e escolha do produto | [Catálogo na Recepção Inteligente](catalogo-na-recepcao-inteligente.md) |
+| **Conhecimento** | Base de conhecimento (incluindo busca somente vetorial), busca na web, MCP e busca semântica | [Base de conhecimento](base-de-conhecimento.md) · [Busca na web](busca-na-web.md) · [MCP](mcp-e-ferramentas-de-ia.md) · [Busca semântica](busca-semantica.md) |
+| **Produtos** | Catálogo consultado pela IA: comportamento das respostas, escopo, estoque, fotos, links e escolha do produto | [Catálogo na Recepção Inteligente](catalogo-na-recepcao-inteligente.md) · [Comportamento do catálogo](comportamento-do-catalogo-na-ia.md) |
 | **Voz** | Respostas por áudio | [Resposta por áudio](configuracao-de-resposta-por-audio.md) |
 | **Followup** | Follow-up automático e ausência de resposta | [Follow-up](follow-up-recepcao-inteligente.md) |
 | **Avançado** | Parâmetros técnicos (tokens, temperatura, tentativas) e Command Analyzer (IA 2) | [Provedor personalizado](configurando-provedor-de-ia-personalizado-openai-compativel.md) |

@@ -113,8 +113,11 @@ Na aba **Conhecimento** você pode escolher como o sistema procura o conteúdo:
 | --- | --- |
 | **Somente palavras-chave** *(padrão)* | O sistema procura a palavra exata nas palavras-chave cadastradas |
 | **Palavras-chave + Busca vetorial** *(recomendado)* | Primeiro filtra por palavra-chave e depois refina por **similaridade de significado** |
+| **Somente busca vetorial (todos os documentos)** | Pesquisa por similaridade em todos os documentos selecionados. **As palavras-chave são ignoradas neste modo** |
 
-Ao ativar a busca vetorial, aparecem dois campos:
+> 💡 Use **Somente busca vetorial** quando quiser que a IA procure por significado em toda a base, sem depender de palavras-chave. Esse modo depende da busca vetorial configurada (Embedding).
+
+Ao escolher uma opção com busca vetorial (combinada ou somente vetorial), aparecem dois campos:
 
 * **Similaridade mínima** — o quanto a mensagem precisa se parecer com o conteúdo (0 a 1). Use **0.70** (equilíbrio ideal). Valores altos (0.85) ficam muito restritos; valores baixos (0.50) trazem conteúdos pouco relacionados.
 * **Máximo de resultados** — quantos itens podem ser enviados à IA por mensagem. Use entre **2 e 4**. Valores altos deixam o prompt pesado e mais caro.
@@ -132,6 +135,8 @@ Se quiser personalizar, siga a regra:
 > * Use a chave **`{content}`** exatamente onde o conteúdo encontrado deve entrar — **sem cifrão**, só chaves
 > * Se esquecer o `{content}`, a IA **não recebe nenhuma informação** da base
 > * O prompt deve ser **curto**: apenas diga o que fazer com o conteúdo
+
+> ⚠️ **O sistema confere o `{content}` na hora de salvar.** Se o prompt personalizado estiver preenchido sem `{content}`, o campo fica marcado com erro e mostra: *"Inclua {content} no prompt para que a IA possa usar as informações encontradas na base de conhecimento."* A integração **não é salva** até corrigir o texto ou esvaziar o campo.
 
 Exemplo de prompt bom:
 

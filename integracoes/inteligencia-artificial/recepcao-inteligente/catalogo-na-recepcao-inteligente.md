@@ -14,6 +14,8 @@ A **Recepção Inteligente** pode consultar o seu catálogo e apresentar produto
 
 > 💡 A aba só funciona depois que a integração está criada. As alterações são salvas junto com a integração — **clique em Salvar** ao terminar.
 
+> 🆕 Com o catálogo ligado, a aba mostra no topo o card **Como a IA consulta e apresenta os produtos**: quando mostrar opções, como ordenar, o que destacar e o que fazer sem resultado. Veja [Comportamento do catálogo na IA](comportamento-do-catalogo-na-ia.md).
+
 ---
 
 ## ✅ Ativar a consulta ao catálogo
@@ -51,8 +53,8 @@ Se nenhuma coleção ou categoria for selecionada, a tela avisa: **"Nenhuma cole
 | **Informar disponibilidade ao cliente** | A IA consulta a disponibilidade antes de responder. Produto **sem quantidade cadastrada** faz a IA dizer que vai confirmar, sem prometer número |
 | **Enviar foto do produto** | A foto sai como mensagem **logo depois da resposta**, com nome e preço na legenda — o mesmo formato do envio feito por um atendente |
 | **Compartilhar o link do produto** | A IA compartilha o link apenas dos produtos que têm **endereço cadastrado** |
-| **Oferecer produtos parecidos** | Ao detalhar um produto, a IA pode citar **até dois** produtos da mesma coleção ou categoria |
-| **Produtos por resposta** | Quantos produtos a IA apresenta por resposta: de **1 a 5**. Poucas opções funcionam melhor na conversa |
+| **Oferecer produtos parecidos** | Quando ligado, a IA pode sugerir produtos da mesma coleção ou categoria. Em **Como sugerir parecidos** (no card de comportamento), você escolhe se sugere **ao detalhar um produto** ou **quando o cliente pedir opções parecidas** |
+| **Produtos por resposta** | Fica no card **Como a IA consulta e apresenta os produtos**: botões **Poucos (3)**, **Moderado (6)**, **Mais opções (10)** ou um valor de **1 a 20**. Poucas opções funcionam melhor na conversa |
 
 > 💡 **Canais e fotos:** em canais que não aceitam vários produtos em uma mensagem só, cada produto sai em uma mensagem separada. Produto sem foto é apresentado em texto.
 >
@@ -140,6 +142,7 @@ A opção **Usar tools nativas da API (avançado)** fica **desativada por padrã
 | **A busca por intenção está desligada. Informe a chave de API para ativá-la.** | Falta configurar a chave de embedding |
 | **Nenhum produto cadastrado no catálogo ainda.** | Não há produtos para preparar |
 | **Não foi possível preparar os produtos.** | Falha ao preparar o lote; tente de novo |
+| **Sem fila ou atendente configurado na aba Automação...** | Você escolheu oferecer atendente quando não encontra produto, mas não há destino configurado |
 
 ---
 
@@ -167,6 +170,23 @@ Não. Só se a opção estiver ligada e se o cliente aceitar falar com um atende
 Na aba **Vendas** do atendimento e no relatório [Vendas da Recepção Inteligente](../../../funcionalidades/catalogo/relatorios.md).
 
 ---
+
+## 🎛️ Estilo das respostas com produtos
+
+Além das opções desta página, o card **Como a IA consulta e apresenta os produtos** (no topo da aba **Produtos**, com o catálogo ligado) define:
+
+* quando a IA mostra opções, pergunta antes ou destaca uma principal;
+* a ordem das opções (relevância, menor/maior preço ou categoria);
+* quantos produtos por resposta (1 a 20);
+* quais campos destacar (descrição, categoria, marca);
+* o que fazer quando não encontra produto ou falta uma informação;
+* o exemplo ilustrativo de conversa.
+
+📖 [Comportamento do catálogo na IA — passo a passo](comportamento-do-catalogo-na-ia.md)
+
+Na aba **Personalidade**, o card [Estilo de atendimento da IA](estilo-de-atendimento.md) também escolhe o formato da apresentação: resumo curto, descrição completa ou comparativo.
+
+***
 
 ## 👣 Próximos passos
 
