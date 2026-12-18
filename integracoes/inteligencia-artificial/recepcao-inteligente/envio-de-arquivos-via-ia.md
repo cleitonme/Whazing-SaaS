@@ -27,7 +27,7 @@ Antes de a IA enviar arquivos, você precisa **cadastrá-los** e **selecioná-lo
 5. Preencha a **descrição** — um nome curto que identifique o arquivo (ex.: `Tela da campanha`)
 6. Clique em **Salvar**
 
-> 💡 O botão **⚙️ Configurações** desta tela abre o mesmo modal de **Embeddings** da Base de Conhecimento (chave do Gemini). Configure uma vez e vale para os dois.
+> 💡 O botão **⚙️ Configurações** desta tela abre a mesma janela de **Busca por significado** (Embeddings) da Base de Conhecimento. A configuração aceita Google Gemini, OpenAI ou outro serviço compatível por URL (como o 9router). Configure uma vez e vale para os dois. Veja [Busca Semântica](busca-semantica.md).
 
 > ⚠️ Cada arquivo cadastrado recebe um **ID** no sistema. Anote o ID do arquivo que a IA deve enviar — ele é usado no comando `{ "sendFile": ID }` mais abaixo.
 

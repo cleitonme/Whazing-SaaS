@@ -29,6 +29,7 @@ Esse recurso ajuda a reduzir a carga da equipe, garantindo que o cliente seja di
 * **Simulador reformulado** — janela flutuante, escolha de contato e leituras reais (Base de Conhecimento, catálogo, busca web e MCP), sem nenhuma escrita real. [Como testar →](simulador-de-conversa.md)
 * **Catálogo** — a IA consulta produtos, informa disponibilidade, envia fotos e registra a escolha do cliente. [Catálogo na Recepção →](catalogo-na-recepcao-inteligente.md)
 * **Chat Externo** — envio do link para o cliente continuar o atendimento pelo navegador. [Como configurar →](chat-externo-na-recepcao-inteligente.md)
+* **Busca por significado com outros provedores** — a busca semântica (Embeddings) agora aceita Google Gemini, OpenAI ou outro serviço compatível por URL, como o 9router. Ao trocar o serviço ou o modelo, é preciso reprocessar o conteúdo. [Como configurar →](busca-semantica.md)
 
 ***
 

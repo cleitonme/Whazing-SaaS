@@ -89,9 +89,10 @@ Sem ela, a busca continua funcionando por **nome, código, categoria e marca**.
 
 ### Como ativar
 
-* A busca por intenção precisa de uma **chave de API** (a mesma configuração de "embedding" usada na Base de Conhecimento).
+* A busca por intenção precisa de uma configuração de **Busca por significado** (Embeddings) ativa — a mesma usada na Base de Conhecimento. Ela aceita a IA incluída no plano ou a sua própria API (Google Gemini, OpenAI ou outro serviço compatível por URL, como o 9router).
 * Se estiver desligada, a tela mostra **"A busca por intenção está desligada. Informe a chave de API para ativá-la."** e o botão **Configurar**.
-* O botão **Configurar** abre a mesma janela de configuração da Base de Conhecimento — a chave é **por empresa** e vale para as duas.
+* O botão **Configurar** abre a mesma janela de configuração da Base de Conhecimento — a configuração é **por empresa** e vale para as duas.
+* Se você trocar o serviço ou o modelo de IA, os produtos também precisam ser reprocessados. Veja [Busca Semântica](busca-semantica.md).
 
 ### Preparar os produtos
 

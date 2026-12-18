@@ -32,10 +32,12 @@ Nessa tela você cadastra as bases. Depois, você as **seleciona** dentro da Rec
 Onde configurar:
 
 1. Na tela **Base de Conhecimento**, clique no botão **⚙️ Configurações** (canto superior direito)
-2. Escolha usar a **IA disponibilizada pelo sistema** ou informe a sua **chave de API do Gemini (Google)**
-3. Clique em **Salvar**
+2. Na janela **Busca por significado**, escolha **Usar a IA incluída no plano** (quando o plano tiver IA para este recurso) ou **Usar minha própria API**
+3. Se escolher a sua própria API, escolha o **Serviço de inteligência artificial**: **Google Gemini**, **OpenAI** ou **Outro serviço por endereço (URL)** (serviço compatível com a API da OpenAI, como o **9router**)
+4. Preencha o **Endereço (URL) do serviço** (quando for por URL), o **Modelo** e a **Chave de acesso**
+5. Clique em **Testar configuração** e, depois de aprovar, em **Salvar**
 
-> 💡 **A mesma chave serve para tudo:** Base de Conhecimento **e** Arquivos da IA. Configure uma vez e pronto.
+> 💡 **A mesma configuração serve para tudo:** Base de Conhecimento, Arquivos da IA, correspondência semântica de arquivos e busca por intenção do catálogo. Configure uma vez e pronto.
 
 > ⚠️ **Sem o Embedding configurado:**
 >
@@ -43,7 +45,11 @@ Onde configurar:
 > * A busca funciona **apenas por palavra-chave exata** (o sistema procura o termo digitado pelo cliente direto nas palavras-chave cadastradas)
 > * A busca por significado (semântica) não é ativada
 
+> ⚠️ **Trocar o serviço ou o modelo de IA torna os dados já processados incompatíveis.** Será necessário **reprocessar** o conteúdo cadastrado (veja **Reprocessamento necessário** na janela **Busca por significado**). Enquanto o reprocessamento não termina, a busca por significado pode não encontrar parte do conteúdo; a busca por palavras continua funcionando.
+
 **Dica final:** se você editar conteúdos depois, clique no botão **Atualizar Vetores** da tela para regenerar a busca inteligente.
+
+📖 Passo a passo completo, incluindo o uso de outros provedores e do 9router: [Busca Semântica](busca-semantica.md).
 
 <figure><img src="../../../.gitbook/assets/configurarembeding.png" alt=""><figcaption></figcaption></figure>
 

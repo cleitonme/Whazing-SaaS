@@ -2,6 +2,8 @@
 
 A **Recepção Inteligente** permite integrar diferentes provedores de IA usando o padrão compatível com a API da OpenAI.
 
+> 💡 Esta página trata do provedor de **conversa** da Recepção Inteligente. Para configurar a **busca por significado (Embeddings)**, inclusive com um provedor personalizado como o **9router**, veja [Busca Semântica](busca-semantica.md).
+
 Isso significa que você não precisa usar apenas os provedores disponíveis no sistema. Também é possível utilizar:
 
 * Provedores externos, como OpenRouter
