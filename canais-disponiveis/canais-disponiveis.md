@@ -109,9 +109,10 @@ Versão não oficial com recursos extras de atendimento:
 * Botão "Copiar e Colar";
 * **Links**;
 * Solicitação de **localização**;
-* Seleção da **cidade do proxy** (simula conexão na região do celular).
+* Seleção da **cidade do proxy** (simula conexão na região do celular);
+* **Chamadas de voz e vídeo** pela própria API Plus, sem precisar do WaCalls (não há transferência de chamadas) — veja [Chamadas de Voz e Vídeo pelo WhatsApp Plus (API Plus)](../integracoes/telefonia/chamadas-whatsapp-plus.md).
 
-**Vantagens:** mais estável que o Baileys, menor consumo da VPS, baixo custo por canal e recursos interativos.
+**Vantagens:** mais estável que o Baileys, menor consumo da VPS, baixo custo por canal, recursos interativos e chamadas de áudio e vídeo sem depender do WaCalls.
 
 ### 💰 Custos dos não oficiais
 
@@ -345,7 +346,7 @@ Canal de **SMS** com integração à [Witi](https://witi.me/).
 | ------------------------------- | --------------------- | ------------------------------------- | ---------------------------------------------------- |
 | **WhatsApp WuzAPI / WhatsMeow** | Não oficial           | Gratuito                              | WhatsApp, mensagens e atendimento                    |
 | **WhatsApp Baileys**            | Não oficial           | Gratuito                              | Descontinuado — desativado por padrão                |
-| **WhatsApp PLUS**               | Não oficial premium   | Pago ao provedor                      | Botões, listas, links e localização                  |
+| **WhatsApp PLUS**               | Não oficial premium   | Pago ao provedor                      | Botões, listas, links, localização e chamadas de voz e vídeo |
 | **Telegram**                    | Oficial (Bot API)     | Gratuito                              | Bot criado no BotFather                              |
 | **Hub MultiAPIWA**              | Oficial / Hub         | R$ 25/canal (mín. R$ 10)              | WhatsApp Oficial, Instagram e Facebook               |
 | **Hub NotificaMe**              | Oficial / Hub         | R$ 50/canal + ativação em WABA/TikTok | WhatsApp, Instagram, Facebook e TikTok               |
