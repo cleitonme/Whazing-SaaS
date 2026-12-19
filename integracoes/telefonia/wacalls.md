@@ -13,6 +13,8 @@
 > **Quando não usar:** se você não quer mexer em servidor, use [Wavoip](configurar_wavoip.md); se já tem central telefônica, use o [Discador SIP](discador-sip.md).
 
 > 🧭 **Comparativo das opções:** [Telefonia](./).
+>
+> 💡 **Usa WhatsApp Plus e quer chamadas de voz e vídeo sem instalar o WaCalls?** Veja [Chamadas de Voz e Vídeo pelo WhatsApp Plus (API Plus)](chamadas-whatsapp-plus.md). Esse recurso é independente do WaCalls e **não oferece transferência de chamadas**.
 
 ### O que é o WaCalls?
 

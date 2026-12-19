@@ -1,12 +1,13 @@
 ---
 description: >-
-  As quatro formas de falar por telefone no Whazing — Wavoip, WaCalls, Discador
-  SIP e Servidor SIP para WhatsApp Oficial — com o que cada uma faz e quanto custa.
+  As cinco formas de falar por telefone no Whazing — Wavoip, WaCalls, Chamadas
+  pelo WhatsApp Plus (API Plus), Discador SIP e Servidor SIP para WhatsApp
+  Oficial — com o que cada uma faz e quanto custa.
 ---
 
 # Telefonia
 
-> **Em palavras simples:** o Whazing faz **ligações de voz** de quatro jeitos diferentes. Esta página explica cada um em linguagem simples para você escolher o certo — sem precisar entender de servidor, ramal ou protocolo.
+> **Em palavras simples:** o Whazing faz **ligações** de cinco jeitos diferentes. Esta página explica cada um em linguagem simples para você escolher o certo — sem precisar entender de servidor, ramal ou protocolo.
 
 ***
 
@@ -16,6 +17,7 @@ description: >-
 | --- | --- | --- |
 | Ligar e receber no **WhatsApp**, oficial **ou** não oficial, com o mínimo de trabalho | **Wavoip** | Conta no serviço Wavoip |
 | Ligar e receber no WhatsApp **não oficial** sem pagar mensalidade | **WaCalls** | Sua VPS (você instala e mantém) |
+| Fazer chamadas de **voz e vídeo** pelo **WhatsApp Plus**, sem instalar o WaCalls | **Chamadas pelo WhatsApp Plus (API Plus)** | Canal WhatsApp Plus (API Plus) |
 | Usar a **sua central telefônica** (PABX, ramais, telefone fixo) dentro do Whazing | **Discador SIP** | Central com WebRTC (ex.: Asterisk, Issabel) |
 | Atender ligações do **WhatsApp Oficial da Meta** com ramais e fila de atendimento | **Servidor SIP para WhatsApp API Oficial** | API Oficial de nuvem (Cloud API), sem COEX |
 
@@ -47,6 +49,22 @@ description: >-
 * ⚠️ Recurso **novo e experimental**: a Meta pode mudar o funcionamento das chamadas a qualquer momento.
 
 👉 [Instalar e configurar o WaCalls](wacalls.md) · [Usar no dia a dia](../../funcionalidades/wacalls-uso.md)
+
+***
+
+## 📲 Chamadas pelo WhatsApp Plus (API Plus)
+
+**Serve para:** fazer e receber chamadas de **voz e vídeo** pelo **canal WhatsApp Plus**, sem instalar o WaCalls.
+
+* ✅ Funciona **direto pela API Plus**, usando a mesma conexão do canal;
+* ✅ **Chamadas de vídeo** quando o provedor do canal oferece suporte;
+* ✅ Não exige instalar nada na sua VPS;
+* ✅ Usa o **mesmo relatório de ligações** do WaCalls (com gravação, quando ativada);
+* ⚠️ **Não oferece transferência de chamadas**;
+* ⚠️ Precisa que o dono do SaaS libere o módulo, que o canal esteja com a opção de chamadas ligada e que o usuário tenha permissão;
+* ⚠️ Recurso mais novo: o comportamento depende do provedor do canal e do suporte do sistema.
+
+👉 [Chamadas de Voz e Vídeo pelo WhatsApp Plus (API Plus)](chamadas-whatsapp-plus.md)
 
 ***
 
@@ -84,6 +102,8 @@ description: >-
 | --- | --- |
 | "Quero começar hoje, sem mexer em servidor" | **Wavoip** |
 | "Não quero pagar mensalidade e tenho VPS com folga" | **WaCalls** |
+| "Uso WhatsApp Plus e quero voz e vídeo sem instalar o WaCalls" | **Chamadas pelo WhatsApp Plus (API Plus)** |
+| "Preciso transferir chamada para outro atendente" | **WaCalls**, **Wavoip** ou **Discador SIP** (a API Plus não transfere) |
 | "Já tenho PABX/ramais na empresa" | **Discador SIP** |
 | "Tenho WhatsApp Oficial e quero fila de voz com ramais" | **Servidor SIP API Oficial** |
 
@@ -93,6 +113,7 @@ description: >-
 
 ## 📚 Veja também
 
+* [Chamadas de Voz e Vídeo pelo WhatsApp Plus (API Plus)](chamadas-whatsapp-plus.md)
 * [Chamadas de Voz (WaCalls) — uso no dia a dia](../../funcionalidades/wacalls-uso.md)
 * [Chamadas Internas](../../funcionalidades/chamadas-internas.md)
 * [Bloquear Chamadas do WhatsApp](../../canais-disponiveis/bloquear-chamadas.md)

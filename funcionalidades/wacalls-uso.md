@@ -3,6 +3,8 @@
 O **WaCalls** é o recurso do Whazing que permite **fazer e receber chamadas de voz do WhatsApp direto no sistema** — sem celular na mesa e sem trocar de tela. A ligação toca nos computadores dos atendentes, e o atendimento do cliente é organizado automaticamente.
 
 > 💡 Esta página mostra o **dia a dia do recurso**: como configurar no sistema, como as ligações são distribuídas e como funcionam a gravação e a transcrição. Para **instalar o servidor** WaCalls (parte técnica, na VPS), veja [Instalação do WaCalls](../integracoes/telefonia/wacalls.md).
+>
+> 🔎 **Usa canal WhatsApp Plus (API Plus)?** Também é possível fazer e receber chamadas de voz e vídeo diretamente pela API Plus, sem instalar o WaCalls. Veja [Chamadas de Voz e Vídeo pelo WhatsApp Plus (API Plus)](../integracoes/telefonia/chamadas-whatsapp-plus.md). Esse recurso é independente do WaCalls e não oferece transferência de chamadas.
 
 ***
 

@@ -105,9 +105,22 @@ Se nenhum canal corresponder, a tela mostra **"Nenhum canal corresponde aos filt
 
 ***
 
+## 📲 Chamadas de voz e vídeo pelo WhatsApp Plus (API Plus)
+
+No card **Chamadas** aparece a opção **"Permitir chamadas de voz e vídeo neste canal"** para canais **WhatsApp Plus**.
+
+* Ela **nasce ativada**.
+* Ao desligar, o discador e as configurações de chamada somem do atendimento deste canal, e o servidor também passa a recusar qualquer tentativa de ligação por ele.
+* A opção só aparece quando o dono do SaaS ligou o módulo **"Chamadas pelo canal Whatsapp Plus"** no Painel SaaS (em **WhatsApp Plus**).
+* Além dessa chave, o usuário precisa ter **permissão de chamadas** no canal (em **Usuários → Chamadas de Voz (Whatsapp Plus)**).
+
+> 💡 As chamadas pela API Plus são **independentes do WaCalls** e **não oferecem transferência de chamadas**. Veja o passo a passo em [Chamadas de Voz e Vídeo pelo WhatsApp Plus (API Plus)](../integracoes/telefonia/chamadas-whatsapp-plus.md).
+
+***
+
 ## ☎️ Chamadas — permitir pedir autorização para ligar (API oficial)
 
-Na aba **Configurações Avançadas** do canal existe o card **Chamadas**. Além dos campos de chamada (como o token do Wavoip e a opção de não criar ticket para chamadas), ele traz uma opção específica da **API oficial do WhatsApp (WABA)**:
+Na aba **Configurações Avançadas** do canal existe o card **Chamadas**. Além dos campos de chamada (como o token do Wavoip e a opção de não criar ticket para chamadas), ele traz a opção de **chamadas de voz e vídeo pelo WhatsApp Plus** (veja abaixo) e uma opção específica da **API oficial do WhatsApp (WABA)**:
 
 > **"Permitir pedir autorização para ligar"**
 

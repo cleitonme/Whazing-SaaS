@@ -22,9 +22,21 @@ A **WhatsApp API PLUS** é uma **API não oficial** que conecta seu WhatsApp ao 
 * **Botão “Copiar e colar”** — facilita copiar texto.
 * **Links clicáveis** — abrir sites direto do chat.
 * **Solicitação de localização** — usuário envia a localização automaticamente.
+* **Chamadas de voz e vídeo** — faça e receba chamadas de voz e vídeo diretamente pela API Plus, sem precisar do WaCalls. **Não há suporte à transferência de chamadas.** Veja [Chamadas de Voz e Vídeo pelo WhatsApp Plus](../../../integracoes/telefonia/chamadas-whatsapp-plus.md).
 * **Campanhas de chamada de voz** — ligue para uma lista de contatos e toque um áudio gravado quando a pessoa atender. Requer o adicional **Campanhas de chamada de voz**; veja [Campanha de Chamadas (áudio)](../../../funcionalidades/automacao/campanha/campanha-de-chamadas.md).
 
 Em termos simples: são funcionalidades que deixam a conversa mais automática e profissional.
+
+***
+
+## 🧭 Administração no Painel SaaS
+
+Quem é dono do SaaS administra os canais WhatsApp Plus em **Painel SaaS → WhatsApp Plus**. Nessa tela ficam:
+
+* **Gerenciador API Plus** — modos de token (servidor próprio ou tokens manuais), situação do servidor, instâncias, reinício do servidor e a chave geral de chamadas. Veja [Gerenciador API Plus](gerenciador-api-plus.md).
+* **Gerenciamento de Tokens Plus** — cadastro, importação por planilha ou copiar e colar, validação, filtros e exclusão de tokens. Veja [Gerenciamento de Tokens Plus](gerenciamento-de-tokens-plus.md).
+* **Geração Automática de Token** — geração automática de tokens no seu servidor Uazapi. Veja [Geração Automática de Token](geracao-automatica-token.md).
+* **Canais WhatsApp Plus Cadastrados** — lista dos canais e edição de servidor/token. Veja [Canais WhatsApp Plus Cadastrados](canais-whatsapp-plus-cadastrados.md).
 
 ***
 
@@ -102,6 +114,7 @@ Para obter melhor estabilidade e comportamento mais realista da conexão:
 * **VPS**: servidor virtual onde o sistema roda (painel / backend).
 * **QR Code**: código que você escaneia com o WhatsApp para conectar o canal.
 * **Baileys**: outra forma de conectar WhatsApp (biblioteca) — usamos aqui para explicar a troca entre modos.
+* **Gestor**: o painel onde os tokens são disponibilizados depois da compra, com servidor e token para copiar (ou exportar em planilha).
 
 ***
 
@@ -162,7 +175,13 @@ R: Se comprou perto do vencimento, é possível que tenha sido cobrado na compra
 R: Não — **desconto só para pacotes oficiais** (10, 20, 40). No exemplo: 10 → R$ 35,00 + 1 → R$ 5,00 = R$ 40,00.
 
 **P: O que é “token” e onde pego?**\
-R: Token é uma chave gerada para conectar na api plus adquirir pela nossa loja [https://loja.whazing.com.br](https://loja.whazing.com.br/) após pagamento os tokens estaram disponivel em "**API Plus & Licenças" na loja indicando servidor e token para copiar**
+R: Token é uma chave gerada para conectar na api plus adquirir pela nossa loja [https://loja.whazing.com.br](https://loja.whazing.com.br/) após pagamento os tokens estaram disponivel em "**API Plus & Licenças" na loja indicando servidor e token para copiar** — e também podem ser importados no Gerenciamento de Tokens Plus.
+
+**P: As chamadas pela API Plus precisam do WaCalls?**\
+R: Não. As chamadas de voz e vídeo saem pela própria API Plus. Leia a página [Chamadas de Voz e Vídeo pelo WhatsApp Plus](../../../integracoes/telefonia/chamadas-whatsapp-plus.md).
+
+**P: Posso transferir uma chamada feita pela API Plus?**\
+R: Não. As chamadas pela API Plus **não suportam transferência de chamadas**.
 
 <figure><img src="../../../.gitbook/assets/image (2).png" alt=""><figcaption></figcaption></figure>
 
