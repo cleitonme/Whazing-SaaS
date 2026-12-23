@@ -2,7 +2,7 @@
 
 Nesta seção você encontra como conectar o Whazing a outros sistemas e serviços:
 
-* **Inteligência Artificial** — Recepção Inteligente (pré-atendimento com IA) e transcrição de áudio;
+* **Inteligência Artificial** — Recepção Inteligente (pré-atendimento com IA), Conexões de IA (MCP para assistentes de IA) e transcrição de áudio;
 * **ERP / Provedores** — 2ª via de boletos, desbloqueio de confiança e abertura de chamados com **IXC Soft**, **TSMX SGP**, **HubSoft**, **Atlaz** e **ReceitaNET**;
 * **Chatbots e fluxos** — **Typebot**;
 * **Chamados** — **GLPI** (criar e consultar chamados);
@@ -22,6 +22,8 @@ Todas as integrações de atendimento (Recepção Inteligente, Typebot, boletos,
 A tela é exclusiva para os perfis **Admin** e **Supervisor** e exibe um cartão para cada integração criada, com as ações **Ativar**, **Editar**, **Duplicar** e **Excluir**.
 
 > 🔹 **Webhooks e N8N** não ficam mais nesta tela — são configurados em **Automação e Integrações → Webhooks/N8N**. Veja a seção [Webhooks](webhooks/README.md).
+>
+> 🔹 **Conexões de IA** não ficam nesta tela. O módulo **Conexões de IA** (MCP) é acessado em **Automação e Integrações → Conexões de IA**, é exclusivo do perfil **Admin** e conecta um assistente de IA aos dados da empresa. Veja [Conexões de IA](inteligencia-artificial/conexoes-de-ia/README.md).
 
 ***
 
@@ -64,7 +66,8 @@ As integrações são vinculadas às **filas** e podem iniciar automaticamente a
 ## 📚 Páginas desta seção
 
 * [Configuração](configuracao.md) — como criar e ativar uma integração passo a passo;
-* [Inteligência Artificial](inteligencia-artificial/README.md) — Recepção Inteligente e transcrição de áudio;
+* [Inteligência Artificial](inteligencia-artificial/README.md) — Recepção Inteligente, Conexões de IA e transcrição de áudio;
+* [Conexões de IA](inteligencia-artificial/conexoes-de-ia/README.md) — módulo MCP para conectar assistentes de IA aos dados da empresa;
 * [CRM & ERP](crm-and-erp/README.md) — WooCommerce e PerfexCRM;
 * [API](api/README.md) — endpoints para enviar mensagens, consultar contatos e mais;
 * [Webhooks](webhooks/README.md) — Webhook e N8N;

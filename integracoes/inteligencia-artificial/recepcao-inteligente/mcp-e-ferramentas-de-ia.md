@@ -1,5 +1,7 @@
 # MCP e Ferramentas de IA
 
+> 🧭 **Esta página trata do MCP que a Recepção Inteligente consulta** (o servidor MCP externo que a IA que atende o cliente pode usar). Se você procura o módulo que expõe o Whazing como **servidor MCP** para um assistente de IA que você mesmo usa (Claude Code, Cursor, VS Code com Copilot, Claude para computador ou opencode), veja [Conexões de IA](../conexoes-de-ia/README.md).
+
 A **Recepção Inteligente** suporta o uso de **MCP (Model Context Protocol)**.
 
 Com esse recurso, a Inteligência Artificial pode utilizar ferramentas externas configuradas no MCP para **pesquisar informações e consultar conteúdos disponíveis em outras fontes**.
