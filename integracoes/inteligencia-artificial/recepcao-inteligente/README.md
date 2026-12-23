@@ -21,6 +21,8 @@ Esse recurso ajuda a reduzir a carga da equipe, garantindo que o cliente seja di
 
 ## 🆕 Novidades
 
+* **MCP com autenticação (novo)** — o servidor MCP da integração pode exigir **Token (Bearer)**, **Chave de API em um cabeçalho** ou **Cabeçalhos HTTP personalizados**. Também dá para **Testar conexão** antes de salvar. [Como configurar →](mcp-e-ferramentas-de-ia.md)
+* **Base de conhecimento — "Usar todas" (mudou)** — a antiga opção **"Selecionar"** deu lugar a **Quais bases a IA pode usar**, com **Usar todas as bases de conhecimento** (todas as bases da empresa, inclusive novas, com busca por significado) ou **Selecionar manualmente** (modelo antigo, com palavras-chave). [Como configurar →](base-de-conhecimento.md)
 * **Estilo de atendimento** — escolha tom de voz, formalidade, tamanho das respostas, cumprimento, dados que a IA pode pedir e quando encaminhar para uma pessoa. [Como configurar →](estilo-de-atendimento.md)
 * **Comportamento do catálogo** — defina quando e como a IA apresenta produtos, a ordem, os campos destacados e o que fazer sem resultado. [Como configurar →](comportamento-do-catalogo-na-ia.md)
 * **Modelos prontos de follow-up** — prompts de follow-up prontos, com prévia e atalhos de comando. [Follow-up →](follow-up-recepcao-inteligente.md)
@@ -88,7 +90,7 @@ Após criar, o botão **Editar** abre as **informações avançadas** em abas:
 | **Personalidade** | Estilo de atendimento, modelo de atendimento, prompt principal/secundário e **Qualificação de leads** | [Estilo de atendimento](estilo-de-atendimento.md) · [Instruções eficientes](como-criar-instrucoes-eficientes-para-atendimento-automatico-com-ia.md) · [Qualificação](qualificacao-de-leads.md) |
 | **Comportamento** | Histórico de atendimentos anteriores e tempo de espera para resposta | [Comportamento](comportamento.md) |
 | **Automação** | Transferência por filas, usuários, chatbot, etiquetas, Kanban, arquivos, chave PIX, agendamento e **Chat Externo** | [Etiquetas e Kanban](etiquetas-automaticas-e-kanban-com-ia.md) · [Arquivos](envio-de-arquivos-via-ia.md) · [PIX](botao-pix-automatico-no-atendimento.md) · [Agendamento pela IA](../../../funcionalidades/agenda/agendamento-pela-recepcao-inteligente.md) · [Chat Externo](chat-externo-na-recepcao-inteligente.md) |
-| **Conhecimento** | Base de conhecimento (incluindo busca somente vetorial), busca na web, MCP e busca semântica | [Base de conhecimento](base-de-conhecimento.md) · [Busca na web](busca-na-web.md) · [MCP](mcp-e-ferramentas-de-ia.md) · [Busca semântica](busca-semantica.md) |
+| **Conhecimento** | Base de conhecimento (usar todas as bases ou seleção manual, estratégia de busca), busca na web, MCP (ferramentas, autenticação e teste de conexão) e busca semântica | [Base de conhecimento](base-de-conhecimento.md) · [Busca na web](busca-na-web.md) · [MCP](mcp-e-ferramentas-de-ia.md) · [Busca semântica](busca-semantica.md) |
 | **Produtos** | Catálogo consultado pela IA: comportamento das respostas, escopo, estoque, fotos, links e escolha do produto | [Catálogo na Recepção Inteligente](catalogo-na-recepcao-inteligente.md) · [Comportamento do catálogo](comportamento-do-catalogo-na-ia.md) |
 | **Voz** | Respostas por áudio | [Resposta por áudio](configuracao-de-resposta-por-audio.md) |
 | **Followup** | Follow-up automático e ausência de resposta | [Follow-up](follow-up-recepcao-inteligente.md) |
@@ -105,6 +107,8 @@ Após criar, o botão **Editar** abre as **informações avançadas** em abas:
 * **Mensagens personalizadas** — mensagem de transferência com ou sem usuários online.
 * **Parâmetros avançados** — máximo de tokens, temperatura e histórico de mensagens.
 * **Command Analyzer (IA 2)** — segunda IA que analisa a resposta da IA 1 e decide ações de sistema (transferir para fila/usuário, enviar arquivo, PIX, encerrar). A IA 1 autoriza a ação; a IA 2 escolhe o destino.
+* **Usar todas as bases de conhecimento** — modo em que a IA consulta todas as bases da empresa por significado, sem palavras-chave por base. Depende da busca por significado (Embedding) configurada.
+* **Autenticação do servidor MCP** — modo como a integração se identifica em servidores MCP protegidos (sem autenticação, token, chave de API ou cabeçalhos personalizados).
 * **Qualificação de leads** — perguntas de triagem, critérios e classificação do contato (Qualificado, Em avaliação ou Não qualificado).
 * **Dry-run do simulador** — o simulador lê dados reais (base, catálogo, busca web, MCP), mas não envia nem grava nada.
 

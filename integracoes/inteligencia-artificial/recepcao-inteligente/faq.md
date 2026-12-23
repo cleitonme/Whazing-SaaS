@@ -44,5 +44,11 @@ Não. Ela segue o prompt configurado e pode ser limitada a responder dentro do q
 **Ela vai substituir o atendente?**
 Não. Ela faz pré-atendimento: responde o que consegue e encaminha para a equipe no momento certo.
 
+**Liguei "Usar todas as bases de conhecimento", mas a IA não responde com o conteúdo. O que conferir?**
+Nesse modo a busca é sempre por significado e exige a busca por significado (Embedding) configurada. Se ela não estiver configurada, a tela mostra um aviso vermelho e a IA não recebe conteúdo das bases. Veja [Base de Conhecimento](base-de-conhecimento.md) e [Busca Semântica](busca-semantica.md).
+
+**O servidor MCP que quero usar pede token ou chave. Onde configuro?**
+Na aba **Conhecimento**, em **MCP / Ferramentas de IA**, no campo **Autenticação do servidor MCP**. Escolha **Token (Bearer)**, **Chave de API em um cabeçalho** ou **Cabeçalhos HTTP personalizados**, conforme o servidor exigir, e use **Testar conexão** antes de salvar. Veja [MCP e Ferramentas de IA](mcp-e-ferramentas-de-ia.md).
+
 **Como testar antes de usar de verdade?**
 Use **Testar configuração** para um diagnóstico rápido e **Simular conversa** para conversar com a IA. O simulador consulta a Base de Conhecimento, o catálogo e a busca web de verdade, mas não envia nem grava nada — e ainda não reproduz áudio, imagem, voz e follow-up. Veja [Simulador de conversa e testes](simulador-de-conversa.md).

@@ -12,6 +12,7 @@ O sistema entende que os dois assuntos são parecidos e encontra a resposta.
 Essa busca é usada em:
 
 * **Base de Conhecimento** (textos e arquivos)
+* **Base de Conhecimento no modo "Usar todas as bases de conhecimento"** — nesse modo a busca é sempre por significado, sem palavras-chave por base
 * **Arquivos da IA**
 * **Busca por intenção do catálogo** na Recepção Inteligente
 * **Correspondência semântica de arquivos**
@@ -194,6 +195,7 @@ Na tela **Base de Conhecimento** também existe o botão **Atualizar Vetores**.
 
 * Para a busca por significado funcionar em **Arquivos da IA** e na **Base de Conhecimento**, é preciso ter uma configuração ativa e testada
 * Sem a busca por significado, a Base de Conhecimento em texto continua funcionando apenas por **palavras-chave exatas**
+* No modo **Usar todas as bases de conhecimento**, a configuração da busca por significado é **obrigatória**: sem ela configurada, a IA não recebe conteúdo das bases (a tela mostra um aviso vermelho)
 * O upload de arquivos na Base de Conhecimento fica indisponível sem a busca por significado configurada
 * No catálogo, a **busca por intenção** usa esta mesma configuração. Se você trocar o serviço ou o modelo, os produtos também precisam ser reprocessados (o quadro **Reprocessamento necessário** já mostra a quantidade de produtos)
 
@@ -217,6 +219,9 @@ Porque cada serviço ou modelo gera os vetores de uma forma diferente. Os dados 
 
 **A busca por palavras-chave continua funcionando durante o reprocessamento?**
 Sim. A busca por palavras continua funcionando normalmente.
+
+**Uso "Usar todas as bases de conhecimento" e a IA não recebe conteúdo. O que falta?**
+Nesse modo a busca é sempre por significado e depende desta configuração. Configure a busca por significado (Embedding) nesta janela. Enquanto ela não estiver configurada, a Recepção Inteligente mostra um aviso vermelho no modo "Usar todas" e a IA não consulta as bases.
 
 **Onde vejo a configuração que está valendo agora?**
 No quadro **Configuração em uso agora**, no topo da janela **Busca por significado**.

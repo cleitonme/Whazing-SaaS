@@ -19,7 +19,7 @@ Em vez de escrever tudo dentro do prompt principal (o que deixa o texto gigante,
 1. No menu lateral, acesse **Cadastros**
 2. Clique no card **Base de Conhecimento** ("Cadastre conteúdos utilizados pela Inteligência Artificial")
 
-Nessa tela você cadastra as bases. Depois, você as **seleciona** dentro da Recepção Inteligente (veremos no Passo 3).
+Nessa tela você cadastra as bases. Depois, você escolhe dentro da Recepção Inteligente **quais bases a IA pode usar** — todas ou apenas algumas (veremos no Passo 3).
 
 ***
 
@@ -78,23 +78,69 @@ Em bases de arquivo, depois de salvas, você pode **adicionar mais arquivos**, *
 
 ***
 
-### 3️⃣ Passo 3 — Selecione a Base na Recepção Inteligente
+### 3️⃣ Passo 3 — Escolha quais bases a Recepção Inteligente vai usar
 
 Cadastrar a base não é suficiente: você precisa **dizer qual integração vai usá-la**.
+
+> 🆕 **Mudou nesta versão:** a antiga opção **"Selecionar"** deu lugar a uma escolha chamada **Quais bases a IA pode usar**, com duas opções:
+>
+> * **Usar todas as bases de conhecimento** — a IA consulta todas as bases da empresa, inclusive as que forem criadas depois.
+> * **Selecionar manualmente** — você escolhe base por base e define palavras-chave para cada uma (é o funcionamento antigo).
+>
+> Integrações antigas, que não tinham essa escolha, continuam funcionando como **Selecionar manualmente**.
 
 1. Vá em **Automação e Integrações → IA e Integrações** e edite sua integração da **Recepção Inteligente**
 2. Abra a aba **Conhecimento**
 3. Ative o toggle **Habilitar Base de Conhecimento**
-4. Em **Itens da Base de Conhecimento**, clique em **Adicionar Conhecimento**
-5. Em **Selecionar Conhecimento**, escolha a base cadastrada no Passo 2
-6. No campo **Palavras-chave**, digite os termos que fazem a IA abrir essa base (separados por vírgula) — detalhes no próximo tópico
-7. Clique em **Adicionar** e depois **Salvar** a integração
+4. Em **Quais bases a IA pode usar**, escolha uma das duas opções explicadas abaixo
+
+#### Opção A — Usar todas as bases de conhecimento
+
+Escolha esta opção quando quiser que a IA use **toda a Base de Conhecimento da empresa**, sem precisar lembrar de adicionar cada base nova.
+
+O que acontece nesta opção:
+
+* A IA consulta **todas as bases cadastradas**, inclusive as que você criar depois. Não precisa escolher uma por uma.
+* A busca é feita **por significado da pergunta**, sem palavras-chave por base.
+* Os itens individuais e as palavras-chave **não aparecem nesta opção**.
+* O campo **Prompt Customizado (Opcional)** continua disponível e funciona do mesmo jeito (com `{content}`).
+* Os campos **Similaridade mínima** (padrão `0,70`) e **Máximo de resultados** (padrão `3`) aparecem nesta opção.
+* A escolha de bases feita antes em **Selecionar manualmente** fica guardada. Se você voltar para **Selecionar manualmente**, ela reaparece.
+
+Depois de escolher, a tela confere duas situações:
+
+| Aviso na tela | Quando aparece | O que fazer |
+| --- | --- | --- |
+| Faixa **verde**: *"Todas as bases serão usadas: X hoje, mais as que você criar depois."* | Existe pelo menos uma base cadastrada | Tudo certo. Confira a busca por significado e salve |
+| Faixa **laranja**: *"Ainda não há nenhuma base de conhecimento cadastrada..."* | Nenhuma base cadastrada na empresa | Cadastre uma base em **Base de Conhecimento**. Ela entra sozinha nesta configuração |
+| Faixa **vermelha**: *"A busca por significado ainda não está configurada nesta empresa..."* | A busca por significado (Embedding) não está configurada | Configure a busca por significado (veja [Busca Semântica](busca-semantica.md)). **Até configurar, a IA não recebe conteúdo das bases neste modo** |
+
+> ⚠️ **Importante:** no modo **Usar todas as bases de conhecimento**, a busca é **sempre por significado**. Sem a busca por significado configurada, a IA não consegue consultar as bases.
+
+#### Opção B — Selecionar manualmente (funcionamento antigo)
+
+Escolha esta opção quando quiser controlar **exatamente quais bases** a IA pode usar e **quando** cada uma entra na conversa, por palavras-chave.
+
+1. Em **Selecionar manualmente**, em **Itens da Base de Conhecimento**, clique em **Adicionar Conhecimento**
+2. Na janela que abre, em **Selecionar Conhecimento**, escolha a base cadastrada no Passo 2
+3. No campo **Palavras-chave**, digite os termos que fazem a IA abrir essa base (separados por vírgula) — detalhes no próximo tópico
+4. Clique em **Adicionar** e depois em **Salvar** a integração
 
 > 💡 Cada base só pode ser selecionada **uma vez** na mesma integração. Na lista, você pode pré-visualizar o conteúdo pelo ícone 📄 e filtrar pelo nome ou pelas palavras-chave.
+
+#### Qual opção escolher?
+
+| Situação | Opção indicada |
+| --- | --- |
+| Quero que a IA use tudo o que está cadastrado, inclusive bases novas | **Usar todas as bases de conhecimento** |
+| Quero controlar quais bases a IA usa e usar palavras-chave | **Selecionar manualmente** |
+| Minha empresa ainda não configurou a busca por significado | **Selecionar manualmente** (a busca por palavras-chave funciona sem Embedding) |
 
 ***
 
 ### 4️⃣ Passo 4 — Escolha as Palavras-chave
+
+> 💡 Este passo vale para a opção **Selecionar manualmente**. No modo **Usar todas as bases de conhecimento**, não há palavras-chave por base: a busca é sempre por significado.
 
 As **palavras-chave** são os "botões de abrir a gaveta": quando o cliente menciona um dos termos, o sistema injeta aquele conteúdo na resposta da IA.
 
@@ -113,7 +159,7 @@ As **palavras-chave** são os "botões de abrir a gaveta": quando o cliente menc
 
 ### 🔍 Estratégia de busca (opcional)
 
-Na aba **Conhecimento** você pode escolher como o sistema procura o conteúdo:
+Na opção **Selecionar manualmente**, a aba **Conhecimento** mostra o campo **Estratégia de busca**, onde você escolhe como o sistema procura o conteúdo:
 
 | Opção | Como funciona |
 | --- | --- |
@@ -123,7 +169,9 @@ Na aba **Conhecimento** você pode escolher como o sistema procura o conteúdo:
 
 > 💡 Use **Somente busca vetorial** quando quiser que a IA procure por significado em toda a base, sem depender de palavras-chave. Esse modo depende da busca vetorial configurada (Embedding).
 
-Ao escolher uma opção com busca vetorial (combinada ou somente vetorial), aparecem dois campos:
+> 🆕 No modo **Usar todas as bases de conhecimento**, o campo **Estratégia de busca** não aparece: a busca é sempre por significado (equivale a "Somente busca vetorial", sem palavras-chave).
+
+Ao escolher uma opção com busca vetorial (combinada ou somente vetorial) — e também no modo **Usar todas as bases de conhecimento** — aparecem dois campos:
 
 * **Similaridade mínima** — o quanto a mensagem precisa se parecer com o conteúdo (0 a 1). Use **0.70** (equilíbrio ideal). Valores altos (0.85) ficam muito restritos; valores baixos (0.50) trazem conteúdos pouco relacionados.
 * **Máximo de resultados** — quantos itens podem ser enviados à IA por mensagem. Use entre **2 e 4**. Valores altos deixam o prompt pesado e mais caro.
@@ -208,6 +256,8 @@ LOCALIZACAO RAPIDA DAS MEMORIAS
 4. A IA responde usando **exatamente** aquele conteúdo
 5. Se nenhuma palavra-chave casar, **nada é injetado** — o prompt continua leve
 
+> 💡 No modo **Usar todas as bases de conhecimento**, o passo 2 não depende de palavras-chave: a busca é feita por significado em **todas as bases** e respeita os campos **Similaridade mínima** e **Máximo de resultados**.
+
 > 💡 **A Base de Conhecimento é consultada de verdade no simulador.** No botão **Simular conversa**, a IA busca os itens da base normalmente — o que não acontece é o envio real de mensagens e arquivos. Para ver o conteúdo encontrado, use o simulador; para validar o atendimento completo, faça um teste real pelo WhatsApp/canal. Veja [Simulador de conversa e testes](simulador-de-conversa.md).
 
 ***
@@ -248,4 +298,13 @@ Não. O sistema envia apenas os **trechos relevantes** para a pergunta do client
 Sem a busca vetorial, sim. Com a busca vetorial ativa (Embedding configurado), sinônimos e frases parecidas também são encontrados.
 
 **Cada base pode ser selecionada mais de uma vez na integração?**
-Não — cada base entra **uma única vez**. Para mudar, edite ou remova o item e adicione novamente.
+Na opção **Selecionar manualmente**, não — cada base entra **uma única vez**. Para mudar, edite ou remova o item e adicione novamente. Na opção **Usar todas as bases de conhecimento**, não há seleção por base: todas são usadas automaticamente.
+
+**Escolhi "Usar todas as bases de conhecimento". Preciso adicionar as bases uma por uma?**
+Não. Todas as bases da empresa entram automaticamente, inclusive as criadas depois. Você só precisa salvar a integração.
+
+**Troquei para "Usar todas" e minhas bases selecionadas sumiram?**
+Elas ficam guardadas. Se voltar para **Selecionar manualmente**, a seleção e as palavras-chave anteriores reaparecem.
+
+**Liguei "Usar todas" mas a IA não usa nenhuma base. Por quê?**
+Nesse modo a busca é sempre por significado. Confira se a busca por significado (Embedding) está configurada. Sem ela, a tela mostra um aviso vermelho e a IA não recebe conteúdo das bases. Veja [Busca Semântica](busca-semantica.md).

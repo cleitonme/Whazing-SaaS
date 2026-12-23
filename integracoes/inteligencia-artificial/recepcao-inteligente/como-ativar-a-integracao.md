@@ -99,8 +99,12 @@ A IA pode fazer algumas perguntas no início da conversa para descobrir se o con
 
 Sua IA pode consultar uma **base de conhecimento** para responder melhor. Isso é opcional.
 
-* **Habilitar Base de Conhecimento** — depois de habilitar, você adiciona os itens da base na tela de edição. A **busca na web** também pode ser configurada lá.
+* **Habilitar Base de Conhecimento** — depois de habilitar, escolha em **Quais bases a IA pode usar**:
+  * **Usar todas as bases de conhecimento** — a IA consulta todas as bases da empresa, inclusive as criadas depois, com busca por significado (exige a busca por significado configurada).
+  * **Selecionar manualmente** — você escolhe as bases e as palavras-chave, como antes.
+  📖 [Base de Conhecimento — passo a passo →](base-de-conhecimento.md)
 * **Configuração de Arquivos** — selecione arquivos ou imagens que a IA pode enviar automaticamente quando o assunto combinar com as palavras-chave.
+* A **busca na web** e o **MCP / Ferramentas de IA** (inclusive a **Autenticação do servidor MCP**) também são configurados depois, na aba **Conhecimento**. Veja [MCP e Ferramentas de IA](mcp-e-ferramentas-de-ia.md).
 
 ***
 
@@ -167,7 +171,7 @@ Acima das abas fica o card de status **“Sua integração está X% pronta”**,
 | **Personalidade** | Estilo de atendimento, modelo de atendimento, prompt principal/secundário e **Qualificação de leads** | [Estilo de atendimento](estilo-de-atendimento.md) · [Instruções eficientes](como-criar-instrucoes-eficientes-para-atendimento-automatico-com-ia.md) · [Qualificação](qualificacao-de-leads.md) |
 | **Comportamento** | Histórico de atendimentos anteriores e tempo de espera para resposta | [Comportamento](comportamento.md) |
 | **Automação** | Transferência por filas/palavras-chave, usuários, chatbot, etiquetas, Kanban, arquivos, chave PIX, agendamento e Chat Externo | [Etiquetas e Kanban](etiquetas-automaticas-e-kanban-com-ia.md) · [Arquivos](envio-de-arquivos-via-ia.md) · [PIX](botao-pix-automatico-no-atendimento.md) · [Agendamento pela IA](../../../funcionalidades/agenda/agendamento-pela-recepcao-inteligente.md) · [Chat Externo](chat-externo-na-recepcao-inteligente.md) |
-| **Conhecimento** | Base de conhecimento, busca na web, MCP e correspondência semântica | [Base de conhecimento](base-de-conhecimento.md) · [Busca na web](busca-na-web.md) · [MCP](mcp-e-ferramentas-de-ia.md) · [Busca semântica](busca-semantica.md) |
+| **Conhecimento** | Base de conhecimento (usar todas as bases ou seleção manual, estratégia de busca), busca na web, MCP (ferramentas, autenticação e teste de conexão) e correspondência semântica | [Base de conhecimento](base-de-conhecimento.md) · [Busca na web](busca-na-web.md) · [MCP](mcp-e-ferramentas-de-ia.md) · [Busca semântica](busca-semantica.md) |
 | **Produtos** | Catálogo consultado pela IA: comportamento das respostas com produtos, escopo, disponibilidade, fotos, links e escolha do produto | [Catálogo na Recepção Inteligente](catalogo-na-recepcao-inteligente.md) · [Comportamento do catálogo](comportamento-do-catalogo-na-ia.md) |
 | **Voz** | Respostas por áudio (provedor, modelo e quando enviar áudio) | [Resposta por áudio](configuracao-de-resposta-por-audio.md) |
 | **Followup** | Follow-up automático e ausência de resposta | [Follow-up](follow-up-recepcao-inteligente.md) |
