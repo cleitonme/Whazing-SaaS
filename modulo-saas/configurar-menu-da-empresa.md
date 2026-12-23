@@ -1,7 +1,7 @@
 ---
 description: >-
   Como ligar e desligar itens do menu para uma empresa específica e como
-  configurar os dois Botões Coringa dela.
+  configurar os atalhos de menu (Botão Coringa) dela.
 ---
 
 # ⚙️ Configurar Menu da Empresa
@@ -22,7 +22,7 @@ Ao abrir, você vê:
 
 * o título **"Configurar Menu - {nome da empresa}"**;
 * as opções em **duas colunas de chaves** (liga/desliga);
-* no fim, os blocos dos **Botões Coringa 1 e 2**;
+* no fim, o bloco **Atalhos de menu** (os antigos Botões Coringa);
 * os botões **Cancelar** e **Salvar**.
 
 ***
@@ -33,7 +33,7 @@ Ao abrir, você vê:
 | --- | --- |
 | A empresa não contratou o Financeiro | Desligar **Financeiro** |
 | A equipe só atende e não usa campanhas | Desligar **Campanha** e **Agendamentos** |
-| Você quer um atalho para o painel de um parceiro | Ligar o **Botão Coringa** e informar nome, ícone e link |
+| Você quer um atalho para o painel de um parceiro | Adicionar um atalho no bloco **Atalhos de menu**, com nome, ícone e link |
 | A empresa não usa Kanban | Desligar **Kanban** e/ou **Kanban Pro** |
 
 > 💡 O objetivo é **deixar o menu com a cara daquela empresa** — sem itens que ela não usa.
@@ -63,21 +63,28 @@ Todas vêm **ligadas** por padrão. Desligar só esconde o item do menu **daquel
 
 ***
 
-## 🎛️ Botão Coringa (1 e 2)
+## 🎛️ Atalhos de menu (Botão Coringa)
 
-O **Botão Coringa** cria um **atalho extra** no menu daquela empresa — por exemplo, abrir o painel do seu parceiro, um sistema externo ou uma documentação.
+O bloco **Atalhos de menu** cria **atalhos extras** no menu daquela empresa — por exemplo, abrir o painel do seu parceiro, um sistema externo ou uma documentação. Os atalhos aparecem para **todos os usuários daquela empresa**.
 
-Vem **desligado** por padrão. Ao ligar **Exibir**, três campos aparecem:
+Cada empresa pode ter até **20 atalhos**. Para adicionar, clique em **Adicionar atalho** e preencha:
 
 | Campo | O que preencher | Exemplo |
 | --- | --- | --- |
-| **Nome do botão** | O texto que aparece no menu | `Portal do Parceiro` |
-| **Ícone** | Um ícone **MDI** (sempre com o prefixo `mdi-`) | `mdi-open-in-new` |
-| **URL** | O endereço que abre ao clicar (com `https://`) | `https://parceiro.com.br/painel` |
+| **Nome no menu** | O texto que aparece no menu lateral (obrigatório, até 60 caracteres) | `Portal do Parceiro` |
+| **Endereço da página** | O endereço que abre ao clicar. Precisa começar com `https://` (ou `http://` para uma página interna da sua rede) | `https://parceiro.com.br/painel` |
+| **Ícone** | Um ícone **MDI** (sempre com o prefixo `mdi-`). Em branco, usa `mdi-open-in-new` | `mdi-open-in-new` |
+| **Como abrir** | **Dentro do sistema** (iframe, padrão) ou **Em nova aba** | **Dentro do sistema** |
+| **Mostrar no menu** | Ligado = aparece no menu; desligado = fica guardado, mas invisível | Ligado |
+| **Enviar quem está usando o sistema para esta página** | Envia a identidade assinada do usuário para a página aberta | Desligado por padrão |
 
-> 🎨 Não sabe qual ícone usar? A página [🎛️ Botão Coringa](botao-coringa.md) tem uma lista pronta por assunto (link externo, ferramentas, atendimento etc.).
+> 🎨 Não sabe qual ícone usar? A página [🎛️ Botão Coringa e atalhos de menu](botao-coringa.md) tem uma lista pronta por assunto (link externo, ferramentas, atendimento etc.).
 
-> ℹ️ Existem **dois** botões (1 e 2) — ou seja, até **dois atalhos diferentes** por empresa.
+> 🪪 **Identidade do usuário:** só funciona com **Como abrir = Dentro do sistema**. Em **Em nova aba**, a opção fica desativada. Mesmo ligada no atalho, ela só envia os dados se o recurso estiver ligado e com chave gerada no **Painel SaaS → Sistema → Atalhos de Menu → Identidade do usuário nos atalhos**. Entregue a chave a quem cuida da página; a página precisa conferir o token para reconhecer o usuário. Detalhes em [Identidade do usuário nos atalhos](botao-coringa.md).
+
+> 🧱 **Atalhos antigos:** os antigos Botões Coringa 1 e 2 da empresa continuam funcionando. Quando a tela encontra um deles, mostra o aviso de formato antigo com o botão **Copiar para a lista acima**. Ao salvar, a chave antiga é desligada para o atalho não aparecer duas vezes; nome, ícone e link antigos não são apagados.
+
+> ℹ️ Para mudar a ordem, use as setas; para editar, o lápis; para esconder sem apagar, a chave **Mostrar no menu**; para remover, a lixeira.
 
 ***
 
@@ -86,7 +93,7 @@ Vem **desligado** por padrão. Ao ligar **Exibir**, três campos aparecem:
 1. No **Painel SaaS**, abra **Empresas** e clique na empresa desejada.
 2. Clique em **Configurar menu**.
 3. **Desligue** o que aquela empresa não usa (ou ligue o que faltou).
-4. Se quiser um atalho, ligue **Botão Coringa** e preencha **Nome**, **Ícone** e **URL**, além dos campos do Botão Coringa **2** se for usar os dois.
+4. Se quiser um atalho, no bloco **Atalhos de menu** clique em **Adicionar atalho** e preencha os campos (veja a tabela acima). Clique em **Salvar** na janela do atalho.
 5. Clique em **Salvar**.
 6. **Confira como cliente:** entre com um usuário daquela empresa e veja se o menu está como você configurou.
 
@@ -110,11 +117,16 @@ Vem **desligado** por padrão. Ao ligar **Exibir**, três campos aparecem:
 
 O usuário provavelmente está com a sessão antiga aberta. Peça para **sair e entrar** novamente.
 
-### O Botão Coringa não aparece
+### O atalho não aparece
 
-1. Confira se **Exibir** está ligado (é uma chave separada dos campos);
-2. Verifique se a **URL** tem `https://`;
-3. Salve e peça para o usuário entrar novamente.
+1. Confira se a chave **Mostrar no menu** do atalho está ligada;
+2. Verifique se o endereço começa com `https://` ou `http://`;
+3. Salve o atalho e salve a configuração da empresa;
+4. Peça para o usuário sair e entrar novamente.
+
+### O atalho com identidade não abre a página
+
+Confira se o recurso **Identidade do usuário nos atalhos** está ligado e com chave gerada no Painel SaaS. Veja as mensagens de erro e o passo a passo em [Botão Coringa e atalhos de menu](botao-coringa.md).
 
 ### O ícone aparece em branco (quadradinho)
 
@@ -142,7 +154,7 @@ Sim — é exatamente para isso que esta tela existe.
 
 #### As opções vêm ligadas ou desligadas?
 
-**Ligadas** por padrão. Os Botões Coringa vêm desligados.
+As opções de menu vêm **ligadas** por padrão. A empresa começa **sem atalhos** na lista **Atalhos de menu**. Atalhos antigos do Botão Coringa continuam valendo até serem copiados para a lista (o que desliga os antigos ao salvar) ou desligados.
 
 #### Isso substitui o plano contratado?
 
@@ -156,7 +168,7 @@ Só se quiser esconder algo. Sem mexer, a empresa nova recebe o menu completo.
 
 ## 📚 Veja também
 
-* [🎛️ Botão Coringa](botao-coringa.md) — atalhos, lista de ícones e configuração por usuário
+* [🎛️ Botão Coringa e atalhos de menu](botao-coringa.md) — atalhos de menu, lista de ícones, identidade do usuário e configuração por usuário
 * [⚙️ Personalização SaaS](personalizacao-saas.md)
 * [Liberação de Canais para Empresas](liberacao-de-canais.md)
 * [Como Criar a Opção de Ajuda](criarajuda.md)
