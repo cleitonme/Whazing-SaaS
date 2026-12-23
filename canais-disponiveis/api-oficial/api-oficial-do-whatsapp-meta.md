@@ -66,7 +66,7 @@ description: >-
 3. Informe os dados solicitados e conclua a validação.
 
 📲 Caso precise de um número para utilizar no sistema, você pode adquirir facilmente através do portal:\
-[https://telera.whazing.com.br](https://telera.whazing.com.br/)
+[https://telera.com.br/354074](https://telera.com.br/354074)
 
 ***
 

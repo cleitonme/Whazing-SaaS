@@ -14,7 +14,7 @@ O Whazing atende por **três famílias de canais**. Entender isso resolve 90% da
 | **Oficial via Hub** | Um provedor intermediário conecta a API oficial (Meta) por você. **Sem criar aplicativo.**              | Hub MultiAPIWA, NotificaMe, ConnectionHub |
 | **Oficial direto**  | Você cria o **seu aplicativo na Meta** e conecta direto. Controle total, **exige aprovação**.           | WhatsApp WABA, Instagram, Facebook        |
 
-📲 Precisa de um número para usar no sistema? Adquira pelo portal [Telera Whazing](https://telera.whazing.com.br/).
+📲 Precisa de um número para usar no sistema? Adquira pelo portal [Telera Whazing](https://telera.com.br/354074).
 
 🧭 **Dúvida sobre comentários ou agendamento do Instagram?** Veja [O que cada hub faz](hubs/recursos-por-hub.md).
 
