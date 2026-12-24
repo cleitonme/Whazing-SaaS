@@ -1,5 +1,41 @@
 # Changelog e Atualizações
 
+## 🚀 Versão 3.2.4 BETA
+
+### 📞 Chamadas e comunicação
+- **Gravação de chamadas de vídeo:** suporte à gravação de chamadas de vídeo realizadas pela API Plus, incluindo transmissões de tela.
+- **Transmissão de vídeo:** melhorias na proporção e exibição das transmissões de vídeo pela API Plus.
+- **Chamadas no Wacalls:** suporte a chamadas de vídeo pelo Wacalls, com possibilidade de desativar o recurso pelo Painel SaaS.
+- **Chat Interno:** correção da proporção de vídeo nas chamadas realizadas pelo Chat Interno e por links enviados na tela de atendimento.
+- **Transferência de chamadas Wacalls:** suporte à transferência de chamadas, inclusive em situações nas quais os usuários não possuem permissão para iniciar chamadas ou atendê-las.
+
+### 💬 WebChat
+- **Formatação de texto:** suporte à formatação de mensagens no WebChat.
+- **Histórico de atendimentos:** geração de tokens para consultar o histórico de mensagens de atendimentos anteriores. Por segurança, esse recurso deve ser utilizado somente em ambientes autenticados, pois pode permitir acesso a dados de clientes.
+- **Inicialização automática:** o WebChat pode iniciar automaticamente quando os dados necessários já estiverem preenchidos.
+
+### 🛍️ Catálogo
+- **Controle por canal:** possibilidade de configurar a disponibilidade do catálogo de acordo com o canal de atendimento.
+
+### 🤖 Inteligência Artificial e automações
+- **Base de conhecimento:** nova opção na Recepção Inteligente para utilizar todos os conteúdos da base de conhecimento, sem precisar selecioná-los individualmente.
+- **Autenticação MCP:** suporte à autenticação para utilização do MCP pela Recepção Inteligente.
+- **Módulo Conexões de IA:** disponibilização de endpoint MCP para integração com inteligências artificiais compatíveis.
+- **Onboarding com IA:** possibilidade de utilizar inteligência artificial para gerar informações e dados iniciais da empresa.
+- **Assistente "Onde fica essa configuração?":** novo assistente que ajuda o usuário a localizar configurações do sistema por meio de uma busca geral na ajuda. Pode responder utilizando texto simples ou inteligência artificial para aprimorar as respostas.
+
+### ⚙️ Configurações e administração
+- **Adquirir adicionais:** melhorias nas explicações da página de contratação de adicionais, apresentando de forma mais clara o funcionamento dos módulos e seus recursos.
+- **Configurações WABA:** nova opção para alterar diretamente pelo Whazing o endereço e os dados do WhatsApp vinculado à API Oficial.
+- **Atalhos do menu:** novas configurações para personalização dos atalhos do menu, incluindo a possibilidade de utilizar uma identificação única do usuário nos sites abertos.
+- **Exclusão de canais:** ao excluir um canal, os arquivos vinculados a ele também serão excluídos.
+
+### 💾 Armazenamento
+- **Limite de armazenamento:** possibilidade de permitir que empresas que atingiram 100% do espaço contratado continuem visualizando seus arquivos. O acesso permanece disponível até que seja contratado mais espaço ou arquivos sejam excluídos. A opção pode ser configurada pelo Painel SaaS.
+
+### 💳 Financeiro
+- **Solicitação de cancelamento:** agora o cliente pode solicitar o cancelamento do próprio acesso diretamente pelo módulo Financeiro.
+
 ## 🚀 Versão 3.2.3 BETA
 
 ### 🔧 Painel SaaS e Administração
