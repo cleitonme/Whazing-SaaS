@@ -19,7 +19,9 @@ O modal abre com três abas: **Produtos**, **Coleção** e **Link do catálogo**
 ## 📦 Aba Produtos
 
 * Use a busca para encontrar o produto pelo **nome**.
-* A lista mostra apenas **produtos visíveis**, com foto, nome, preço e código.
+* A lista mostra apenas os **produtos visíveis do canal da conversa e do catálogo geral (Sem canal)**, com foto, nome, preço e código. Produtos de outro canal não aparecem.
+
+> 💡 **Canal da conversa:** a busca considera o canal do atendimento. Produto com **Canal** diferente não aparece aqui; para aparecer em todas as conversas, o produto precisa estar **Sem canal**. Veja [Catálogo por Canal](catalogo-por-canal.md).
 * Clique no produto para selecionar. Os escolhidos aparecem como etiquetas abaixo da busca.
 * Clique de novo (ou no **X** da etiqueta) para remover.
 * O contador **selecionados / limite** mostra quanto ainda cabe no envio.
@@ -28,7 +30,7 @@ O modal abre com três abas: **Produtos**, **Coleção** e **Link do catálogo**
 
 ## 🗂️ Aba Coleção
 
-Escolha uma coleção na lista. Serão enviados os **produtos visíveis daquela coleção**.
+Escolha uma coleção na lista. Serão enviados os **produtos visíveis daquela coleção que sejam do canal da conversa ou do catálogo geral (Sem canal)**. A coleção em si não é de um canal; ela pode reunir produtos de vários canais, mas só entram no envio os compatíveis com a conversa.
 
 * Se não houver nenhuma coleção criada, o sistema avisa e indica criar na página **Catálogo**.
 * Se a lista de coleções não puder ser carregada, o motivo aparece no lugar de um campo vazio.
@@ -80,7 +82,7 @@ Envia o **link da vitrine** na conversa.
 2. Confira a **prévia da mensagem** que será enviada.
 3. Clique em **Enviar link**.
 
-O sistema **reaproveita o link já existente** daquele conteúdo (e o reativa, se estiver desativado). Não é criado um endereço novo a cada envio.
+O sistema **reaproveita o link existente sem canal** daquele conteúdo (e o reativa, se estiver desativado). Não é criado um endereço novo a cada envio. Se você criou um link com **Canal** na janela **Compartilhar**, ele não é usado por esta aba; para enviar esse endereço, copie-o em **Compartilhar**.
 
 ### Como o link chega ao cliente
 
@@ -140,6 +142,9 @@ Clique em **Salvar**. A mensagem **"Configuração salva"** confirma.
 
 ## ❓ Perguntas frequentes
 
+**Por que um produto não aparece na busca do Atendimento?**
+Porque ele pode ser de outro canal. A busca mostra os produtos do canal da conversa e os **Sem canal**. Ajuste o **Canal** no cadastro do produto ou selecione o produto em uma conversa do canal dele. Veja [Catálogo por Canal](catalogo-por-canal.md).
+
 **O cliente vê o preço no produto enviado?**
 Sim. O envio usa os dados do cadastro (foto, nome e preço).
 
@@ -153,7 +158,7 @@ Não. A opção só aparece nos canais compatíveis. Nos demais, o envio é indi
 Algum produto pode estar sem foto — nesse caso ele sai individual. Em canais sem suporte a carrossel, todos saem individuais.
 
 **O link enviado é diferente do link de "Compartilhar"?**
-É o mesmo endereço. O envio reaproveita (ou reativa) o link daquele conteúdo.
+É o mesmo endereço do link **sem canal** daquele conteúdo. O envio reaproveita (ou reativa) esse link. Links criados com **Canal** em **Compartilhar** não são usados na aba **Link do catálogo**.
 
 **Preciso configurar os textos para enviar?**
 Não. Sem configuração, o sistema usa os textos padrão. A configuração serve para deixar a comunicação com a sua marca.
@@ -162,6 +167,7 @@ Não. Sem configuração, o sistema usa os textos padrão. A configuração serv
 
 ## 👣 Próximos passos
 
+* [Catálogo por Canal](catalogo-por-canal.md)
 * [Link Público e Vitrine](link-publico.md)
 * [Catálogo no WhatsApp](whatsapp-plus.md)
 * [Catálogo na Recepção Inteligente](../../integracoes/inteligencia-artificial/recepcao-inteligente/catalogo-na-recepcao-inteligente.md)

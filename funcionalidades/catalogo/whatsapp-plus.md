@@ -26,13 +26,17 @@ O catálogo do Whazing e o catálogo do WhatsApp são **dois lugares diferentes*
 
 A sincronização **copia** os produtos para o catálogo do WhatsApp. Nada é enviado sem você pedir.
 
+> 💡 **Canal do produto x Canal do WhatsApp:** o campo **Canal** do cadastro do produto define em quais conversas o produto aparece (veja [Catálogo por Canal](catalogo-por-canal.md)). O seletor **Canal do WhatsApp**, no cartão de sincronização, escolhe o número que vai receber o produto no catálogo do WhatsApp. São coisas diferentes.
+
 ---
 
 ## 📤 Enviar produtos para o WhatsApp
 
-1. No cartão **Canal do WhatsApp**, escolha o canal desejado.
+1. No cartão **Canal do WhatsApp**, escolha o canal desejado. Só podem ser enviados os produtos **Sem canal** ou que pertençam a esse canal; produtos de outro canal não vão para este número.
+
+> 💡 **Produto de outro canal:** no menu **⋮** do produto, a ação **Enviar para o WhatsApp** fica desabilitada e mostra **"Este produto é do canal {canal}. Escolha esse canal acima para enviá-lo."** No envio em lote, produtos de outro canal ficam de fora: se nenhum for do canal selecionado, aparece **"Nenhum dos produtos selecionados é deste canal. Escolha o canal de cada produto acima para enviá-los."**; se só alguns ficarem de fora, aparece **"{n} produto(s) de outro canal ficaram de fora deste envio."**
 2. Escolha o que enviar:
-   * **Enviar todos os liberados** — envia todos os produtos marcados com **"Permitir enviar este produto para o WhatsApp"**;
+   * **Enviar todos os liberados** — envia todos os produtos marcados com **"Permitir enviar este produto para o WhatsApp"** que sejam **Sem canal** ou do canal escolhido;
    * **Enviar para o WhatsApp** nos produtos selecionados (marque as caixas na lista e use a barra de ações em lote);
    * **Enviar para o WhatsApp** no menu **⋮** de um produto específico.
 3. Confirme.
@@ -56,7 +60,11 @@ No cadastro do produto, na seção **WhatsApp**, ligue **Permitir enviar este pr
 
 ## 📥 Trazer do WhatsApp
 
-O botão **Trazer do WhatsApp** faz o caminho contrário: lê o catálogo que já existe no canal e traz os produtos para o Whazing.
+O botão **Trazer do WhatsApp** faz o caminho contrário: lê o catálogo que já existe no canal escolhido e traz os produtos para o Whazing.
+
+Ao clicar, abre a janela **Importar o catálogo do WhatsApp** com o aviso: **"Traz para cá os produtos que já estão no catálogo deste número. Produto que já existe aqui não é duplicado nem muda de canal."** Marque **Deixar os produtos novos só neste canal** se quiser que os produtos criados por essa importação fiquem ligados a este canal. Se deixar a caixa desmarcada (padrão), os produtos novos entram em **Sem canal (aparece em todas as conversas)**.
+
+Produto que já existe no Whazing não é duplicado nem muda de canal: ele só passa a ficar vinculado ao catálogo do WhatsApp deste número.
 
 Ao terminar, a mensagem informa:
 
@@ -139,6 +147,10 @@ Se a foto não atender, o produto falha e o motivo aparece na janela de resultad
 
 ## ⚠️ Cuidados importantes
 
+* **Produto de outro canal não é enviado.** Só vão para o catálogo do WhatsApp os produtos **Sem canal** ou do canal escolhido.
+* **Trocar o Canal do produto não o remove do WhatsApp.** Se o produto já foi publicado em um canal, ele continua no catálogo do WhatsApp daquele número até você usar **Excluir do WhatsApp** nele.
+* **Canal do produto e Canal do WhatsApp são diferentes.** O primeiro define as conversas em que o produto aparece; o segundo escolhe o número que recebe o catálogo do WhatsApp.
+
 * **Um canal por vez.** A lista, o andamento e os selos são sempre do canal selecionado.
 * **O envio é em fila.** Catálogos grandes demoram — não é preciso ficar na tela.
 * **Fechar a faixa de andamento só esconde a faixa.** O envio continua.
@@ -148,6 +160,9 @@ Se a foto não atender, o produto falha e o motivo aparece na janela de resultad
 ---
 
 ## ❓ Perguntas frequentes
+
+**Por que não consigo enviar um produto para o canal selecionado?**
+Porque o produto pertence a outro canal. Escolha o canal dele no cartão **Canal do WhatsApp** ou altere o **Canal** do produto no cadastro. Produtos **Sem canal** podem ser enviados para qualquer canal.
 
 **Por que não vejo os botões de sincronização?**
 Porque a empresa não tem um canal com suporte a catálogo. A tela informa que o recurso está disponível somente no canal WhatsApp Plus.
@@ -171,6 +186,7 @@ Não. A própria tela informa que é exclusiva do canal **WhatsApp Plus**.
 
 ## 👣 Próximos passos
 
+* [Catálogo por Canal](catalogo-por-canal.md)
 * [Produtos e Coleções](produtos-e-colecoes.md)
 * [Enviar Produto no Atendimento](envio-no-atendimento.md)
 * [Canal WhatsApp API PLUS](../../canais-disponiveis/whatsapp-api-nao-oficial/whatsapp_api_plus/README.md)

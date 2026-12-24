@@ -33,6 +33,8 @@ Ligue **Permitir que a IA consulte e apresente produtos**.
 
 ## 🎯 O que a IA pode consultar
 
+> 📌 **Canal da conversa:** em um atendimento com canal identificado, a IA consulta apenas os produtos desse canal mais os do catálogo geral (**Sem canal**). No **Simulador de Conversa** ou em conversa sem canal, não há filtro por canal. Veja [Catálogo por Canal](../../../funcionalidades/catalogo/catalogo-por-canal.md).
+
 | Opção | O que faz |
 | --- | --- |
 | **Coleções liberadas** | Limita a consulta às coleções escolhidas. **Vazio = todas as coleções** |

@@ -68,8 +68,11 @@ Antes de importar, defina:
 | Opção | O que faz |
 | --- | --- |
 | **Atualizar sozinho todo dia** | Uma vez por dia, de madrugada, o sistema busca a lista da loja e atualiza preços, estoque, fotos e descrições |
+| **Canal** | Escolha **Sem canal (aparece em todas as conversas)** ou um canal da empresa. Vale para os produtos criados por esta loja daqui em diante. A tela avisa: **"Vale para os produtos criados por esta origem daqui em diante. Produto que já veio dela mantém o canal que tem."** |
 | **Quando um produto sai da sua loja** | Escolha o que acontece com o produto que não aparece mais no feed: **Marcar como sem estoque**, **Ocultar do catálogo** ou **Deixar como está** |
 
+> 💡 **Canal fica salvo na loja.** A escolha vale para os produtos criados por esta origem (inclusive nas atualizações automáticas e em **Sincronizar agora**). Produtos que já vieram da loja mantêm o canal que já tinham. Veja [Catálogo por Canal](catalogo-por-canal.md).
+>
 > ⚠️ **O produto nunca é apagado do seu catálogo** por sair da loja. Ele só é marcado, ocultado ou mantido — conforme a sua escolha.
 
 Clique em **Importar agora**.
@@ -133,7 +136,7 @@ Cada loja aparece em um cartão com:
 | **Sincronizar agora** | Busca a lista da loja e aplica as novidades na hora |
 | **Atualizar sozinho todo dia** | Liga/desliga a rotina diária |
 | **Quando um produto sai da sua loja** | Muda o comportamento para produtos ausentes |
-| **⋮ → Alterar o endereço** | Edita o endereço e o nome da loja (administrador) |
+| **⋮ → Alterar o endereço** | Edita o endereço, o nome e o **Canal** da loja (administrador). A mudança de canal vale para os produtos criados depois; os já importados não mudam de canal |
 | **⋮ → Ver os produtos da loja** | Abre a prévia com os produtos encontrados |
 | **⋮ → Remover a loja** | Remove a loja. **Os produtos já importados continuam no catálogo**, mas deixam de ser atualizados sozinhos |
 
@@ -178,6 +181,9 @@ Cada loja aparece em um cartão com:
 
 ## ❓ Perguntas frequentes
 
+**Como faço os próximos produtos da loja entrarem em um canal?**
+Na etapa **3. Manter atualizado** do cadastro da loja (ou ao editá-la com **⋮ → Alterar o endereço**), escolha o **Canal** e conclua com **Importar agora**. A escolha fica salva na loja e vale para os produtos criados daí em diante; os já importados mantêm o canal que têm. Veja [Catálogo por Canal](catalogo-por-canal.md).
+
 **Preciso saber programar para importar?**
 Não. Basta colar o endereço do feed e conferir a prévia.
 
@@ -203,6 +209,7 @@ Sim. Na etapa **Conferir**, desmarque os que não quiser.
 
 ## 👣 Próximos passos
 
+* [Catálogo por Canal](catalogo-por-canal.md)
 * [Importar Produtos de uma Planilha](importar-produtos-planilha.md)
 * [Catálogo no WhatsApp](whatsapp-plus.md)
 * [Produtos e Coleções](produtos-e-colecoes.md)

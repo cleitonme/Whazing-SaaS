@@ -275,6 +275,7 @@
     * [Cards nos Atendimentos](funcionalidades/kanban-pro/cards-nos-atendimentos.md)
     * [Api](funcionalidades/kanban-pro/api.md)
   * [🛍️ Catálogo](funcionalidades/catalogo/README.md)
+    * [Catálogo por Canal](funcionalidades/catalogo/catalogo-por-canal.md)
     * [Produtos e Coleções](funcionalidades/catalogo/produtos-e-colecoes.md)
     * [Link Público e Vitrine](funcionalidades/catalogo/link-publico.md)
     * [Enviar Produto no Atendimento](funcionalidades/catalogo/envio-no-atendimento.md)

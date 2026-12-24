@@ -10,11 +10,19 @@ O **link público** é o endereço que você envia para o cliente ver os produto
 2. Em **O que mostrar**, escolha:
    * **Todos os produtos** — mostra o catálogo inteiro; ou
    * uma **coleção** — mostra apenas os produtos daquela coleção.
-3. Clique em **Gerar link**.
+3. Em **Canal**, escolha:
+   * **Sem canal (aparece em todas as conversas)** — mostra todo o catálogo visível; ou
+   * um canal da empresa — mostra os produtos visíveis daquele canal mais os produtos visíveis do catálogo geral (**Sem canal**). Produtos de outros canais não aparecem.
 
-O link aparece na lista com o nome do conteúdo (ou **Todos os produtos**).
+   A tela mostra a dica: **"Sem canal, a página mostra todo o catálogo visível."**
 
-> 💡 **Um link por conteúdo:** se você pedir de novo o link do catálogo inteiro (ou de uma coleção que já tem link), o sistema **reaproveita o endereço existente** — e o reativa, se ele estiver desativado. Não é criado um endereço novo a cada clique.
+4. Clique em **Gerar link**.
+
+O link aparece na lista com o nome do conteúdo (ou **Todos os produtos**). Quando o link tem canal, aparece também um selo com o nome do canal.
+
+> 💡 **Um link por conteúdo e canal:** se você pedir de novo o link do catálogo inteiro (ou de uma coleção) com o mesmo canal — inclusive **Sem canal** —, o sistema **reaproveita o endereço existente** — e o reativa, se ele estiver desativado. Não é criado um endereço novo a cada clique. Para o mesmo conteúdo em outro canal, é criado outro link.
+>
+> ℹ️ **Link enviado pelo Atendimento:** a aba **Link do catálogo**, no envio de produto, usa sempre o link **sem canal** do conteúdo escolhido. Para compartilhar um link de um canal específico, copie-o na janela **Compartilhar**.
 
 ### O que cada botão faz
 
@@ -41,6 +49,8 @@ Antes de copiar, você pode preencher **Nome**, **Telefone** e **E-mail** no mod
 
 ## 👀 O que o cliente vê na vitrine
 
+> ℹ️ Se o link foi criado com um **Canal**, a vitrine mostra apenas os produtos visíveis daquele canal e os do catálogo geral (**Sem canal**). Um link **Sem canal** mostra todos os produtos visíveis da empresa.
+
 A vitrine mostra:
 
 * o **logo**, o **nome da empresa** e o **título** configurado (ou "Nossos produtos");
@@ -51,7 +61,7 @@ A vitrine mostra:
 * o botão **Ver produto**, quando o produto tem um link cadastrado;
 * os **dados de contato** da empresa no rodapé (WhatsApp, e-mail, site, Instagram e endereço — só os que estiverem preenchidos).
 
-**Produtos ocultos não aparecem.** O link nunca mostra produto oculto.
+**Produtos ocultos não aparecem.** O link nunca mostra produto oculto, independentemente do canal.
 
 ### Galeria de fotos
 
@@ -110,6 +120,8 @@ A aparência e os dados da página ficam em **Configurações de Atendimento →
 
 ### Canal de atendimento da página
 
+> ℹ️ **Não confunda os dois "canais":** o campo **Canal** da janela **Compartilhar** define quais produtos aparecem na vitrine. A seção **Canal de atendimento da página**, nesta mesma área, define por onde o cliente fala com a empresa (WhatsApp ou Webchat).
+
 Ainda na configuração da vitrine, você escolhe **por onde o cliente fala com a empresa** a partir do link:
 
 | Opção | O que faz |
@@ -151,7 +163,10 @@ Não. O link é público.
 O prazo de validade **não é informado** nos arquivos analisados. O que existe é a possibilidade de **desativar** ou **excluir** o link.
 
 **Posso ter um link para cada coleção?**
-Sim. Gere um link escolhendo a coleção em **O que mostrar**. O catálogo inteiro também pode ter o seu.
+Sim. Gere um link escolhendo a coleção em **O que mostrar** e, se quiser, o canal em **Canal**. O catálogo inteiro também pode ter o seu.
+
+**Posso ter links diferentes do mesmo conteúdo para canais diferentes?**
+Sim. O link é único por conteúdo e canal: **Todos os produtos** (ou uma coleção) com **Sem canal** é um endereço; o mesmo conteúdo com um canal específico gera outro endereço. Veja [Catálogo por Canal](catalogo-por-canal.md).
 
 **Produto oculto aparece no link?**
 Não. Só produtos visíveis.
@@ -166,6 +181,7 @@ Os arquivos analisados **não informam** estatísticas de acesso ao link públic
 
 ## 👣 Próximos passos
 
+* [Catálogo por Canal](catalogo-por-canal.md)
 * [Enviar Produto no Atendimento](envio-no-atendimento.md)
 * [Produtos e Coleções](produtos-e-colecoes.md)
 * [Catálogo no WhatsApp](whatsapp-plus.md)

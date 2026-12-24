@@ -190,6 +190,15 @@ O número da linha é o **mesmo da sua planilha**, então dá para abrir o arqui
 
 **Código repetido dentro do arquivo:** se o mesmo código aparece em duas linhas, **só a primeira é usada** e a repetida entra na lista de problemas.
 
+### Canal dos produtos novos
+
+Na etapa **3. Revisão**, abaixo da prévia e antes das opções de duplicados, aparece o campo **Canal**. Escolha:
+
+* **Sem canal (aparece em todas as conversas)** — padrão; os produtos novos entram no catálogo geral; ou
+* um canal da empresa — os produtos criados por esta importação ficam ligados a esse canal.
+
+A tela explica: **"Vale para os produtos criados agora. Produto que já existe mantém o canal que tem."** O canal escolhido vale para todos os produtos criados nessa importação; produtos existentes não mudam de canal nem no modo **Atualizar produtos existentes**. A planilha não tem uma coluna de canal por linha. Veja [Catálogo por Canal](catalogo-por-canal.md).
+
 ### Produtos que já existem
 
 Quando há produtos com código já cadastrado, escolha o que fazer:
@@ -252,6 +261,7 @@ Também aparece o aviso:
 | **Não cria nem vincula coleções** | Edite o produto ou use **Coleções** |
 | **Não marca produto como oculto** | Edite o produto e ligue **Ocultar este produto** |
 | **Não publica no WhatsApp** | Use o envio para o catálogo do WhatsApp depois |
+| **Não define um canal diferente por linha** | Escolha um **Canal** na etapa **3. Revisão**; ele vale para todos os produtos criados pela importação |
 | **Não apaga produtos ausentes** | A planilha só cria e atualiza; ela não compara o catálogo com a lista |
 
 > 💡 A coluna de **categoria** entra como texto no produto (mesma regra do cadastro manual). Se preferir, ajuste a categoria depois na edição do produto.
@@ -293,6 +303,9 @@ E, para o arquivo inteiro:
 ---
 
 ## ❓ Perguntas frequentes
+
+**Posso definir o canal dos produtos importados?**
+Sim. Na etapa **3. Revisão**, escolha o **Canal** antes de importar. A escolha vale só para os produtos criados agora; os que já existem mantêm o canal que têm, mesmo com **Atualizar produtos existentes**. Veja [Catálogo por Canal](catalogo-por-canal.md).
 
 **Preciso saber programar para importar uma planilha?**
 Não. Você envia o arquivo, confere as colunas e clica em importar.
@@ -338,6 +351,7 @@ Os arquivos analisados **não informam** um limite de tamanho para a planilha. O
 
 ## 👣 Próximos passos
 
+* [Catálogo por Canal](catalogo-por-canal.md)
 * [Importar Produtos da Loja](importar-produtos-da-loja.md)
 * [Produtos e Coleções](produtos-e-colecoes.md)
 * [Catálogo no WhatsApp](whatsapp-plus.md)

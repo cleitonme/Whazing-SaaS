@@ -36,9 +36,14 @@ Você pode ver os produtos de duas formas, alternando no canto direito da barra 
 | **Buscar por nome ou código** | Procura pelo nome do produto ou pelo SKU |
 | **Categoria** | Mostra apenas produtos de uma categoria |
 | **Coleção** | Mostra apenas produtos de uma coleção (com a quantidade de produtos entre parênteses) |
+| **Canal** | Mostra apenas produtos de um canal escolhido. **Sem canal** mostra só os produtos do catálogo geral (que aparecem em todas as conversas) |
 | **Situação** | **Visível** ou **Oculto** |
 
 > 💡 Quando existe um **canal do WhatsApp com catálogo** selecionado na faixa de sincronização, o filtro de situação também passa a oferecer os estados de envio: **Não enviado**, **Na fila**, **Enviando**, **Sincronizado**, **Precisa atualizar** e **Falha ao sincronizar**. Veja [Catálogo no WhatsApp](whatsapp-plus.md).
+
+> 💡 O filtro **Canal** mostra quem é o dono do produto. Ele é diferente do seletor **Canal do WhatsApp** do cartão de sincronização, que escolhe o canal que vai receber os produtos no catálogo do WhatsApp.
+>
+> Na **lista**, o canal do produto aparece como um selo com o nome do canal junto de **Visível**/**Oculto**; na **grade**, o selo aparece abaixo do preço. Produtos **Sem canal** não mostram selo de canal.
 
 A lista é paginada. Você pode escolher **20, 50 ou 100** produtos por página.
 
@@ -86,9 +91,12 @@ Clique em **Novo produto** (ou em **Editar** na lista). O formulário é dividid
 | **Categoria** | Digite a categoria. Se ela ainda não existir, o sistema cria na hora — **não é uma lista fechada** |
 | **Marca** | Opcional, até 100 caracteres. O catálogo do WhatsApp não tem campo de marca |
 | **Coleções** | Selecione uma ou mais coleções para o produto |
+| **Canal** | Escolha **Sem canal (aparece em todas as conversas)** ou um canal da empresa. **Sem canal** é o padrão: o produto aparece em todas as conversas. Escolhendo um canal, o produto só aparece nas conversas daquele canal. A tela explica: **"Sem canal, o produto aparece em todas as conversas. Escolhendo um canal, ele só aparece nas conversas daquele canal."** |
 | **Ocultar este produto** | Quando ligado, o produto continua salvo e aparece na lista interna com o selo **Oculto**, mas não aparece na vitrine, na busca do Atendimento nem nas consultas da IA |
 
 Clique em **Salvar**. A mensagem **"Produto salvo"** confirma o cadastro.
+
+> 💡 **Canal é opcional.** Produtos novos e os que já existiam começam com **Sem canal**. Veja [Catálogo por Canal](catalogo-por-canal.md).
 
 ---
 
@@ -99,7 +107,7 @@ Na lista, o botão **⋮** (três pontinhos) de cada produto abre as ações:
 | Ação | O que faz |
 | --- | --- |
 | **Editar** | Abre o formulário com os dados atuais |
-| **Duplicar** | Abre o formulário de um **novo** produto já preenchido com os dados do original. Nada é salvo sem você revisar. O código (SKU) não é copiado e o nome vira "Cópia de …" |
+| **Duplicar** | Abre o formulário de um **novo** produto já preenchido com os dados do original. Nada é salvo sem você revisar. O código (SKU) não é copiado, o nome vira "Cópia de …" e o **Canal** do original é mantido — ajuste se o novo produto for de outro canal |
 | **Ocultar / Mostrar de novo** | Alterna a visibilidade do produto no catálogo |
 | **Excluir** | Apaga o produto do catálogo (não há como desfazer) |
 
@@ -167,6 +175,7 @@ Se o produto já foi **publicado no catálogo do WhatsApp**, o aviso é diferent
 | **Não foi possível usar esta foto. Envie um JPG ou PNG de até 5 MB.** | Envie a imagem no formato e tamanho aceitos |
 | **Você pode adicionar até 9 fotos extras** | Remova alguma foto antes de adicionar outra |
 | **Informe uma quantidade válida** | O estoque deve ser um número inteiro maior ou igual a zero |
+| **Canal não encontrado nesta empresa.** | O canal escolhido não está mais disponível. Escolha outro canal ou **Sem canal (aparece em todas as conversas)** |
 | **Você não tem permissão para esta ação** | Seu usuário não tem a permissão necessária |
 
 ---
@@ -188,10 +197,14 @@ Não. Os produtos continuam no catálogo; apenas deixam de estar naquela coleç�
 **Como faço um produto parar de aparecer sem perder o cadastro?**
 Use **Ocultar este produto** (ou a ação **Ocultar** na lista).
 
+**Como faço o produto aparecer só em um canal?**
+No cadastro do produto, na seção **Organização**, escolha o canal em **Canal** e salve. Para aparecer em todas as conversas, use **Sem canal (aparece em todas as conversas)**. Veja [Catálogo por Canal](catalogo-por-canal.md).
+
 ---
 
 ## 👣 Próximos passos
 
+* [Catálogo por Canal](catalogo-por-canal.md)
 * [Link Público e Vitrine](link-publico.md)
 * [Enviar Produto no Atendimento](envio-no-atendimento.md)
 * [Importar Produtos de uma Planilha](importar-produtos-planilha.md)
