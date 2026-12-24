@@ -456,6 +456,26 @@ fetch("https://<ACCOUNT_ID>.r2.cloudflarestorage.com/whazing-midia/teste.jpg", {
 
 ***
 
+## 🚫 Bloqueio de arquivos por falta de espaço
+
+No fim da mesma tela **Painel SaaS → Integrações → Storage / Backblaze / S3** aparece o card **Bloqueio de arquivos por falta de espaço**.
+
+Ele controla a exibição dos arquivos das conversas quando a empresa passa do limite total de armazenamento (**Local + S3 / Nuvem**). Esse card não altera as credenciais do S3.
+
+O card explica: *"Quando uma empresa passa do limite de armazenamento, os arquivos das conversas deixam de aparecer na tela de atendimento e no lugar deles entra um aviso. Nenhum arquivo é apagado: é só a exibição que fica bloqueada até a empresa adquirir mais espaço ou apagar arquivos antigos."*
+
+Na opção **Ativar para todas as empresas**:
+
+* a chave vem **ligada por padrão** e vale para todas as empresas que não tenham exceção própria;
+* a alteração é salva na hora, ao mexer na chave;
+* enquanto uma exclusão de arquivos estiver em andamento, todos os usuários da empresa voltam a ver os arquivos até o processo terminar.
+
+A própria tela informa: *"Para abrir exceção a uma empresa, use o botão de espaço usado na lista de empresas: lá é possível deixar a regra ativada, desativada ou seguindo este padrão global."* A exceção por empresa fica em **Painel SaaS → Empresas → Empresas → ⋮ (Ações) → Central de ações → Ver espaço usado**, na seção **Bloquear arquivos quando faltar espaço**.
+
+📄 **Passo a passo completo, comportamento na tela de atendimento e opções para liberar espaço:** [Controle de Espaço em Uso e Venda de Adicionais de Armazenamento](controle-de-espaco-em-uso-e-venda-de-adicionais-de-armazenamento.md).
+
+***
+
 ## ✅ Finalizando
 
 Após salvar:

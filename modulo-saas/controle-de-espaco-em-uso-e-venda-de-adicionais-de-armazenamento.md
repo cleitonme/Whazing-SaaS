@@ -20,7 +20,20 @@ Por exemplo:
 * Plano com **20 GB** → empresa pode utilizar até 20 GB.
 * Plano com **0 GB** → armazenamento **ilimitado**.
 
-> 💡 **Importante:** quando o cliente ultrapassa o limite, o sistema **não bloqueia imediatamente o funcionamento da empresa**. Os arquivos continuam sendo baixados normalmente. O sistema apenas informa que é necessário regularizar o armazenamento.
+> 💡 **Importante:** quando a empresa atinge **100% ou mais** do limite de armazenamento, o sistema pode **ocultar os arquivos das conversas na tela de atendimento**, conforme a configuração de bloqueio explicada abaixo. **Nenhum arquivo é apagado** e o sistema não apaga arquivos automaticamente.
+>
+> O bloqueio não acontece quando o plano tem armazenamento **ilimitado** (`0 GB`) nem quando a empresa ainda não tem um cálculo de uso registrado. O sistema usa o último cálculo de armazenamento guardado para a empresa.
+
+O status do espaço aparece na janela **Espaço Usado**:
+
+| Uso do limite | Status exibido |
+| ------------- | -------------- |
+| Abaixo de 80% | **Dentro do limite** |
+| De 80% a 94,99% | **Atenção: perto do limite** |
+| De 95% a 99,99% | **Uso crítico** |
+| 100% ou mais | **Limite excedido** |
+
+> 📌 O percentual mostrado na barra é arredondado para exibição. O status e o bloqueio usam o valor exato do cálculo.
 
 ***
 
@@ -196,6 +209,8 @@ Depois que o adicional estiver configurado e disponibilizado para o plano do cli
 
 O cliente poderá visualizar a necessidade de aumentar o armazenamento e contratar o adicional disponível.
 
+Quando a empresa está sem espaço, o administrador ou supervisor também pode comprar o adicional pelo botão **Comprar espaço adicional** no card do fim da conversa, na tela de atendimento. Veja a seção **Comprar espaço adicional pelo atendimento**.
+
 <figure><img src="../.gitbook/assets/vendaespacoaviso.png" alt=""><figcaption></figcaption></figure>
 
 ***
@@ -238,22 +253,147 @@ Essa rotina foi criada para evitar que o cálculo constante do armazenamento pre
 
 O sistema verifica o espaço utilizado pelas empresas e atualiza as informações de armazenamento.
 
+### 🔄 Atualização manual
+
+Também é possível atualizar o uso sem esperar a madrugada:
+
+* No painel SaaS, abra **Painel SaaS → Empresas → Empresas → ⋮ (Ações) → Central de ações → Ver espaço usado** e clique em **Atualizar agora**. O administrador do SaaS pode usar esse botão sem limite de frequência.
+* Do lado da empresa, o botão **Recalcular armazenamento** só pode ser usado uma vez a cada **6 horas**. Enquanto o botão estiver bloqueado, a tela mostra **Aguarde** com o tempo restante. Se o limite de 6 horas for atingido no servidor, aparece a mensagem **"Você só pode atualizar o armazenamento a cada 6 horas."**.
+
+Se o S3 estiver indisponível no momento da atualização feita pelo painel SaaS, o sistema mostra **"Local atualizado, mas o S3 está indisponível no momento — mantendo o último valor conhecido. Tente novamente em instantes."** e mantém o último valor de S3 conhecido.
+
+O uso também é ajustado logo após uma exclusão de arquivos, sem esperar a madrugada. Depois de comprar um adicional, o novo limite passa a valer na hora; o uso já calculado continua o mesmo até o próximo cálculo.
+
+***
+
+## 🚫 O que o cliente vê quando o espaço acaba
+
+Quando a empresa está com **100% ou mais** do limite e o bloqueio está ativo:
+
+* Na tela de atendimento, **cada foto, vídeo, áudio, figurinha, arquivo ou gravação de chamada** das conversas é substituído por um selo com o texto **Arquivo indisponível: sem espaço**. A prévia de mensagens citadas que contêm arquivo também mostra o selo, em tamanho menor.
+* A explicação e os botões aparecem **uma única vez, no fim da conversa**, em um card com o título **Arquivos bloqueados por falta de espaço**. O card só aparece se a conversa tiver pelo menos um arquivo.
+* Para os perfis **admin** e **supervisor**, o card mostra os botões **Comprar espaço adicional** e **Apagar mídias antigas**, com o texto: *"A empresa passou do limite de armazenamento. Compre mais espaço ou apague arquivos antigos para voltar a ver os arquivos das conversas. Durante a exclusão, os arquivos voltam a aparecer até o processo terminar."*
+* Para os demais perfis, o card não mostra botões e o texto é: *"A empresa passou do limite de armazenamento. Peça ao administrador para comprar mais espaço ou apagar arquivos antigos."*
+* O bloqueio é **apenas de exibição na tela de atendimento**: nenhum arquivo é apagado. Mensagens de texto continuam aparecendo normalmente.
+* Enquanto uma **exclusão de mídias antigas** está em andamento, o bloqueio é suspenso para **todos os usuários da empresa** e os arquivos voltam a aparecer até o processo terminar. Se, ao terminar, a empresa continuar em 100% ou mais, os arquivos são ocultados novamente; se voltar a ficar abaixo do limite, continuam visíveis.
+* As mudanças valem na hora para os usuários da empresa, sem precisar sair ou recarregar a página.
+
+***
+
+## ⚙️ Configurando o bloqueio no painel SaaS
+
+O bloqueio vem **ligado por padrão** para todas as empresas. Para mudar o padrão:
+
+1. Acesse **Painel SaaS → Integrações → Storage / Backblaze / S3**.
+2. Localize o card **Bloqueio de arquivos por falta de espaço**.
+3. Em **Ativar para todas as empresas**, ligue ou desligue a chave.
+
+O card explica: *"Quando uma empresa passa do limite de armazenamento, os arquivos das conversas deixam de aparecer na tela de atendimento e no lugar deles entra um aviso. Nenhum arquivo é apagado: é só a exibição que fica bloqueada até a empresa adquirir mais espaço ou apagar arquivos antigos."*
+
+A descrição da chave informa: *"Padrão aplicado a todas as empresas que não tenham exceção própria. Enquanto uma exclusão de arquivos estiver em andamento, todos os usuários da empresa voltam a ver os arquivos até o processo terminar."*
+
+* A alteração é salva na hora, ao mexer na chave.
+* Com a chave **ligada**, empresas acima do limite que não tenham exceção própria têm os arquivos ocultos.
+* Com a chave **desligada**, os arquivos continuam visíveis para essas empresas, mesmo acima do limite; o sistema continua mostrando o status **Limite excedido** e as orientações para regularizar.
+* A própria tela mostra o aviso: *"Para abrir exceção a uma empresa, use o botão de espaço usado na lista de empresas: lá é possível deixar a regra ativada, desativada ou seguindo este padrão global."*
+
+***
+
+## 🏢 Exceção por empresa e janela Espaço Usado
+
+Para ver o uso e definir uma exceção para uma empresa:
+
+1. Acesse **Painel SaaS → Empresas → Empresas**.
+2. Na linha da empresa, clique no botão de ações (três pontos).
+3. Na janela **Central de ações**, localize **Ver espaço usado** e clique em **Ver**.
+
+A janela **Espaço Usado** mostra o nome da empresa e:
+
+* o status (**Dentro do limite**, **Atenção: perto do limite**, **Uso crítico** ou **Limite excedido**) e a **Última atualização**;
+* a barra de percentual ou **Ilimitado**, quando o plano não tem limite;
+* os valores de **Local** e **S3 / Nuvem**. O S3 pode aparecer como **Indisponível** (erro ao consultar) ou **Ainda não calculado**;
+* **Total utilizado** (**Local + S3**);
+* **Limite de armazenamento (GB)** (o limite do plano; `0` aparece como **Ilimitado**), **Espaço adicional** e **Total disponível**;
+* a quantidade de arquivos por tipo (imagens, áudios, vídeos, documentos, outros e total);
+* **Tempo do último cálculo**, quando disponível.
+
+No rodapé ficam os botões **Atualizar agora** e **Fechar**. Se a empresa nunca tiver sido calculada, a janela mostra **Ainda não calculado**.
+
+### 🔒 Bloquear arquivos quando faltar espaço
+
+Na mesma janela **Espaço Usado**, a seção **Bloquear arquivos quando faltar espaço** explica: *"Acima do limite, os arquivos das conversas deixam de aparecer e dão lugar a um aviso. Nenhum arquivo é apagado."*
+
+Escolha uma das três opções:
+
+| Opção | O que faz |
+| ----- | --------- |
+| **Padrão global** | A empresa segue a chave **Ativar para todas as empresas** do painel SaaS. |
+| **Ativado** | Bloqueia os arquivos desta empresa mesmo que o padrão global esteja desligado. |
+| **Desativado** | Não bloqueia os arquivos desta empresa mesmo que o padrão global esteja ligado. |
+
+A tela explica: *"O valor escolhido aqui vale só para esta empresa e vence o padrão global. Com \"Padrão global\", a empresa segue a configuração geral do painel."*
+
+A escolha é salva na hora. Em caso de sucesso, aparece **Configuração da empresa salva.** Em caso de erro, aparece **Não foi possível salvar a configuração da empresa.** e o seletor volta para a opção anterior. A mudança vale na hora para os usuários da empresa.
+
+***
+
+## 💸 Comprar espaço adicional pelo atendimento
+
+No card **Arquivos bloqueados por falta de espaço**, o administrador ou supervisor clica em **Comprar espaço adicional**. Abre a janela **Você atingiu o limite do seu plano**:
+
+* O sistema busca os adicionais de armazenamento (**Armazenamento (GB)**) disponíveis para o plano da empresa.
+* Se houver **um** adicional disponível, ele já aparece selecionado para confirmação. Se houver **mais de um**, o usuário escolhe um deles.
+* Na confirmação, aparecem o adicional, o valor mensal e o botão **Continuar para pagamento**.
+* Se não houver adicional disponível para o plano, aparece **Não há adicionais disponíveis para o seu plano no momento.** O botão **Falar com o suporte** fica disponível no rodapé.
+
+O pagamento segue o fluxo configurado no adicional, inclusive a opção **Exigir pagamento antes de liberar**. Quando o adicional passa a valer, o novo limite entra em vigor na hora. Se a empresa voltar a ficar abaixo de 100%, os arquivos voltam a aparecer para os usuários da empresa.
+
+***
+
+## 🗑️ Apagar mídias antigas pelo atendimento
+
+No card **Arquivos bloqueados por falta de espaço**, o administrador ou supervisor clica em **Apagar mídias antigas**. Abre a janela **Apagar Mídias em Massa**, com os avisos:
+
+* **Arquivos com menos de 30 dias não podem ser removidos por segurança.**
+* **Após remover os arquivos não será possível recuperá-los.**
+
+A janela mostra **Espaço utilizado atualmente** e a quantidade de **Arquivos**. Depois, os campos **Data e hora Inicial criação ticket** e **Data e hora Final criação ticket**. Por padrão, o período começa **90 dias atrás** e termina **60 dias atrás**.
+
+* A data final não pode ser mais recente que **30 dias atrás**; o calendário impede escolher datas posteriores.
+* Se a data final for inválida, aparece **"Escolha uma data final até {data} — arquivos dos últimos 30 dias não podem ser removidos por segurança."**
+* A seção **Estimativa para o período selecionado** mostra **Arquivos estimados** e **Espaço estimado a liberar**. A estimativa é atualizada quando as datas mudam.
+
+Ao clicar em **Apagar Mídias**, o sistema pede confirmação antes de iniciar. A exclusão acontece **em segundo plano** e pode ser acompanhada na própria janela:
+
+* aparece **Exclusão em andamento em segundo plano...**, a barra de progresso e o texto **{feitos} de {total} arquivos processados**;
+* o aviso **Você pode fechar esta janela — o processo continua e o espaço será atualizado ao final.** permite fechar a janela sem interromper a exclusão;
+* se a janela for aberta de novo enquanto a exclusão estiver rodando, o sistema retoma o acompanhamento do processo em andamento;
+* durante a exclusão, todos os usuários da empresa voltam a ver os arquivos das conversas; ao terminar, o bloqueio volta se a empresa continuar acima do limite.
+
+Ao final, aparece **Resultado da operação** com **Encontradas** e **Apagadas**, e o sistema avisa **"{X} mídias apagadas com sucesso"**. O uso é atualizado na hora.
+
+Na área de resultado também aparece o botão **Recalcular armazenamento**, que força uma nova contagem exata. Ele respeita o limite de **6 horas** desde a última atualização: enquanto o botão estiver bloqueado, a tela mostra **Aguarde** com o tempo restante.
+
+Se a data escolhida violar a regra de 30 dias, o sistema mostra a mesma mensagem de data inválida. Em falhas, aparece a mensagem de erro retornada pelo sistema ou **Erro ao apagar mídias**.
+
 ***
 
 ## ⚠️ O que acontece quando o cliente ultrapassa o limite?
 
-Quando uma empresa ultrapassa o espaço disponível no plano:
+Quando uma empresa atinge **100% ou mais** do espaço disponível (status **Limite excedido**):
 
-**O sistema não bloqueia imediatamente a empresa.**
+1. Se o bloqueio estiver **ativado** para a empresa (pelo padrão global ou por exceção), os arquivos das conversas deixam de aparecer na tela de atendimento e dão lugar ao selo **Arquivo indisponível: sem espaço**. No fim de conversas com arquivos aparece o card **Arquivos bloqueados por falta de espaço**.
+2. Se o bloqueio estiver **desativado**, os arquivos continuam aparecendo normalmente; o sistema continua informando que o espaço utilizado está acima do limite e mostra as orientações para regularizar.
+3. Em nenhum dos casos os arquivos são apagados automaticamente.
 
-O funcionamento continua normalmente, incluindo o download de novos arquivos.
+O atendimento continua funcionando: o bloqueio é somente da exibição dos arquivos das conversas.
 
-Porém, o sistema passa a informar que o espaço utilizado está acima do limite.
+O administrador ou supervisor da empresa pode regularizar a situação com:
 
-O cliente poderá visualizar a necessidade de:
+* **Comprar espaço adicional** (pelo card do atendimento, Dashboard ou Financeiro); ou
+* **Apagar mídias antigas** (pelo card do atendimento).
 
-1. **Contratar espaço adicional**, ou
-2. **Apagar arquivos para liberar espaço.**
+O atendente que não tem permissão de administrador ou supervisor vê apenas o aviso para pedir ao administrador.
 
 #### Exemplo
 
@@ -265,11 +405,9 @@ Espaço utilizado:
 
 **6,2 GB**
 
-Nesse caso:
+Nesse caso, o uso passou de 100% e o status é **Limite excedido**.
 
-> ⚠️ Espaço utilizado acima do limite do plano.
-
-O sistema continuará funcionando, mas apresentará a orientação para regularizar o armazenamento.
+Com o bloqueio ativo, os arquivos das conversas ficam ocultos. Se a empresa comprar **2 GB adicionais**, o limite total passa a **7 GB** e o uso fica abaixo de 100%; os arquivos voltam a aparecer. Se apagar mídias antigas suficientes para ficar abaixo do limite, os arquivos também voltam a aparecer ao final da exclusão.
 
 ***
 
@@ -351,19 +489,19 @@ O armazenamento é utilizado normalmente.
 
 **6. Sistema calcula o armazenamento**
 
-A verificação ocorre automaticamente durante a madrugada.
+A verificação ocorre automaticamente durante a madrugada e também pode ser feita manualmente com **Atualizar agora** ou **Recalcular armazenamento**.
 
 ⬇️
 
-**7. Cliente ultrapassa o limite**
+**7. Cliente atinge o limite**
 
-O sistema mantém o funcionamento, mas informa que o armazenamento precisa ser regularizado.
+Ao atingir 100%, o status vira **Limite excedido**. Se o bloqueio estiver ativo para a empresa, os arquivos das conversas são ocultados e o card aparece no fim da conversa; nenhum arquivo é apagado.
 
 ⬇️
 
 **8. Cliente regulariza**
 
-Pode contratar espaço adicional ou apagar arquivos.
+O administrador ou supervisor pode contratar espaço adicional ou apagar mídias antigas. A regularização libera os arquivos (na hora ao comprar; ao final da exclusão).
 
 ⬇️
 
@@ -424,7 +562,19 @@ Para facilitar a utilização pelos clientes:
 
 #### O que acontece quando o cliente ultrapassa o limite?
 
-O sistema continua funcionando normalmente. O cliente é informado de que precisa regularizar o armazenamento.
+Ao atingir 100% ou mais, o status vira **Limite excedido**. Se o bloqueio estiver ativo para a empresa, os arquivos das conversas são substituídos pelo selo **Arquivo indisponível: sem espaço** e o card **Arquivos bloqueados por falta de espaço** aparece no fim da conversa. O administrador ou supervisor pode comprar espaço adicional ou apagar mídias antigas. Se o bloqueio estiver desligado, os arquivos continuam visíveis e o sistema apenas informa que o armazenamento precisa ser regularizado.
+
+#### O bloqueio apaga arquivos?
+
+Não. O bloqueio é apenas de exibição na tela de atendimento. Nenhum arquivo é apagado automaticamente; a exclusão só acontece quando o administrador ou supervisor usa **Apagar mídias antigas**.
+
+#### Quem pode comprar espaço adicional ou apagar mídias antigas?
+
+Os perfis **admin** e **supervisor** veem os botões **Comprar espaço adicional** e **Apagar mídias antigas** no card do atendimento. Os demais usuários veem o aviso para pedir ao administrador.
+
+#### Como desligar o bloqueio?
+
+No painel SaaS, acesse **Integrações → Storage / Backblaze / S3**, localize o card **Bloqueio de arquivos por falta de espaço** e desligue **Ativar para todas as empresas**. Para desligar somente em uma empresa, use **Central de ações → Ver espaço usado** e escolha **Desativado** em **Bloquear arquivos quando faltar espaço**.
 
 #### O sistema apaga arquivos automaticamente?
 
@@ -446,7 +596,7 @@ Sim. O dono do SaaS pode adicionar o serviço diretamente na empresa pelo:
 
 #### O cálculo do armazenamento é realizado o tempo todo?
 
-Não. O cálculo é realizado automaticamente durante a madrugada para reduzir o impacto no desempenho do sistema.
+Não. O cálculo principal é realizado automaticamente durante a madrugada para reduzir o impacto no desempenho do sistema. Também existe atualização manual: **Atualizar agora** no painel SaaS (sem limite de frequência para o administrador) e **Recalcular armazenamento** do lado da empresa (uma vez a cada 6 horas). Exclusões de mídia ajustam o uso na hora.
 
 #### O cliente consegue renovar se estiver acima do limite?
 
