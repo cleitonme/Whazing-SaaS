@@ -129,7 +129,7 @@ description: >-
 ## 🏢 Módulo SaaS (para quem revende)
 
 * **Painel SaaS** — empresas, usuários, planos e configurações num só lugar — [SaaS](modulo-saas/README.md)
-* **White Label** — o sistema com a sua marca — [Whitelabel](whitelabel.md)
+* **White Label** — o sistema com a sua marca, sem nenhuma informação do Whazing para o cliente final — [Whitelabel](whitelabel.md)
 * **Planos, adicionais e canais adicionais** — [Criação de Planos](modulo-saas/criacao-de-planos-financeiro/README.md)
 * **Gateways de pagamento** — Asaas, EFI Bank, Mercado Pago, InfinitePay, Pushin Pay e Stripe — [Gateways](modulo-saas/gateways-pagamentos/README.md)
 * **Programa de afiliados**, **comunicados**, **onboarding** e **menu de ajuda** — [Afiliados](modulo-saas/programa-de-afiliados-indique-e-ganhe.md) · [Comunicados](modulo-saas/comunicados.md)
@@ -146,7 +146,7 @@ description: >-
 | --- | --- | --- |
 | Anúncios do Whazing | Exibe | Não exibe |
 | Primeira mensagem, API, agendamentos, follow-ups e campanhas | Com propaganda | Limpos |
-| White Label | Mediante solicitação | Disponível |
+| White Label | Não disponível | Disponível |
 
 > 💎 Para adquirir a versão Premium, fale com o atendimento: [+55 48 3197-0877](https://wa.me/554831970877) ou [+55 48 3197-0599](https://wa.me/554831970599). Veja também a [Tabela de Valores](tabela-de-valores.md).
 

@@ -185,7 +185,7 @@ Sigla de "Software como Serviço". No Whazing, o **Módulo SaaS** é o painel do
 
 ### White Label
 
-Recurso que permite **usar o sistema com a sua marca** (nome, logo, cores), sem aparecer o nome Whazing. Disponível na licença Premium, mediante solicitação.
+Recurso que permite **usar o sistema com a sua marca** (nome, logo, cores) e oculta do cliente final todas as informações do Whazing. Disponível na licença Premium.
 
 ### Painel SaaS
 
