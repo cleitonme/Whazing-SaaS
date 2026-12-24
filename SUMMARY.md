@@ -52,6 +52,7 @@
   * [Comunicados](modulo-saas/comunicados.md)
   * [⚙️ Personalização SaaS](modulo-saas/personalizacao-saas.md)
   * [⚙️ Configurar Menu da Empresa](modulo-saas/configurar-menu-da-empresa.md)
+  * [🛟 Canal de Suporte com WebChat (White Label)](modulo-saas/canal-de-suporte-com-webchat.md)
   * [Liberação de Canais para Empresas](modulo-saas/liberacao-de-canais.md)
   * [Criação de Planos - Financeiro](modulo-saas/criacao-de-planos-financeiro/README.md)
     * [🛒 Adicionais](modulo-saas/criacao-de-planos-financeiro/adicionais.md)

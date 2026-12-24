@@ -25,6 +25,8 @@ As configurações de personalização da identidade visual estão disponíveis 
 
 **Painel SaaS → Sistema → White Label**
 
+> 💬 **Canal de Suporte:** nessa mesma tela, o bloco **Canal de Suporte** permite usar um WebChat no botão **Chamar Suporte** do sistema e carregar o histórico de conversas anteriores do usuário conectado. Veja o passo a passo em [Canal de Suporte com WebChat (White Label)](modulo-saas/canal-de-suporte-com-webchat.md).
+
 **Para quem é indicado?**
 
 * Empresas de tecnologia e TI.

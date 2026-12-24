@@ -22,6 +22,7 @@ As três formas usam **o mesmo widget e a mesma configuração**. Muda apenas o 
 * Personalizar **cores, textos e logo** para combinar com a sua marca.
 * Controlar **em quais sites** o chat pode aparecer.
 * Divulgar um **link direto do chat** (por exemplo, na bio de uma rede social) ou colocar o chat **embutido** no meio de uma página.
+* Mostrar ao **usuário que já está logado no seu site** as conversas anteriores dele com o atendimento, mesmo em outro navegador ou depois de um atendimento encerrado (recurso opcional **Histórico para usuários já identificados**).
 
 **Não é necessário contratar um HUB (como o NotificaMe) para ter chat no site:** o Whazing já tem **WebChat nativo**, sem custo adicional do Whazing. Se um dia você usar um provedor HUB para WebChat, as cobranças seriam do próprio provedor — não do Whazing.
 
@@ -89,8 +90,25 @@ A configuração do WebChat tem **6 abas**:
 | **Exigir Telefone**      | Visitante **precisa** informar o telefone                                                                                             |
 | **Exigir E-mail**        | Visitante **precisa** informar o e-mail                                                                                               |
 | **Ocultar botão padrão** | Esconde o botão de chat do Whazing — use quando quiser um **botão seu** no site, abrindo o chat pelo código (veja a seção de integração) |
+| **Iniciar a conversa automaticamente quando já tiver todos os dados** | Quando o site já envia os dados exigidos, o cadastro é enviado sozinho e o chat abre direto na conversa. Se faltar algum campo obrigatório, a tela de dados aparece normalmente — veja abaixo |
 
 > 💡 Os três "Exigir..." servem para o formulário inicial. Se desligar tudo, o visitante conversa sem preencher nada.
+
+### ⚡ Iniciar a conversa quando os dados já chegam preenchidos
+
+A opção **Iniciar a conversa automaticamente quando já tiver todos os dados** (desligada por padrão) serve para quando o site que usa o WebChat já conhece a pessoa e envia os dados preenchidos. A própria tela explica: _"Quando o site que usa o WebChat já envia os dados da pessoa (chamando WebChat.open com name, phone e email), o cadastro é enviado sozinho e a conversa começa direto. Se faltar qualquer campo obrigatório, a tela de dados aparece normalmente."_
+
+**Quais dados são necessários:** todos os campos que você marcou como obrigatórios neste widget — **Exigir Nome**, **Exigir Telefone** e/ou **Exigir E-mail**. A tela mostra a lista conforme a sua configuração, por exemplo: _"Neste widget é exigido: nome + telefone + e-mail. Recebendo tudo isso, o chat já abre na conversa; faltando algum, a tela de dados aparece para completar."_ Se nenhum campo estiver marcado como obrigatório, a tela mostra **"nenhum campo obrigatório"** e não há dados para cobrar do visitante.
+
+**De onde vêm os dados:** da própria página, ao abrir o chat com `WebChat.open({ name, phone, email })`, ou da inicialização do widget com `WebChat.init({ prefill: { name, phone, email } })` (exemplos na aba **Instalação**). Os dados só são usados antes de o cadastro ser concluído; se a pessoa já tiver digitado algo, o valor digitado não é sobrescrito.
+
+**Como o visitante percebe:**
+
+* Com a opção **ligada** e **todos os campos obrigatórios já preenchidos**, a tela de dados **não aparece**: o cadastro é enviado sozinho e o chat abre direto na conversa. Quem chega pelo botão do site já entra na conversa, sem preencher nada.
+* Se **faltar qualquer campo obrigatório**, a tela de dados aparece normalmente para o visitante completar o que falta.
+* Com a opção **desligada** (padrão), o formulário continua aparecendo mesmo que os dados já venham preenchidos, para o visitante confirmar.
+
+> 💡 Esta opção só pula a tela de dados. Para o WebChat enviar sozinho uma primeira mensagem, use também **Iniciar conversa automaticamente após o visitante preencher seus dados** e preencha o campo **Mensagem automática** (veja em Comportamento).
 
 ### 🔒 Domínios Permitidos
 
@@ -117,12 +135,12 @@ Aqui você diz **em quais sites o chat pode aparecer**. A própria tela explica:
 
 Você escolhe **duas cores de fundo** e, para cada uma, a **cor da fonte** (a cor do texto por cima):
 
-| Cor                   | Onde aparece                                    |
-| --------------------- | ----------------------------------------------- |
-| **Cor de fundo** (1ª) | Cabeçalho do chat e mensagens do visitante      |
-| **Cor da fonte** (1ª) | Texto por cima dessa cor                        |
-| **Cor de fundo** (2ª) | Mensagens do agente e detalhes do chat          |
-| **Cor da fonte** (2ª) | Texto por cima dessa cor                        |
+| Bloco / campo | Onde aparece |
+| --- | --- |
+| **Cor Primária** → **Cor de fundo** | Cabeçalho do chat e mensagens do visitante (a tela diz: "usada no header e mensagens do visitante") |
+| **Cor Primária** → **Cor da fonte** | Texto por cima dessa cor |
+| **Cor Secundária (balões agente)** → **Cor de fundo** | Mensagens do agente (a tela diz: "usada nas mensagens do agente") |
+| **Cor Secundária (balões agente)** → **Cor da fonte** | Texto por cima dessa cor |
 
 * Use o seletor de cores (ícone de conta-gotas) ou digite o código da cor (ex.: `#1a73e8`).
 * Cada bloco tem uma **faixa de exemplo** ("Aa — Mensagem do visitante" e "Aa — Mensagem do agente") para você conferir na hora se o texto está legível.
@@ -144,6 +162,7 @@ Você escolhe **duas cores de fundo** e, para cada uma, a **cor da fonte** (a co
 | **Som de notificação**          | Toca um som quando chega mensagem                                             |
 | **Rastrear visitantes do site** | Acompanha em tempo real quem está no site **mesmo sem ter iniciado uma conversa** — alimenta o relatório "Visitantes do WebChat" (mais abaixo). Já vem **ligada** por padrão |
 | **Iniciar conversa automaticamente após o visitante preencher seus dados** | Envia uma **primeira mensagem automática** assim que o visitante termina o formulário — veja abaixo |
+| **Histórico para usuários já identificados** | Bloco no fim da aba para mostrar as conversas anteriores de quem já está logado no seu site. Para funcionar, precisa gerar um segredo e configurar o token no site — veja abaixo |
 
 > 💡 O campo **Tempo para abrir** só aparece com **Abrir automaticamente** ligado, e o campo **Duração da simulação** só aparece com **Simular digitação do agente** ligado. Os dois campos mostram a unidade **ms** e a dica com o valor padrão.
 
@@ -162,6 +181,61 @@ A própria tela resume a ideia: quando o visitante preencher os dados, o WebChat
 **Para que serve:** dar as boas-vindas de forma consistente ("Olá! Em que podemos ajudar hoje?") e já entregar o visitante ao bot/fila na hora certa, mesmo que ele não escreva a primeira mensagem.
 
 > ⚠️ Deixar desligado (padrão) mantém o comportamento normal: a conversa só começa quando o próprio visitante envia uma mensagem.
+
+### 🪪 Histórico para usuários já identificados
+
+No fim da aba **Comportamento** fica o bloco **Histórico para usuários já identificados**. A descrição na tela diz: _"Permite que um sistema externo diga, de forma assinada e verificada, quem é o usuário conectado nele. Assim essa pessoa vê as conversas anteriores dela ao abrir o chat, mesmo em outro navegador. Gere o segredo aqui e configure-o no sistema que usa este WebChat."_
+
+Ele serve para o site que **tem usuários logados** (uma área logada, um portal do cliente etc.): em vez de mostrar só a conversa daquele navegador, o WebChat reconhece a pessoa e carrega os atendimentos anteriores dela, inclusive de outro navegador ou de um atendimento já encerrado.
+
+#### 🔑 Como gerar e guardar o segredo
+
+1. Salve o widget primeiro. O botão de gerar segredo só funciona com o widget salvo — se ele ainda não existe, a tela avisa **"Salve o widget antes de gerar o segredo."**
+2. No bloco **Histórico para usuários já identificados**, clique em **Gerar segredo** (ou em **Gerar novo segredo**, se já existir um).
+3. O segredo aparece **uma única vez**, com o aviso **"Copie agora: este segredo não será exibido de novo. Gerar outro faz o anterior parar de valer."** Clique em **Copiar** (ou selecione e copie na mão).
+4. Guarde o segredo no **servidor do site que usa o WebChat**, fora do código do navegador e fora do repositório do site. A tela mostra a situação do widget: **Sem segredo** ou **Segredo configurado**.
+
+> ⚠️ **Gerar novo segredo invalida o anterior:** os tokens assinados com o segredo antigo deixam de valer. Depois de gerar outro, atualize o segredo no site.
+
+#### 🔄 Como o token funciona (em palavras simples)
+
+O WebChat sozinho não sabe quem está logado no seu site. Para reconhecer a pessoa, o **servidor do seu site** monta um **token curto** dizendo quem é o usuário conectado, assinado com o segredo gerado aqui. Depois, a página **onde a pessoa está logada** entrega esse token ao abrir o chat:
+
+```js
+WebChat.open({ identityToken: token })
+```
+
+Ao abrir o chat, o WebChat envia o token para o sistema, que confere a assinatura, o prazo e se o token foi feito para aquele widget. Se estiver tudo certo, a pessoa é reconhecida e passa a ver as conversas anteriores dela. Se o token estiver ausente, inválido ou vencido, **nada quebra**: o chat abre normalmente, como visitante anônimo, sem histórico.
+
+**Detalhes do token que constam na aba Instalação:**
+
+* É assinado no servidor do site com o segredo e tem o formato `v1.<payload>.<assinatura>`;
+* traz o prazo (`exp`) de no máximo **5 minutos**, o destino (`aud`) igual ao **Widget ID** e o identificador do usuário (`sub`);
+* pode levar também nome, e-mail e telefone (opcionais);
+* o mesmo token pode ser reapresentado em uma reconexão do widget (não é de uso único); o limite é o prazo curto e o widget a que ele pertence.
+
+**O que aparece no histórico:** as mensagens dos atendimentos anteriores do mesmo contato naquele canal WebChat. Ao abrir a conversa, o widget busca a primeira página de mensagens (até **50**, as mais recentes). Anotações internas e mensagens apagadas não aparecem.
+
+> ℹ️ Identificar-se pelo token **não abre um atendimento por si só**: o ticket continua sendo criado quando a conversa começa.
+
+> ℹ️ Se o visitante já estava em uma conversa aberta como anônimo e só depois o site passa a identificá-lo, essa conversa continua anônima. O histórico anterior aparece na próxima sessão identificada.
+
+#### 🔒 Só use em locais autenticados
+
+> ⚠️ **Importante — risco de exposição de dados de clientes:** use a geração de token **somente em locais autenticados**, ou seja, onde a pessoa já fez login e o servidor sabe quem ela é. O token dá acesso ao histórico de atendimentos daquela pessoa. Se ele for gerado ou aceito em página pública, aberta ou sem sessão, outra pessoa pode conseguir o token e ver conversas de clientes.
+
+Regras de segurança que a própria tela da aba **Instalação** orienta:
+
+* **Nunca** peça o token nem passe `identityToken` em **página de login, cadastro, recuperação de senha, páginas de divulgação ou qualquer página sem sessão**. Nessas páginas o chat funciona normalmente, só que anônimo.
+* A rota do seu site que gera o token precisa **exigir login**. O identificador da pessoa (`sub`) sai da **sessão do usuário** no servidor — nunca de um campo enviado pelo visitante.
+* Cada usuário recebe **apenas o próprio token**. Não permita pedir o token de outra pessoa por id, e-mail ou parâmetro administrativo.
+* O **segredo** fica apenas no servidor do site. Nunca coloque o segredo no navegador, no HTML ou no repositório.
+* Se não houver sessão no navegador, **não faça a chamada** para pedir o token e não passe `identityToken`.
+* Se der erro ao obter a identidade, **não bloqueie o suporte**: abra o chat sem histórico.
+
+> 💡 A aba **Instalação** traz um exemplo de código pronto (rota autenticada no servidor + abertura do chat só em página autenticada) e um prompt pronto para entregar a uma IA de desenvolvimento.
+
+> 🛟 Quer usar o WebChat no botão **Chamar Suporte** do próprio sistema (tela White Label)? Veja [Canal de Suporte com WebChat (White Label)](../modulo-saas/canal-de-suporte-com-webchat.md).
 
 ***
 
@@ -264,7 +338,7 @@ No fim do bloco aparece o **Widget ID** do seu chat (ex.: `a1b2c3d4-...`). É a 
 
 ### 📚 Documentação de Integração
 
-Abaixo do código de instalação, a mesma tela traz a **Documentação de Integração** com exemplos prontos para copiar, em 5 partes.
+Abaixo do código de instalação, a mesma tela traz a **Documentação de Integração** com exemplos prontos para copiar, em 7 partes.
 
 #### 1. Instalação padrão
 
@@ -281,7 +355,7 @@ Se quiser que o chat abra a partir de **um botão do seu próprio site** (com a 
 <!-- Botão simples -->
 <button onclick="WebChat.open()">Falar com o suporte</button>
 
-<!-- Passando dados do usuário logado (pré-preenche o formulário) -->
+<!-- Passando dados do usuário logado (evita o formulário) -->
 <button onclick="WebChat.open({ name: currentUser.name, phone: currentUser.phone, email: currentUser.email })">
   Suporte
 </button>
@@ -301,7 +375,7 @@ Se quiser que o chat abra a partir de **um botão do seu próprio site** (com a 
 </button>
 ```
 
-> 💡 Ao passar **nome, telefone e e-mail** na abertura, esses campos já chegam **preenchidos** no formulário — mas o formulário **continua aparecendo** para o visitante confirmar. O código não sobrescreve o que a pessoa já tiver digitado, e isso só vale antes de ela concluir o cadastro.
+> 💡 Ao passar **nome, telefone e e-mail** na abertura, esses campos já chegam **preenchidos** no formulário. O formulário **continua aparecendo** para o visitante confirmar — a não ser que a opção **Iniciar a conversa automaticamente quando já tiver todos os dados** esteja ligada e todos os campos obrigatórios já venham preenchidos: nesse caso o cadastro é enviado sozinho e o chat abre direto na conversa. O código não sobrescreve o que a pessoa já tiver digitado, e isso só vale antes de ela concluir o cadastro.
 
 #### 3. API JavaScript
 
@@ -383,6 +457,32 @@ WebChat.init({
 
 > ⚠️ O **Widget ID** é público por natureza: ele vai no código de todo site que instala o widget. A proteção vem dos **Domínios Permitidos** e, para o link/iframe, do interruptor do link público.
 
+#### 6. Histórico de conversas anteriores (usuário identificado)
+
+Esta parte da tela explica como fazer o WebChat reconhecer quem já está logado no site e mostrar os atendimentos anteriores dessa pessoa. O texto da tela diz: _"Quando o site que usa este WebChat tem usuários que fazem login, ele pode provar quem é a pessoa conectada. Assim ela vê os atendimentos anteriores dela ao abrir o chat, mesmo em outro navegador ou depois de um atendimento encerrado."_
+
+Passos mostrados na tela:
+
+1. Na aba Comportamento, gere o segredo de identificação e copie o valor (ele aparece uma única vez).
+2. Guarde esse segredo no servidor do site que usa o WebChat, fora do código e fora do navegador.
+3. No servidor desse site, assine um token curto dizendo quem é o usuário conectado.
+4. No navegador, em páginas autenticadas, passe o token para WebChat.open como identityToken.
+5. Pronto: ao abrir o chat, a pessoa já vê as conversas anteriores dela.
+
+> ⚠️ A tela traz o aviso: _"Nunca use isto em página de login, cadastro ou qualquer página pública: ali não existe usuário conectado, e identificar alguém por um valor que o visitante pode mudar exporia a conversa de outra pessoa. Sem o token, o chat continua funcionando normalmente, só que anônimo."_
+
+O exemplo de código da tela mostra as duas partes: uma **rota autenticada no servidor** do site (que assina a identidade do usuário da sessão usando o segredo) e o **código do navegador** que só pede o token em página autenticada e chama `WebChat.open({ identityToken })`. Copie com o botão da tela e siga as regras de segurança da seção **Histórico para usuários já identificados** (aba Comportamento).
+
+#### 7. Prompt para pedir a integração a uma IA
+
+A última parte da documentação é um **prompt pronto** para copiar e entregar a uma IA de desenvolvimento junto com o acesso ao código do seu site. Ele descreve o formato do token, o segredo, o envio por `WebChat.open({ identityToken })` e exige:
+
+* rota de emissão do token com sessão autenticada, com o identificador saindo da sessão do usuário;
+* cada usuário recebe apenas o próprio token;
+* login, cadastro, recuperação de senha, páginas de divulgação e qualquer página sem sessão **não** podem pedir o token nem passá-lo ao widget;
+* falha ao obter a identidade não pode bloquear o suporte;
+* nada de inventar API, configuração, nome de campo ou endpoint fora do descrito.
+
 ***
 
 ## 📋 Aba Sessões
@@ -458,7 +558,7 @@ Ações **"Chamar"** (na tabela Online e no detalhe) abrem a janela **"Chamar vi
 
 Quando um visitante inicia uma conversa pelo site:
 
-1. O visitante preenche o formulário (somente o que você marcou como obrigatório). No modo **Dentro da página**, o chat já aparece aberto, sem esperar clique.
+1. O visitante preenche o formulário (somente o que você marcou como obrigatório) — ou ele é enviado sozinho, quando a opção **Iniciar a conversa automaticamente quando já tiver todos os dados** está ligada e o site já mandou tudo o que era obrigatório. No modo **Dentro da página**, o chat já aparece aberto, sem esperar clique.
 2. A conversa **cria um atendimento (ticket) no canal WebChat** do sistema.
 3. A partir daí, funciona como qualquer outro canal: **chatbot, filas, equipe e as regras de atendimento** do sistema se aplicam normalmente.
 4. O atendente responde pelo sistema, e a mensagem aparece na janela do chat no site.
@@ -471,6 +571,8 @@ Quando um visitante inicia uma conversa pelo site:
 
 > 💡 Se a mesma pessoa voltar ao site e abrir o chat de novo, a conversa **retoma** o atendimento dela.
 
+> 💡 Com **Histórico para usuários já identificados** configurado, a pessoa identificada vê também as conversas anteriores dela (inclusive de outro navegador ou de atendimento encerrado) ao abrir o chat. Sem identificação, o chat funciona normalmente, sem histórico anterior.
+
 ***
 
 ## 🔌 Sobre "API" — o que existe de verdade
@@ -480,11 +582,11 @@ Quando um visitante inicia uma conversa pelo site:
 O WebChat do Whazing oferece a **API JavaScript do widget** — que é exatamente o que foi mostrado acima:
 
 * **Comandos:** `WebChat.open()`, `WebChat.close()`, `WebChat.toggle()`, `WebChat.init()`;
-* **Dados na abertura:** `name`, `phone`, `email` (pré-preenchem o cadastro) e `message` (cai na caixa de digitação depois do cadastro);
-* **Opções do `init`:** `widgetId`, `autoOpen`, `autoOpenDelay`, `position`, `prefill` e `hideDefaultBtn`;
+* **Dados na abertura:** `name`, `phone`, `email` (pré-preenchem o cadastro), `message` (cai na caixa de digitação depois do cadastro) e `identityToken` (identidade assinada para mostrar o histórico — só em páginas autenticadas, veja **Histórico para usuários já identificados**);
+* **Opções do `init`:** `widgetId`, `autoOpen`, `autoOpenDelay`, `position`, `prefill`, `hideDefaultBtn` e `identityToken` (para o histórico);
 * **Avisos (eventos):** `webchat:opened`, `webchat:closed`, `webchat:message`, `webchat:unread`;
 * **Onde encontrar:** aba **Instalação** do widget, com exemplos prontos e botão de copiar;
-* **Segurança:** não é preciso senha nem token no código do site. O controle é feito pelos **Domínios Permitidos** (para o código instalado) e pelo interruptor **"Permitir o link público e o modo dentro da página"** (para o link e o iframe). O Widget ID é público.
+* **Segurança:** no uso normal não é preciso senha nem token no código do site. O controle é feito pelos **Domínios Permitidos** (para o código instalado) e pelo interruptor **"Permitir o link público e o modo dentro da página"** (para o link e o iframe). O Widget ID é público. Apenas o recurso de histórico para usuários identificados usa um token curto de identidade (`identityToken`), gerado no servidor do site para a pessoa logada e passado na abertura — nunca use em páginas públicas.
 
 > ⚠️ **Importante:** o WebChat **não está incluído** na documentação geral da API do sistema (OpenAPI) nem na coleção do **Postman**. Se você procurar endpoints REST do WebChat lá, **não vai encontrar** — a integração do WebChat é feita pela **API JavaScript** descrita nesta página. A API REST (OpenAPI/Postman) serve para os outros recursos do sistema, como clientes, mensagens e agendamentos.
 
@@ -516,6 +618,12 @@ O WebChat do Whazing oferece a **API JavaScript do widget** — que é exatament
 
 **O chat abre sozinho e incomoda os visitantes.** Desative **Abrir automaticamente** na aba **Comportamento**, ou aumente o **Tempo para abrir**.
 
+**Liguei "Iniciar a conversa automaticamente quando já tiver todos os dados", mas a tela de dados ainda aparece.** Confira se o site está enviando **todos** os campos marcados como obrigatórios (**Exigir Nome**, **Exigir Telefone** e/ou **Exigir E-mail**). Se faltar qualquer um, a tela aparece para o visitante completar. Confira também se a opção foi salva.
+
+**O histórico de conversas anteriores não aparece.** Confira: (1) o segredo foi gerado na aba **Comportamento** e está guardado no servidor do site; (2) o token é gerado com esse segredo para o usuário logado e passado em `WebChat.open({ identityToken })`; (3) o token ainda está dentro do prazo de 5 minutos; (4) o **Widget ID** usado no token é o deste widget. Token ausente, inválido ou vencido não mostra erro: o chat abre como anônimo, sem histórico. Se você gerou um novo segredo, atualize o site.
+
+**Posso passar `identityToken` em página de login ou cadastro?** Não. Use somente em locais autenticados, onde a pessoa já fez login. Em página pública o token não deve ser pedido nem enviado; lá o chat funciona normalmente, só que sem histórico. Veja **Histórico para usuários já identificados**.
+
 **Erros ao salvar.** Se aparecer **"Erro ao salvar widget"**, confira os campos preenchidos e tente novamente. Em caso de persistência, registre o problema com a equipe de suporte.
 
 ***
@@ -526,9 +634,10 @@ O WebChat do Whazing oferece a **API JavaScript do widget** — que é exatament
 2. No cartão do canal, clique em **Widget** (administradores) e preencha textos, formulário e **Domínios Permitidos**.
 3. Ajuste **cores** (Aparência) e **comportamento**.
 4. Confira no **Preview** e clique em **Criar Widget** / **Salvar**.
-5. Na aba **Instalação**, escolha o modo de entrega:
+5. Se quiser que usuários já logados no seu site veçam conversas anteriores, configure o bloco **Histórico para usuários já identificados** (aba **Comportamento**) e integre o token conforme a aba **Instalação** — somente em páginas autenticadas.
+6. Na aba **Instalação**, escolha o modo de entrega:
    * **Ícone flutuante** → copie o código e cole no site **antes de `</body>`**;
    * **Dentro da página** → ajuste largura/altura e cole o código do `iframe` onde o chat deve aparecer (mantenha `allow="microphone"`);
    * **Link público** → copie o endereço e divulgue.
-6. Se mudar o modo, as medidas ou o interruptor do link público, clique em **Salvar** em uma das abas de configuração para gravar.
-7. Acompanhe as conversas na aba **Sessões** e atenda no sistema, como em qualquer canal.
+7. Se mudar o modo, as medidas ou o interruptor do link público, clique em **Salvar** em uma das abas de configuração para gravar.
+8. Acompanhe as conversas na aba **Sessões** e atenda no sistema, como em qualquer canal.
