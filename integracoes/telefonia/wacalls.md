@@ -2,9 +2,9 @@
 
 > **Em palavras simples:** o WaCalls é um programa que roda **na sua VPS** e faz as ligações do WhatsApp **não oficial** (conectado por QR Code) dentro do Whazing.
 >
-> **Serve para:** ligar e receber no WhatsApp não oficial, com gravação e transcrição.
+> **Serve para:** ligar e receber no WhatsApp não oficial, com chamadas de voz e, quando ativado, de vídeo, além de gravação e transcrição.
 >
-> **Precisa de:** Docker, domínio e portas liberadas na VPS — e **manutenção sua** (instalar e atualizar).
+> **Precisa de:** Docker, domínio e portas liberadas na VPS — e **manutenção sua** (instalar e atualizar). Para chamadas de vídeo, o servidor precisa estar atualizado, a opção de vídeo precisa estar ligada no Painel SaaS e o navegador precisa ser compatível (veja abaixo).
 >
 > **Custa:** nada de mensalidade; o custo é a sua VPS.
 >
@@ -18,14 +18,15 @@
 
 ### O que é o WaCalls?
 
-O WaCalls é um serviço responsável pelas chamadas de voz do WhatsApp integrado ao Whazing.
+O WaCalls é um serviço responsável pelas chamadas de voz e de vídeo do WhatsApp integrado ao Whazing. As chamadas de vídeo dependem de o servidor estar atualizado, de a opção de vídeo estar ligada no Painel SaaS e de o navegador oferecer suporte.
 
 Com ele você poderá:
 
-* Receber chamadas de voz do WhatsApp.
+* Receber chamadas de voz e, quando disponível, de vídeo do WhatsApp.
 * Realizar chamadas diretamente pela tela de atendimento.
 * Direcionar o atendimento automaticamente para quem atendeu a ligação.
-* Gravar e transcrever ligações.
+* Gravar e transcrever ligações (em chamadas de vídeo, o vídeo também pode ser gravado).
+* Compartilhar a tela durante uma chamada de vídeo, quando o navegador permitir.
 * Utilizar múltiplas conexões (SID) para aumentar a disponibilidade das chamadas.
 
 > 💡 **Esta página trata da instalação do servidor** (parte técnica, na VPS). Para o **uso no dia a dia** — conectar o canal, organização automática do atendimento, gravação, transcrição e o relatório de ligações — veja a página [Chamadas de Voz (WaCalls)](../../funcionalidades/wacalls-uso.md).
@@ -287,19 +288,21 @@ Na maioria dos casos o problema está relacionado à porta 5000 bloqueada.
 
 No Painel SaaS acesse:
 
-**Painel SaaS → Integrações — WaCalls**
+**Painel SaaS → Integrações → WaCalls**
 
 Preencha:
 
-**URL**
+**URL do Servidor WaCalls**
 
 ```
-https://call.seudominio.com.br
+https://call.seusite.com.br
 ```
 
-**Token**
+**X-API-Key WaCalls**
 
 Utilize exatamente a mesma API Key configurada na instalação.
+
+Ative a chave **Integração ativa**. Quando ela fica em **Integração desativada**, nenhum cliente tenta conectar ao WaCalls, mesmo com URL e chave preenchidas.
 
 Depois clique em:
 
@@ -313,7 +316,30 @@ Você poderá:
 
 Também é possível criar contas diretamente pelo painel do próprio WaCalls.
 
+Na mesma tela ficam:
+
+* **Retenção padrão de gravações de chamadas (dias)** — vazio ou `0` significa sem limite (as gravações nunca expiram automaticamente). Cada empresa pode ter esse valor sobrescrito individualmente.
+* **Telemetria** — mostra em tempo real como o servidor WaCalls está funcionando (memória, processador, ligações).
+
 <figure><img src="../../.gitbook/assets/walcall.png" alt=""><figcaption></figcaption></figure>
+
+### Chamadas de vídeo no Painel SaaS
+
+Na mesma tela existe a chave **Chamadas de vídeo ativadas / Chamadas de vídeo desativadas**.
+
+* Ela **nasce ativada**.
+* Quando está ligada, os discadores das empresas podem mostrar as opções de vídeo — desde que o servidor WaCalls também suporte e confirme o vídeo.
+* Ao desativar, **nenhuma empresa vê opções de vídeo**; as ligações continuam funcionando em áudio. A mudança também é enviada ao servidor WaCalls.
+
+A própria tela explica:
+
+> "Permite que as empresas liguem a câmera durante as chamadas do WaCalls. Ao desativar, nenhuma empresa vê opções de vídeo. A mudança também é enviada ao servidor WaCalls."
+
+Se o servidor WaCalls não confirmar a mudança, o sistema salva a configuração e mostra o aviso:
+
+> "A configuração foi salva, mas o servidor WaCalls não confirmou a mudança. Confira a URL e a chave de API."
+
+Para o vídeo aparecer nas empresas, é preciso que o servidor WaCalls esteja atualizado e tenha suporte a vídeo habilitado. Servidor de versão antiga não informa esse suporte, e o Whazing deixa de oferecer vídeo mesmo com a chave acima ligada.
 
 ***
 
@@ -344,6 +370,35 @@ Durante um atendimento também será exibido um botão de chamada para ligar dir
 
 > 💡 **Gravação e transcrição:** as ligações atendidas podem ser gravadas (com período de retenção definido pelo administrador) e transcritas em texto pelo Relatório das Ligações — detalhes em [Chamadas de Voz (WaCalls)](../../funcionalidades/wacalls-uso.md).
 
+### Chamadas de vídeo
+
+As opções de vídeo só aparecem quando **todas** estas condições valem:
+
+* A chave **Chamadas de vídeo ativadas** está ligada no Painel SaaS;
+* O servidor WaCalls está atualizado e confirma que suporta vídeo;
+* O navegador tem os recursos de vídeo do WaCalls (WebCodecs e Insertable Streams — na prática, **Chrome ou Edge no computador**);
+* A chamada usa o transporte WebRTC. Se o áudio cair no transporte alternativo por WebSocket, a ligação continua só em áudio e a tela mostra: _"O cliente ligou a câmera, mas esta ligação está só em áudio."_
+
+**Fazer uma chamada com vídeo:** no discador, clique no botão **Ligar com vídeo**. A dica da tela diz: _"A chamada começa com a sua câmera ligada. O cliente vê a sua imagem e pode ligar a câmera dele também."_ O computador precisa ter câmera e permissão para usá-la.
+
+**Receber uma chamada de vídeo:** o discador mostra **Chamada de vídeo** e oferece:
+
+* **Atender sem ligar a minha câmera** — atende em áudio;
+* **Atender com vídeo** — atende já ligando a sua câmera (só aparece quando o vídeo está disponível).
+
+**Durante a chamada:**
+
+* Use o botão de câmera (**Ligar a câmera** / **Desligar a câmera**) para ligar ou desligar a sua imagem.
+* Numa chamada que começou só em áudio, não é possível ligar a câmera por conta própria. Quem pode pedir o vídeo é o contato; nesse caso aparece **"O cliente quer ativar o vídeo."** com os botões **Aceitar** e **Recusar**. Ao pedir para o contato, a tela mostra **"Aguardando o cliente aceitar o vídeo..."**.
+* Se o contato estiver com a câmera desligada, aparece **"O contato está sem câmera"**.
+* Se a câmera estiver bloqueada ou indisponível, a ligação continua em áudio e a tela avisa.
+
+**Compartilhar a tela:** durante uma chamada de vídeo atendida, clique no botão **Compartilhar a tela**. O navegador pede para escolher uma tela ou janela; a tela escolhida entra no lugar da imagem da câmera e o contato vê a sua tela. Para voltar à câmera, clique em **Parar de compartilhar e voltar à câmera** (ou pare pelo próprio controle do navegador). Se a câmera ainda não estiver ligada, o compartilhamento liga o vídeo e envia o pedido ao contato.
+
+> ⚠️ **Requisitos e limites do vídeo no WaCalls:** funciona em **Chrome ou Edge no computador**; Firefox e Safari continuam apenas com chamadas de áudio. O navegador precisa permitir câmera e compartilhamento de tela. Compartilhar a tela depende do recurso `getDisplayMedia` do navegador (normalmente disponível no computador com HTTPS e indisponível em navegadores de celular). O vídeo não funciona no transporte alternativo por WebSocket.
+
+> 💡 **Gravação em chamadas de vídeo:** com a opção **Gravar novas chamadas** ligada, o sistema também grava o vídeo da ligação na aba do navegador, quando há imagem e o navegador permite gravar. A gravação é enviada ao final e fica no Relatório das Ligações junto com o áudio, quando houver. Fechar a aba durante a chamada perde a gravação em vídeo. Detalhes em [Chamadas de Voz (WaCalls)](../../funcionalidades/wacalls-uso.md).
+
 ***
 
 ## Atualizando o WaCalls
@@ -355,6 +410,8 @@ Baixe a imagem mais recente:
 ```bash
 docker pull whazing/wacalls:latest
 ```
+
+> 💡 **Vídeo:** para usar chamadas de vídeo, o servidor precisa estar atualizado com uma versão que ofereça suporte a vídeo. Um servidor de versão antiga continua atendendo chamadas de voz, mas o Whazing não mostra as opções de vídeo.
 
 Remova o container:
 

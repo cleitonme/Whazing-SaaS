@@ -9,7 +9,7 @@ Com essa funcionalidade, o cliente pode:
 * Comprar o WaCalls sozinho.
 * Ativar o serviço sem precisar entrar em contato com o suporte.
 * Vincular automaticamente o WaCalls ao seu WhatsApp.
-* Utilizar chamadas de voz.
+* Utilizar chamadas de voz e, quando liberado no servidor e no Painel SaaS, chamadas de vídeo.
 * Ter o serviço liberado automaticamente após a contratação, conforme a configuração do SaaS.
 
 Isso permite que o administrador do SaaS transforme o **WaCalls em uma fonte de receita adicional**.
@@ -132,6 +132,16 @@ A própria tela informa:
 Portanto, para disponibilizar o serviço:
 
 **Integração ativa → Ativado**
+
+### Chamadas de vídeo
+
+Na mesma tela **Painel SaaS → Integrações → WaCalls** existe a chave **Chamadas de vídeo ativadas / Chamadas de vídeo desativadas**.
+
+* Ela **nasce ativada**.
+* Quando ligada, as empresas veem as opções de vídeo no discador — desde que o servidor WaCalls esteja atualizado com suporte a vídeo e o navegador seja compatível (Chrome ou Edge no computador).
+* Quando desligada, **nenhuma empresa vê opções de vídeo**. As chamadas de voz continuam funcionando. A tela informa: _"Permite que as empresas liguem a câmera durante as chamadas do WaCalls. Ao desativar, nenhuma empresa vê opções de vídeo. A mudança também é enviada ao servidor WaCalls."_
+* A mudança é enviada ao servidor WaCalls. Se o servidor não confirmar, o sistema salva a opção e mostra: **"A configuração foi salva, mas o servidor WaCalls não confirmou a mudança. Confira a URL e a chave de API."**
+* Na mesma tela fica **Retenção padrão de gravações de chamadas (dias)** (vazio ou `0` = sem limite), usada quando a empresa não tem um valor próprio.
 
 ***
 
@@ -385,7 +395,7 @@ A ideia é que todo o processo seja realizado automaticamente pelo sistema.
 
 ## 📞 17. Utilização do WaCalls
 
-Depois da ativação, o cliente poderá utilizar os recursos de chamadas de voz disponibilizados pelo WaCalls.
+Depois da ativação, o cliente poderá utilizar os recursos de chamadas de voz e, quando disponível, de vídeo disponibilizados pelo WaCalls.
 
 O cliente encontra o recurso em:
 
@@ -396,7 +406,7 @@ Nessa tela o cliente:
 * Conecta o canal de WhatsApp às chamadas (QR Code);
 * Define **quem pode fazer chamadas** (permissão por usuário);
 * Liga a **organização automática do atendimento** — ao atender uma ligação, o atendimento do contato vai automaticamente para o atendente que atendeu e, quando necessário, para uma fila da qual ele participa;
-* Liga a **gravação de chamadas** (com período de retenção definido pelo administrador do sistema).
+* Liga a **gravação de chamadas** (com período de retenção definido pelo administrador do sistema). Em chamadas de vídeo, quando a gravação está ligada, o vídeo também é gravado.
 
 As ligações gravadas podem ser **transcritas em texto** pelo Relatório das Ligações.
 
@@ -713,6 +723,7 @@ Antes de divulgar o WaCalls para seus clientes, confira:
 * [ ] URL pública funcionando
 * [ ] X-API-Key configurada
 * [ ] Integração WaCalls ativada
+* [ ] Chamadas de vídeo do WaCalls configuradas (ativadas ou desativadas)
 * [ ] Plano possui WaCalls disponível
 * [ ] Quantidade do plano configurada
 * [ ] Adicional WaCalls criado

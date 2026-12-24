@@ -17,7 +17,7 @@ A seção **Ligações** reúne os registros de chamadas do sistema: as ligaçõ
 
 ## 📱 Logs de Chamadas WhatsApp
 
-**Para que serve:** mostrar as ligações de voz feitas pelo WhatsApp, com data, duração, status e gravação.
+**Para que serve:** mostrar as ligações de voz e vídeo feitas pelo WhatsApp, com data, duração, status e gravação.
 
 **Filtros:**
 
@@ -32,22 +32,22 @@ A seção **Ligações** reúne os registros de chamadas do sistema: as ligaçõ
 
 **Cartões de resumo:** **Total de Chamadas**, **Recebidas** e **Realizadas**.
 
-**Situações possíveis:** Chamando, Atendida, Terminada, Gravação e Transferida.
+**Situações possíveis:** Chamando, Atendida, Terminada, Gravação e Transferida. Na coluna **Gravação**, aparecem separadamente a modalidade (**Áudio** ou **Vídeo**) e o estado da gravação: **Gravação concluída**, **Gravação não concluída**, **Falha ao salvar**, **Gravação desativada** ou **Sem gravação**.
 
 **Na tabela:**
 
-* **Gravação** — quando existe áudio, você pode ouvir a ligação;
-* **Transcrever áudio** — converte a gravação em texto (depende de um serviço de transcrição configurado);
+* **Gravação** — mostra a modalidade e o estado. Quando existe arquivo de áudio, aparece o **player de áudio**; quando existe arquivo de vídeo, aparece o **player de vídeo** logo abaixo. Os dois podem existir na mesma ligação;
+* **Transcrever áudio** — converte a gravação em texto (depende de existir gravação de áudio e de um serviço de transcrição configurado);
 * **Ver transcrição** — abre o texto já transcrito, com opção de copiar.
 
 **Excluir gravações:**
 
-* **Excluir gravação** — apaga o áudio de uma chamada, com confirmação;
-* **Excluir gravações em massa** — apaga os áudios de um período. A tela informa quantas gravações foram encontradas antes de confirmar.
+* **Excluir gravação** — apaga o áudio e o vídeo de uma chamada (quando existirem), com confirmação;
+* **Excluir gravações em massa** — apaga as gravações de um período. A tela informa quantas gravações foram encontradas antes de confirmar. O aviso da tela cita os arquivos de áudio, mas o sistema também apaga as gravações em vídeo do período.
 
-> ⚠️ A exclusão de gravação **não pode ser desfeita**. O registro da chamada continua; o que some é o arquivo de áudio.
+> ⚠️ A exclusão de gravação **não pode ser desfeita**. O registro da chamada continua; o que some são os arquivos de áudio e vídeo (e, sem o áudio, a transcrição não fica disponível na linha).
 
-> 💡 Se a transcrição não estiver disponível, a tela avisa que nenhum serviço de transcrição está configurado e indica onde ajustar.
+> 💡 Se a transcrição não estiver disponível, a tela avisa que nenhum serviço de transcrição está configurado e indica onde ajustar. Uma ligação gravada apenas em vídeo, sem gravação de áudio separada, não mostra o botão de transcrição.
 
 ***
 
@@ -69,10 +69,10 @@ A seção **Ligações** reúne os registros de chamadas do sistema: as ligaçõ
 Confira o período, o canal e a direção. Se as chamadas do WhatsApp não estiverem habilitadas no canal, não há o que listar.
 
 **\"A gravação não toca.\"**
-O arquivo pode ter sido excluído ou a gravação pode não ter sido gerada naquela chamada. A coluna **Gravação** mostra quando existe áudio.
+O arquivo pode ter sido excluído ou a gravação pode não ter sido gerada naquela chamada. A coluna **Gravação** mostra a modalidade, o estado e os players de áudio e/ou vídeo quando os arquivos existem.
 
 **\"Não consigo transcrever.\"**
-A transcrição precisa de um serviço configurado. A própria tela informa quando ele não está disponível.
+A transcrição precisa de gravação de áudio e de um serviço configurado. A própria tela informa quando ele não está disponível. Ligação gravada apenas em vídeo não tem botão de transcrição.
 
 **\"Apaguei uma gravação por engano.\"**
 Não há como recuperar: o arquivo é removido definitivamente. O registro da chamada permanece no relatório.

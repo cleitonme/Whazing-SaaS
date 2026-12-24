@@ -41,9 +41,10 @@ description: >-
 
 ## 📞 WaCalls
 
-**Serve para:** ligar e receber no WhatsApp **não oficial** (conectado por QR Code), com gravação e transcrição.
+**Serve para:** ligar e receber no WhatsApp **não oficial** (conectado por QR Code), com chamadas de voz e, quando ativado, de vídeo, além de gravação e transcrição.
 
 * ✅ É **gratuito** (não tem mensalidade);
+* ✅ **Chamadas de vídeo**, quando o servidor WaCalls estiver atualizado e o dono do SaaS deixar a opção ligada. Também é possível gravar o vídeo e compartilhar a tela;
 * ⚠️ Roda **na sua VPS**: você instala, atualiza e cuida da manutenção;
 * ⚠️ Recomendamos uma **VPS só para o WaCalls** quando houver muitas ligações — assim ele não atrapalha o desempenho do Whazing;
 * ⚠️ Recurso **novo e experimental**: a Meta pode mudar o funcionamento das chamadas a qualquer momento.
@@ -58,8 +59,9 @@ description: >-
 
 * ✅ Funciona **direto pela API Plus**, usando a mesma conexão do canal;
 * ✅ **Chamadas de vídeo** quando o provedor do canal oferece suporte;
+* ✅ **Gravação de chamadas de vídeo** (com imagem e som) e **transmissão de tela** durante a chamada, quando o canal permite;
 * ✅ Não exige instalar nada na sua VPS;
-* ✅ Usa o **mesmo relatório de ligações** do WaCalls (com gravação, quando ativada);
+* ✅ Usa o **mesmo relatório de ligações** do WaCalls (com gravação de áudio e vídeo, quando ativada);
 * ⚠️ **Não oferece transferência de chamadas**;
 * ⚠️ Precisa que o dono do SaaS libere o módulo, que o canal esteja com a opção de chamadas ligada e que o usuário tenha permissão;
 * ⚠️ Recurso mais novo: o comportamento depende do provedor do canal e do suporte do sistema.

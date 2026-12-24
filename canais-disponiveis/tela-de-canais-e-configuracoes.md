@@ -11,7 +11,7 @@ description: >-
 Esta página explica duas coisas do dia a dia de quem gerencia os canais:
 
 * os **filtros da tela de Canais**, que ajudam a encontrar um canal quando a empresa tem vários;
-* a aba **Configurações Avançadas** do canal, com foco na opção **"Pausar automações quando a equipe responder pelo celular"** e no card **Chamadas** (onde fica a opção de pedir autorização para ligar pela API oficial).
+* a aba **Configurações Avançadas** do canal, com foco na opção **"Pausar automações quando a equipe responder pelo celular"** e no card **Chamadas de Voz** (onde fica a opção de pedir autorização para ligar pela API oficial).
 
 > 💡 **Antes de começar:** "canal" aqui é cada conexão cadastrada (um número de WhatsApp, uma conta de Instagram, um WebChat, um e-mail…). Filtrar ou configurar um canal **não afeta os outros**.
 
@@ -107,12 +107,14 @@ Se nenhum canal corresponder, a tela mostra **"Nenhum canal corresponde aos filt
 
 ## 📲 Chamadas de voz e vídeo pelo WhatsApp Plus (API Plus)
 
-No card **Chamadas** aparece a opção **"Permitir chamadas de voz e vídeo neste canal"** para canais **WhatsApp Plus**.
+No card **Chamadas de Voz** aparece a opção **"Permitir chamadas de voz e vídeo neste canal"** para canais **WhatsApp Plus**.
 
 * Ela **nasce ativada**.
 * Ao desligar, o discador e as configurações de chamada somem do atendimento deste canal, e o servidor também passa a recusar qualquer tentativa de ligação por ele.
-* A opção só aparece quando o dono do SaaS ligou o módulo **"Chamadas pelo canal Whatsapp Plus"** no Painel SaaS (em **WhatsApp Plus**).
+* A opção só aparece quando o dono do SaaS ligou o módulo **"Chamadas pelo canal Whatsapp Plus"** no Painel SaaS (em **Integrações → WhatsApp Plus**).
 * Além dessa chave, o usuário precisa ter **permissão de chamadas** no canal (em **Usuários → Chamadas de Voz (Whatsapp Plus)**).
+
+Com a chave ligada, o mesmo card mostra as opções **Gravar chamadas de áudio** e **Gravar chamadas de vídeo** (as duas nascem ativadas) e o aviso de que o sistema não avisa o contato de que a ligação está sendo gravada. Os detalhes de gravação, vídeo e compartilhamento de tela estão em [Chamadas de Voz e Vídeo pelo WhatsApp Plus (API Plus)](../integracoes/telefonia/chamadas-whatsapp-plus.md).
 
 > 💡 As chamadas pela API Plus são **independentes do WaCalls** e **não oferecem transferência de chamadas**. Veja o passo a passo em [Chamadas de Voz e Vídeo pelo WhatsApp Plus (API Plus)](../integracoes/telefonia/chamadas-whatsapp-plus.md).
 
@@ -120,7 +122,7 @@ No card **Chamadas** aparece a opção **"Permitir chamadas de voz e vídeo nest
 
 ## ☎️ Chamadas — permitir pedir autorização para ligar (API oficial)
 
-Na aba **Configurações Avançadas** do canal existe o card **Chamadas**. Além dos campos de chamada (como o token do Wavoip e a opção de não criar ticket para chamadas), ele traz a opção de **chamadas de voz e vídeo pelo WhatsApp Plus** (veja abaixo) e uma opção específica da **API oficial do WhatsApp (WABA)**:
+Na aba **Configurações Avançadas** do canal existe o card **Chamadas de Voz**. Além dos campos de chamada (como o token do Wavoip e a opção de não criar ticket para chamadas), ele traz a opção de **chamadas de voz e vídeo pelo WhatsApp Plus** (veja acima) e uma opção específica da **API oficial do WhatsApp (WABA)**:
 
 > **"Permitir pedir autorização para ligar"**
 
@@ -148,7 +150,7 @@ A API oficial exige a autorização do cliente antes de uma ligação. Com esta 
 1. Acesse **Cadastros → Canais**.
 2. No canal **WhatsApp Oficial (WABA)** desejado, clique em **editar** (ou **Configurações**) para abrir a janela do canal.
 3. Clique na aba **Configurações Avançadas**.
-4. Localize o card **Chamadas**.
+4. Localize o card **Chamadas de Voz**.
 5. Ligue a chave **Permitir pedir autorização para ligar**.
 6. Clique em **Salvar**.
 7. Abra um atendimento **Aberto** desse canal e confira se o item **Solicitar permissão para chamada** aparece no menu **➕** do campo de mensagem.
