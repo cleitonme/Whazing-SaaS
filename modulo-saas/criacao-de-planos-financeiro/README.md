@@ -321,6 +321,8 @@ O sistema **irá gerar novamente as cobranças automaticamente**.
 
 Basta aguardar.
 
+> ℹ️ **Cancelamento pelo cliente:** o administrador da empresa pode pedir o cancelamento do próprio acesso pela área **Financeiro**. Você decide em **Painel SaaS → Empresas → Cancelamento** se as cobranças em aberto são mantidas ou canceladas — faturas pagas nunca são alteradas e nada é apagado. Veja [❌ Cancelamento pelo Cliente](../cancelamento-pelo-cliente.md).
+
 ***
 
 ## 5. Períodos de cobrança
