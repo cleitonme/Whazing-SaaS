@@ -174,7 +174,7 @@ participarão da emissão automática.
 Quando uma fatura for confirmada como paga:
 
 * O Whazing solicitará automaticamente a emissão da NFS-e.
-* O PDF da nota ficará disponível na fatura.
+* O PDF da nota ficará disponível na fatura (o cliente baixa o PDF e o XML pela coluna **NFS-e** da área **Financeiro** — veja [💳 Área Financeiro do Cliente](area-financeiro-do-cliente.md)).
 * O XML da nota também ficará disponível para download.
 
 A emissão automática ocorre apenas para empresas elegíveis e corretamente configuradas.

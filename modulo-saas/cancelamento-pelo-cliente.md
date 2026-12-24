@@ -207,4 +207,5 @@ Sim. Ao reativar, a solicitação anterior passa a constar como revertida, e o c
 
 * [Módulo SaaS](README.md)
 * [Criação de Planos - Financeiro](criacao-de-planos-financeiro/README.md)
+* [💳 Área Financeiro do Cliente (Faturas e Mensalidades)](area-financeiro-do-cliente.md) — a página onde fica o cartão **Cancelar o serviço**
 * [⚙️ Configurar Menu da Empresa](configurar-menu-da-empresa.md) — item **Financeiro** do menu do cliente

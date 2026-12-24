@@ -175,6 +175,8 @@ O cliente também pode contratar **antes** de adicionar o canal — ou contratar
 
 ## 🧾 Contratando pela área Financeiro do cliente
 
+> ℹ️ A visão geral de todas as seções da página está em [💳 Área Financeiro do Cliente (Faturas e Mensalidades)](../area-financeiro-do-cliente.md).
+
 Além da contratação durante a adição do canal, existe uma área própria onde o cliente contrata canais:
 
 1. O cliente acessa o menu **Financeiro**.

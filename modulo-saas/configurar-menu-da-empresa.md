@@ -54,7 +54,7 @@ Todas vêm **ligadas** por padrão. Desligar só esconde o item do menu **daquel
 | **Despedida** | Mensagem automática enviada ao encerrar o atendimento | [Despedida](../docs/modulos/despedida.md) |
 | **Agendamentos** | Área de mensagens agendadas | [Automação](../funcionalidades/automacao/README.md) |
 | **Ajuda** | Menu de ajuda com tutoriais e contato do suporte | [Como criar a opção de Ajuda](criarajuda.md) |
-| **Financeiro** | Faturas, adicionais, dados de cobrança da empresa e, para o administrador, a opção de solicitar o cancelamento (quando liberada pelo dono do SaaS) | [Cancelamento pelo Cliente](cancelamento-pelo-cliente.md) |
+| **Financeiro** | Faturas, adicionais, dados de cobrança da empresa e, para o administrador, a opção de solicitar o cancelamento (quando liberada pelo dono do SaaS) | [Área Financeiro do Cliente](area-financeiro-do-cliente.md), [Cancelamento pelo Cliente](cancelamento-pelo-cliente.md) |
 | **Encerramento** | Motivos de encerramento do atendimento | [Motivos de Encerramento](../docs/modulos/motivos-de-encerramento-de-tickets.md) |
 | **Campanha** | Disparo de mensagens em massa | [Campanhas](../funcionalidades/automacao/campanha/README.md) |
 | **Follow-up** | Acompanhamento automático do cliente após o contato | [Follow-up](../docs/modulos/follow-up.md) |

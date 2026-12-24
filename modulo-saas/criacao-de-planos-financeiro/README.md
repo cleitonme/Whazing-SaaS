@@ -321,6 +321,8 @@ O sistema **irá gerar novamente as cobranças automaticamente**.
 
 Basta aguardar.
 
+> ℹ️ **Lado do cliente:** o que o cliente vê e pode fazer na área **Financeiro** — cards de resumo, filtro de status, pagamento da fatura (QR Code PIX, link de pagamento ou chave PIX manual), adicionais contratados, canais adicionais, espaço em uso, NFS-e e migração de plano — está em [💳 Área Financeiro do Cliente (Faturas e Mensalidades)](../area-financeiro-do-cliente.md).
+
 > ℹ️ **Cancelamento pelo cliente:** o administrador da empresa pode pedir o cancelamento do próprio acesso pela área **Financeiro**. Você decide em **Painel SaaS → Empresas → Cancelamento** se as cobranças em aberto são mantidas ou canceladas — faturas pagas nunca são alteradas e nada é apagado. Veja [❌ Cancelamento pelo Cliente](../cancelamento-pelo-cliente.md).
 
 ***
