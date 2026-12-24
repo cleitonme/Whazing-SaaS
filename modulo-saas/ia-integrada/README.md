@@ -12,6 +12,8 @@ Entre os recursos que podem utilizar a IA compartilhada estão:
 * 🤖 **Smart Reception**
 * 🧠 **Embeddings**
 * 📱 **Resposta automática em redes sociais**
+* 🚀 **Assistente de configuração no onboarding** — sugere setores, etiquetas, etapas do funil e mensagens a partir de perguntas sobre a empresa (veja [Onboarding Inicial](../onboarding-inicial.md));
+* 🧭 **Assistente "Onde fica essa configuração?"** — ajuda o cliente a encontrar a tela certa; pode funcionar só com busca por palavras ou com reforço de IA (veja [🔎 Assistente "Onde fica essa configuração?"](assistente-onde-fica-essa-configuracao.md)).
 
 > 💡 O cliente pode utilizar a IA disponibilizada pelo SaaS sem precisar informar sua própria chave de API, quando o recurso estiver incluído no plano ou contratado como adicional.
 
@@ -52,6 +54,20 @@ O fluxo geral é:
 ⬇️
 
 **SaaS acompanha o consumo**
+
+***
+
+## 🆕 IA da plataforma (recursos da conta de IA do SaaS)
+
+Além dos **Serviços de IA**, o Painel SaaS tem o cartão **IA da plataforma**, em **Painel SaaS → Inteligência Artificial → IA da plataforma**. Ele reúne:
+
+* **Recursos de inteligência artificial da plataforma** — liga ou desliga cada recurso e escolhe o modo de alguns deles: **Habilitar Gerador com IA**, **Habilitar validação de templates com IA**, **Assistente de configuração no onboarding** (Desligado / Os dois modos / Somente o assistente) e **Assistente "onde fica essa configuração"** (Desligado / Ligado (só busca) / Ligado (com reforço de IA));
+* **Conexão com a inteligência artificial** — provedor, chave de API, endereço base (para provedor personalizado), modelo e **Testar configuração**. É a conta de IA que todos os recursos acima usam; nenhum cliente informa chave, e cada uso é pago pelo dono do SaaS.
+
+As alterações são salvas pelo botão **Salvar configuração** no fim da tela. Enquanto houver mudanças pendentes, a tela avisa **Você tem alterações não salvas** e permite **Descartar alterações**.
+
+* [🔎 Assistente "Onde fica essa configuração?"](assistente-onde-fica-essa-configuracao.md) — como o cliente usa, como a busca funciona e como escolher o modo com IA;
+* [Onboarding Inicial](../onboarding-inicial.md) — como funciona o onboarding com IA e como liberar o assistente de configuração.
 
 ***
 

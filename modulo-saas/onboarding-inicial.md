@@ -29,11 +29,13 @@ Nesse caso o assistente abre **direto na última etapa (Canal)**, sem pedir segm
 
 ### Se o assistente estiver desativado no Painel SaaS
 
-O administrador da plataforma pode desligar o assistente para toda a instalação (veja [Configuração global do Onboarding](#configuracao-global-do-onboarding)). Com ele desligado, a janela não aparece para nenhuma empresa.
+O administrador da plataforma pode desligar a janela de onboarding para toda a instalação (chave **Onboarding de novos tenants** — veja [Configuração global do Onboarding](#configuracao-global-do-onboarding)). Com ela desligada, a janela não aparece para nenhuma empresa.
+
+Além disso, a opção de configurar com o **assistente de IA** tem configuração própria, na tela **IA da plataforma**. Veja a seção **Onboarding com IA (assistente de configuração)** abaixo.
 
 ### Se não existir nenhum modelo cadastrado
 
-Sem modelos de segmento ativos no Painel SaaS, o assistente não tem o que oferecer e simplesmente não abre.
+Sem modelos de segmento ativos no Painel SaaS, o assistente não tem o que oferecer e simplesmente não abre. Essa condição continua valendo mesmo com o assistente de IA ligado: a janela carrega a lista de modelos ao abrir e fecha quando a lista está vazia.
 
 {% hint style="warning" %}
 Fechar a janela sem concluir não marca a configuração como feita. Enquanto a empresa continuar sem canal ativo ou sem fila, o assistente volta a aparecer no próximo acesso ao Dashboard.
@@ -41,7 +43,128 @@ Fechar a janela sem concluir não marca a configuração como feita. Enquanto a 
 
 ***
 
-## O que o assistente cria
+## 🤖 Onboarding com IA (assistente de configuração)
+
+> 🆕 **Novidade:** na primeira configuração, a empresa pode escolher responder algumas perguntas sobre o negócio e receber uma **sugestão pronta** de setores, etiquetas, etapas do funil e mensagens — tudo para revisar antes de criar.
+
+Essa opção aparece **apenas no wizard completo**, ou seja, quando a empresa ainda não tem filas ou não tem canal ativo e o onboarding não abre direto na etapa de canal. Quando a empresa já tem filas e só falta o canal, o fluxo continua indo direto para **Conecte seu primeiro canal**, sem a escolha de modo e sem a IA.
+
+A IA **não cria nada sozinha**. Ela só monta uma sugestão. A criação acontece somente depois que a pessoa revisa, desmarca o que não quer e confirma.
+
+### Como o administrador do SaaS libera
+
+A opção fica em:
+
+**Painel SaaS → Inteligência Artificial → IA da plataforma → Recursos de inteligência artificial da plataforma → Assistente de configuração no onboarding**
+
+Ela tem três valores:
+
+| Opção | O que a empresa vê | Texto de ajuda da tela |
+| --- | --- | --- |
+| **Desligado** | Só a configuração manual (padrão) | *"A empresa configura tudo passo a passo, como sempre."* |
+| **Os dois modos** | Na primeira tela, escolhe entre configurar sozinha ou com o assistente | *"A empresa escolhe entre configurar sozinha ou com o assistente. Começa marcada a opção de configurar sozinha."* |
+| **Somente o assistente** | Entra direto no assistente, sem tela de escolha | *"O onboarding abre direto no assistente, sem tela de escolha. Se a inteligência artificial não responder, a empresa cai no modo passo a passo para não ficar sem saída."* |
+
+Detalhes da configuração:
+
+* O assistente do onboarding usa a **mesma conta de IA** do cartão **Conexão com a inteligência artificial**, na mesma tela, junto com o provedor, a chave e o modelo. Cada uso é pago pelo dono do SaaS.
+* A escolha só vale depois de clicar em **Salvar configuração**, no fim da tela **IA da plataforma**.
+* A descrição do campo diz: *"Permite que a empresa escolha, na primeira configuração, responder algumas perguntas e receber uma sugestão de setores, etiquetas e mensagens. Usa o mesmo provedor configurado acima. A sugestão sempre passa pela confirmação da empresa antes de criar qualquer coisa."*
+* Na janela **Configuração de Onboarding** do Painel SaaS, o estado do assistente aparece apenas como informação (somente leitura), com o botão **Abrir configurações de IA**, que leva direto à tela onde o interruptor fica. Veja [Configuração global do Onboarding](#configuracao-global-do-onboarding).
+
+### Escolha do modo (com "Os dois modos")
+
+A janela **Configuração inicial** abre na etapa **Como você quer configurar**, com o texto *"Escolha como prefere deixar sua conta pronta para atender."* e dois cartões:
+
+* **Configurar eu mesmo** — *"Você escolhe um modelo pronto do seu ramo e marca item por item. É o jeito de sempre."* Este cartão já vem selecionado.
+* **Deixar o assistente ajudar** — *"Responda algumas perguntas sobre a empresa e receba uma sugestão pronta para revisar."*
+
+Clique no cartão desejado e depois em **Começar**. Abaixo dos cartões, o texto lembra: *"Você pode trocar de jeito a qualquer momento. Nada é alterado sem a sua confirmação."*
+
+No assistente, o link **Trocar de jeito** (seta para voltar) retorna a essa escolha. Ele não aparece na opção **Somente o assistente**.
+
+Se o assistente de IA não estiver disponível para a empresa, o cartão dele fica desativado e aparece o aviso **O assistente não está disponível agora** — *"O responsável pelo sistema ainda não liberou esse recurso. Siga com a configuração manual: ela faz tudo o que você precisa."*
+
+### Perguntas feitas à empresa
+
+O assistente mostra **Pergunta 1 de 4** e faz as perguntas uma por vez:
+
+| # | Pergunta | Tipo de resposta | Obrigatória? |
+| --- | --- | --- | --- |
+| 1 | **Qual é o ramo da sua empresa?** | Texto curto (até 120 caracteres). Campo **Ramo de atividade**. Exemplo: *clínica odontológica, loja de roupas, escritório de advocacia* | Sim |
+| 2 | **Quantas pessoas vão atender?** | Escolha única: **Só eu**, **De 2 a 5 pessoas** ou **Mais de 5 pessoas** | Sim |
+| 3 | **Quer contar mais alguma coisa? (opcional)** | Texto livre (até 600 caracteres). Campo **Como seu atendimento funciona** | Não |
+| 4 | **O que você quer configurar agora?** | Marcação múltipla das 6 categorias abaixo. Marque só o que faz sentido; dá para voltar depois e configurar o resto | Sim (pelo menos uma) |
+
+Opções da pergunta 4:
+
+* **Setores de atendimento** — para quem a conversa vai: vendas, suporte, financeiro;
+* **Etiquetas** — marcas para organizar e encontrar conversas depois;
+* **Etapas do funil** — as colunas do quadro que mostram em que pé está cada cliente;
+* **Mensagens prontas** — textos que o atendente envia com um clique;
+* **Mensagens de despedida** — o que é enviado quando o atendimento termina;
+* **Motivos de encerramento** — por que a conversa foi finalizada, para ver nos relatórios.
+
+Use **Continuar** para avançar entre as perguntas e **Ver sugestão** na última. Enquanto o sistema prepara a resposta, aparece *"Preparando a sugestão. Isso leva alguns segundos."*.
+
+### Revisão da sugestão
+
+Antes de revisar, a tela mostra o aviso **Nada foi alterado ainda**: *"Esta é apenas uma sugestão. Desmarque o que não quiser e só depois confirme."*
+
+A revisão mostra uma lista recolhível para cada categoria com itens (com contador **selecionados/total**). Todos os itens sugeridos começam **marcados**. Você pode:
+
+* desmarcar itens que não quiser;
+* usar **Marcar todos** e **Desmarcar todos** em cada categoria;
+* abrir **Ver e corrigir suas respostas** e clicar em uma pergunta para voltar direto a ela;
+* clicar em **Gerar outra sugestão** para pedir uma nova proposta com as mesmas respostas;
+* clicar em **Voltar às perguntas**.
+
+Quando terminar, clique em **Criar os N itens marcados** (o botão fica desativado se nenhum item estiver marcado). O sistema pergunta:
+
+> **Confirmar criação** — *"Vamos criar N itens na sua conta agora. Itens com o mesmo nome que já existem não são duplicados. Deseja continuar?"*
+
+Escolha **Sim, criar agora** para criar ou **Revisar antes** para voltar.
+
+### O que a IA pode sugerir
+
+A sugestão é separada nas mesmas **6 categorias**:
+
+* Setores de atendimento (filas);
+* Etiquetas;
+* Etapas do funil (colunas do Kanban);
+* Mensagens prontas (mensagens rápidas);
+* Mensagens de despedida;
+* Motivos de encerramento.
+
+A IA **não** cria o canal nem outras configurações fora dessas categorias.
+
+### Resultado e conclusão
+
+Depois de confirmar, a tela **Criando o que você confirmou** cria apenas os itens marcados e mostra o que o servidor confirmou ter criado:
+
+* **Pronto!** — *"Veja abaixo o que foi criado de verdade na sua conta."*, com a contagem por categoria;
+* se você confirmou mais itens do que os criados: *"Você confirmou X itens e Y foram criados. Os demais já existiam e não foram duplicados."*;
+* **Nada foi criado** — *"Os itens escolhidos já existiam na sua conta, então nada precisou ser criado."*;
+* se um erro acontecer no meio: **Criado só em parte** — *"Parte dos itens foi criada antes do erro. Veja abaixo o que já existe na sua conta e tente o restante de novo."*.
+
+Ao clicar em **Concluir**, o onboarding segue para a etapa **Conecte seu primeiro canal**, com o resumo do que foi criado. Conectar o canal continua sendo uma ação manual: use **Ir para Canais**.
+
+### Mensagens de erro do assistente
+
+| Mensagem | Quando aparece |
+| --- | --- |
+| **O assistente com inteligência artificial está desligado. Use a configuração manual ou fale com o responsável pelo sistema.** | O recurso foi desligado no Painel SaaS |
+| **A inteligência artificial ainda não foi configurada pelo responsável pelo sistema. Use a configuração manual por enquanto.** | Falta configurar o provedor/chave de IA no Painel SaaS |
+| **A sugestão veio em um formato que não conseguimos ler. Tente de novo ou use a configuração manual.** | A IA respondeu em formato inválido |
+| **Não foi possível falar com o assistente agora. Tente de novo em alguns instantes ou use a configuração manual.** | Falha momentânea |
+
+Na opção **Somente o assistente**, se o recurso estiver desligado ou a IA não estiver configurada, o onboarding cai no modo passo a passo e mostra o aviso **"O assistente não está disponível agora. Você pode configurar passo a passo, como de costume."**. Nos demais erros, a mensagem aparece na própria tela do assistente, com opção de tentar de novo.
+
+***
+
+## O que o assistente cria (modo manual)
+
+A tabela abaixo descreve o fluxo **Configurar eu mesmo**, com modelo pronto do segmento.
 
 | Etapa | O que é criado | Pode pular? |
 | :--- | :--- | :--- |
@@ -58,7 +181,7 @@ Todas as etapas de modelo já vêm com todos os itens **marcados**. Desmarque o 
 
 ***
 
-## Visão geral das etapas
+## Visão geral das etapas (modo manual)
 
 <figure><img src="../.gitbook/assets/onboarding.png" alt=""><figcaption></figcaption></figure>
 
@@ -266,7 +389,16 @@ O botão **Configuração de Onboarding** abre uma janela com a chave **Onboardi
 
 A mudança é salva no momento em que você liga ou desliga a chave, e uma mensagem confirma a atualização. Se o salvamento falhar, a chave volta ao estado anterior e aparece um aviso de erro.
 
-Essa é a única chave da janela; não há outras opções de configuração nela.
+Além dessa chave, a janela mostra o cartão **Assistente de configuração com IA**, **somente para leitura**:
+
+* o cartão informa o estado atual do assistente e o que as empresas veem:
+  * **Desligado** — *"As empresas veem apenas a configuração manual."*;
+  * **Os dois modos** — *"As empresas podem escolher responder perguntas e receber uma sugestão pronta."*;
+  * **Somente o assistente** — *"O onboarding abre direto no assistente. As empresas não veem a configuração passo a passo."*;
+* o interruptor do assistente **não fica aqui**. O texto lembra: *"O interruptor fica em Configurações, na aba de IA, junto do provedor."*;
+* o botão **Abrir configurações de IA** fecha a janela e leva direto para **Painel SaaS → Inteligência Artificial → IA da plataforma**, onde ficam o provedor, a chave e o campo **Assistente de configuração no onboarding**.
+
+> ℹ️ O botão **Abrir configurações de IA** tem a dica: *"Leva direto para a tela onde ficam o provedor, a chave e este interruptor."*
 
 ### Criando ou editando um modelo
 
@@ -323,8 +455,10 @@ Não confirmamos no frontend como o sistema trata **nomes repetidos** ao importa
 Os itens abaixo não puderam ser confirmados apenas pela leitura do frontend e precisam de validação com a equipe técnica:
 
 1. **Criação de filas e etiquetas quando etapas do meio são puladas automaticamente.** No código, filas e etiquetas são enviadas ao servidor na saída da etapa de Motivos de Encerramento. Se o modelo não tiver Kanban, mensagens rápidas, despedidas nem motivos, o assistente salta da etapa de Etiquetas direto para Canal — é preciso confirmar se as filas e etiquetas marcadas são criadas nesse caminho.
-2. **Bloqueio de nomes duplicados.** A documentação anterior afirmava que filas e etiquetas com o mesmo nome não são criadas de novo; essa regra não aparece no frontend e deve ser confirmada no backend.
+2. **Bloqueio de nomes duplicados.** A mensagem de confirmação do assistente com IA informa que itens com o mesmo nome que já existem não são duplicados. Não foi reverificado no frontend se a mesma regra vale para todas as importações manuais.
 3. **Modelos inativos.** A lista do Painel SaaS mostra modelos ativos e inativos, mas não é possível ver no frontend se os inativos são escondidos do assistente do cliente (provavelmente o filtro é feito no servidor).
 4. **Abertura automática do cadastro de canal.** A documentação anterior dizia que o modal de criação de canal abre sozinho ao entrar em Canais sem conexão. Na versão atual encontramos apenas a tela vazia com o botão **Adicionar Canal**.
 5. **Imagem do formulário de modelo.** O arquivo `formulariocriacaoomodelo.png` não foi encontrado na pasta de imagens; a referência foi mantida e precisa de uma captura nova.
 6. **Aplicação automática de modelos ao criar a empresa.** A descrição do menu do Painel SaaS fala em presets "aplicados automaticamente ao criar uma nova empresa", mas esse comportamento não é visível no frontend aqui analisado.
+7. **Assistente de IA sem modelos cadastrados.** No frontend, a lista de modelos é carregada ao abrir a janela e, se estiver vazia, o onboarding fecha mesmo com o assistente de IA ligado. Não foi confirmado no backend se o modo **Somente o assistente** deveria funcionar sem modelos.
+8. **Erros não previstos em "Somente o assistente".** No frontend, a queda automática para o modo manual só acontece quando o recurso está desligado ou a IA não está configurada. Em outros erros (formato inválido ou falha momentânea), a mensagem aparece na tela do assistente e o modal completo não tem botão de fechar. Confirmar se existe outra saída prevista.
