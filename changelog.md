@@ -31,7 +31,7 @@
 - **Exclusão de canais:** ao excluir um canal, os arquivos vinculados a ele também serão excluídos.
 
 ### 💾 Armazenamento
-- **Limite de armazenamento:** possibilidade de permitir que empresas que atingiram 100% do espaço contratado continuem visualizando seus arquivos. O acesso permanece disponível até que seja contratado mais espaço ou arquivos sejam excluídos. A opção pode ser configurada pelo Painel SaaS.
+- **Limite de armazenamento:** possibilidade que empresas que atingiram 100% do espaço contratado pare de visualizar seus arquivos. A opção pode ser configurada pelo Painel SaaS.
 
 ### 💳 Financeiro
 - **Solicitação de cancelamento:** agora o cliente pode solicitar o cancelamento do próprio acesso diretamente pelo módulo Financeiro.
