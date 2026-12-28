@@ -2,6 +2,8 @@
 
 ## 🚀 Versão 3.2.4 BETA
 
+- Novo Modulo Monitor - Modulo instalado separado para quem tiver mais instalação whazing monitorar status delas tudo mesmo lugar
+
 ### 📞 Chamadas e comunicação
 - **Gravação de chamadas de vídeo:** suporte à gravação de chamadas de vídeo realizadas pela API Plus, incluindo transmissões de tela.
 - **Transmissão de vídeo:** melhorias na proporção e exibição das transmissões de vídeo pela API Plus.
