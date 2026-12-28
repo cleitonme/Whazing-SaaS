@@ -55,3 +55,11 @@
 {% content-ref url="proxytodascontas_whatsapp.md" %}
 [proxytodascontas\_whatsapp.md](proxytodascontas_whatsapp.md)
 {% endcontent-ref %}
+
+{% content-ref url="monitor-instalacao.md" %}
+[monitor-instalacao.md](monitor-instalacao.md)
+{% endcontent-ref %}
+
+{% content-ref url="monitoramento.md" %}
+[monitoramento.md](monitoramento.md)
+{% endcontent-ref %}
