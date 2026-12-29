@@ -7,6 +7,8 @@ O Whazing está disponível em duas modalidades:
 * **Whazing Self-Hosted:** você utiliza sua própria VPS ou servidor.
 * **Whazing Gerenciado:** fornecemos uma VPS no Brasil totalmente configurada e gerenciada por nossa equipe.
 
+> ℹ️ **Canais possuem valores diferentes.** Os planos desta página cobrem a licença e a infraestrutura do Whazing. Alguns canais de atendimento (hubs, API oficial e provedores) têm custos próprios, cobrados por terceiros. Veja os valores e as opções na página [Canais Disponíveis](canais-disponiveis/canais-disponiveis.md).
+
 ***
 
 ## 🖥️ Whazing Self-Hosted
@@ -122,6 +124,19 @@ Você recebe o sistema totalmente instalado em uma VPS localizada no Brasil. Tod
 * Não é disponibilizado acesso à VPS (SSH, Root, Console ou painel do provedor).
 * O registro de domínio não está incluso.
 * Caso necessário, disponibilizamos gratuitamente um subdomínio para acesso ao sistema (o nome não pode ser escolhido).
+
+***
+
+## 📡 Canais com valores diferentes
+
+Os valores desta página são da **licença do Whazing e da infraestrutura**. Os canais de atendimento têm regras de custo próprias:
+
+* **WhatsApp WuzAPI, Telegram, WebChat e Conexão direta Meta:** sem custo de canal no Whazing.
+* **WhatsApp PLUS:** custo do provedor, por canal.
+* **Hubs oficiais (MultiAPIWA, NotificaMe, ConnectionHub):** mensalidade por canal, cobrada pelo hub.
+* **E-mail e SMS:** custo conforme o provedor ou os créditos.
+
+> 💡 Consulte os valores atualizados e o comparativo completo em [Canais Disponíveis](canais-disponiveis/canais-disponiveis.md).
 
 ***
 
