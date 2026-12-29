@@ -133,40 +133,25 @@ antes dos comandos que precisam de administrador, como está indicado no guia.
 O projeto tem um instalador automático. Ele faz as verificações, instala o que
 falta e sobe o Monitor.
 
-### Opção A — Comando direto (mais rápido)
+### Baixar primeiro e revisar (recomendado)
 
-Cole o comando abaixo no terminal da VPS e aperte Enter:
+Rode estes dois comandos, um de cada vez.
+
+O primeiro baixa o instalador para a pasta atual da VPS, com o nome
+`install-monitor.sh`:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/cleitonme/Whazing-SaaS.instalador/refs/heads/main/monitor/install-monitor.sh | sudo bash
+curl -fsSL https://raw.githubusercontent.com/cleitonme/Whazing-SaaS.instalador/refs/heads/main/monitor/install-monitor.sh -o install-monitor.sh
 ```
 
-Entenda cada parte antes de usar:
+Entenda o comando:
 
 | Parte | O que faz |
 |---|---|
 | `curl` | Programa que baixa um arquivo da internet |
 | `-fsSL` | Opções do `curl`: falha em caso de erro, mostra pouco progresso e segue redirecionamentos. Juntas, evitam baixar uma página de erro como se fosse o instalador |
 | `https://raw.githubusercontent.com/.../install-monitor.sh` | O endereço do instalador, publicado no GitHub |
-| `\|` | O sinal de "tubo". Envia o que o `curl` baixou para o próximo comando |
-| `sudo` | Pede permissão de administrador, necessária para instalar programas e criar arquivos do sistema |
-| `bash` | Programa que lê e executa o instalador |
-
-O comando acima **não** precisa de `sudo` no `curl`, porque a permissão de
-administrador é dada apenas ao `bash`. Se você já estiver logado como `root`,
-o `sudo` também funciona.
-
-### Opção B — Baixar primeiro e revisar (mais seguro para quem quer entender)
-
-Se preferir ver o arquivo antes de executar, rode estes dois comandos, um de
-cada vez:
-
-```bash
-curl -fsSL https://raw.githubusercontent.com/cleitonme/Whazing-SaaS.instalador/refs/heads/main/monitor/install-monitor.sh -o install-monitor.sh
-```
-
-Isso baixa o instalador para a pasta atual da VPS, com o nome
-`install-monitor.sh`. A opção `-o` diz o nome do arquivo.
+| `-o install-monitor.sh` | Salva o arquivo baixado com o nome `install-monitor.sh` |
 
 Depois, execute:
 
@@ -196,7 +181,7 @@ O instalador aceita algumas variáveis de ambiente, confirmadas no código:
 | `WHAZING_BACKEND_DIR` | Informa outro caminho para o backend do Whazing, se ele não estiver em `/home/deploy/whazing/backend` |
 | `MONITOR_TAG` | Escolhe a etiqueta da imagem Docker (padrão: `latest`) |
 
-Na opção B, use assim:
+Use assim:
 
 ```bash
 MONITOR_PORT=3020 sudo -E bash install-monitor.sh
