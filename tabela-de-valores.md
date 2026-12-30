@@ -153,6 +153,20 @@ Os valores desta página são da **licença do Whazing e da infraestrutura**. Os
 
 > Os serviços de instalação são destinados exclusivamente aos planos Self-Hosted.
 
+### 🩺 Monitoramento Whazing
+
+| Serviço | Valor |
+| --- | :---: |
+| Monitoramento por instalação | R$ 5,00/mês |
+
+O plano inclui 30 avisos por WhatsApp ao mês, avisos por e-mail ilimitados e
+histórico dos últimos 30 dias. Cada instalação
+monitorada soma R$ 5,00 por mês e 30 avisos por WhatsApp. Pacote extra: 100
+avisos por WhatsApp por R$ 5,00 (R$ 0,10 cada).
+
+> 💡 Veja os detalhes, a demonstração do painel e como contratar em
+> [Monitoramento Whazing](monitoramento-whazing.md).
+
 ***
 
 ## 🆚 Diferença entre as versões

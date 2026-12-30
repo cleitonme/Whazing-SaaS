@@ -11,6 +11,7 @@
 * [🚀 Primeiros Passos (Configuração Inicial)](primeiros-passos.md)
 * [📖 Glossário de Termos](glossario.md)
 * [Tabela de Valores](tabela-de-valores.md)
+* [🩺 Monitoramento Whazing](monitoramento-whazing.md)
 
 ## Contrato e Termos
 
