@@ -2,6 +2,8 @@
 
 ## 🚀 Versão 3.2.4 BETA
 
+- Segurança - Ocultado token api waba frontend sem acesso (devido novo ataque vamos evitar expor esse dado ja gravado)
+
 - Novo endpoint monitoramento instalação do whazing com estatisticas do sistema
 
 ### 📞 Chamadas e comunicação
