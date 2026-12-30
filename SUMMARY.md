@@ -43,8 +43,6 @@
   * [Bull Board](instalacao-and-vps/ativar_acesso_bull_board.md)
   * [Portainer](instalacao-and-vps/como-acessar-o-portainer.md)
   * [Configurar Controle de Acesso à Pasta Public (.env)](instalacao-and-vps/configurar-controle-de-acesso-a-pasta-public-.env.md)
-  * [🩺 Monitor Whazing — Instalação](instalacao-and-vps/monitor-instalacao.md)
-  * [📈 Monitoramento e Endpoint /monitor/status](instalacao-and-vps/monitoramento.md)
 
 ## Módulo SaaS (Administração)
 
@@ -357,6 +355,7 @@
       * [Kanban Pro](integracoes/api/endpoints/kanban-pro.md)
       * [Grupos do WhatsApp](integracoes/api/endpoints/grupos.md)
       * [Outros](integracoes/api/endpoints/outros.md)
+      * [Monitoramento](integracoes/api/endpoints/monitoramento.md)
     * [Exemplos de Código](integracoes/api/exemplos-de-codigo.md)
   * [Webhooks](integracoes/webhooks/README.md)
     * [Webhook e N8N](integracoes/webhooks/webhook-e-n8n/README.md)

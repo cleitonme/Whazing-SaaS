@@ -27,6 +27,7 @@ A referência técnica completa (todos os campos, exemplos e respostas) fica no 
 | ⚡ **API PLUS** | Mensagens interativas avançadas (botões, listas, carrossel, pagamento) do canal WhatsApp API PLUS | [API PLUS](api-plus.md) |
 | 👥 **Grupos do WhatsApp** | **NOVO** — listar, criar, entrar por convite, editar, alterar permissões, membros, solicitações de entrada, link de convite e sair de grupos | [Grupos do WhatsApp](grupos.md) |
 | 🔧 **Outros** | Validar número, status do canal, QR Code, **listar grupos (rota antiga `/grupos`)** e listagens por filtro | [Outros](outros.md) |
+| 🩺 **Monitoramento** | **NOVO** — consultar os números de saúde da instalação (somente leitura) no seu próprio sistema | [Monitoramento](monitoramento.md) |
 
 > 💡 **Procurando "Cliente"?** Na API, os clientes são tratados como **Contatos** — criar, atualizar, consultar e listar clientes é tudo no grupo [Contatos](contatos.md).
 
