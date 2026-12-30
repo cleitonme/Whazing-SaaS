@@ -2,7 +2,7 @@
 
 ## 🚀 Versão 3.2.4 BETA
 
-- Novo Modulo Monitor - Modulo instalado separado para quem tiver mais instalação whazing monitorar status delas tudo mesmo lugar
+- Novo endpoint monitoramento instalação do whazing com estatisticas do sistema
 
 ### 📞 Chamadas e comunicação
 - **Gravação de chamadas de vídeo:** suporte à gravação de chamadas de vídeo realizadas pela API Plus, incluindo transmissões de tela.
