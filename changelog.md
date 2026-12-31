@@ -1,10 +1,14 @@
 # Changelog e Atualizações
 
-## 🚀 Versão 3.2.4 BETA
+## 🚀 Versão 3.2.5 FINAL
 
-- Segurança - Ocultado token api waba frontend sem acesso (devido novo ataque vamos evitar expor esse dado ja gravado)
+### 🔒 Segurança
+- **Proteção dos tokens da API Oficial (WABA):** os tokens já cadastrados deixam de ser exibidos no frontend. A alteração reforça a segurança e evita a exposição de credenciais já armazenadas.
 
-- Novo endpoint monitoramento instalação do whazing com estatisticas do sistema
+### 📊 Monitoramento
+- **Novo endpoint de monitoramento:** disponibilizado endpoint para monitoramento das instalações do Whazing, com acesso a estatísticas e informações do sistema.
+
+## 🚀 Versão 3.2.4 Beta
 
 ### 📞 Chamadas e comunicação
 - **Gravação de chamadas de vídeo:** suporte à gravação de chamadas de vídeo realizadas pela API Plus, incluindo transmissões de tela.
