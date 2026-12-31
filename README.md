@@ -76,29 +76,27 @@ Não compativel com VPS ARM
 WHAZING
 ```
 
-🚀 Whazing & Hostear: Sua VPS no Brasil com Teste Grátis!\
-Olá! A Whazing e a Hostear se uniram para trazer o que há de melhor em servidores VPS no Brasil, com uma condição que você não pode ignorar.\
-\
-🔥 TESTE GRATUITO POR 7 DIAS\
-Isso mesmo! Você testa toda a performance por uma semana sem pagar nada.\
-\
-❌ Sem dados de cartão de crédito.\
-\
-❌ Sem compromisso financeiro inicial.\
-\
-Gostou do serviço? É só assinar após o período de teste!\
-\
-💰 DESCONTOS EXCLUSIVOS\
-\
-Mensal: 30% OFF no 1º mês (Cupom: WHAZING).\
-\
-Recorrente: 10% OFF todo mês a partir do 2º mês (Cupom: WHAZING10).\
-\
-👉 Comece seu teste agora: [hostear.com.br/whazing](http://hostear.com.br/whazing)\
-\
-_&#x4E;ota: Para validar o desconto de 10%, lembre-se de aplicar o cupom WHAZING10 no momento do pagamento da fatura._\
-\
-Hostear & Whazing: Potência brasileira ao seu alcance! ⚡
+🚀 **Whazing & Hostear: Sua VPS no Brasil com Condições Exclusivas!**
+
+Olá! A Whazing e a Hostear se uniram para oferecer condições especiais na contratação de servidores VPS no Brasil, com desempenho e qualidade para hospedar seus projetos.
+
+🛡️ **7 DIAS DE GARANTIA**
+
+Contrate seu servidor VPS normalmente e tenha 7 dias de garantia para experimentar o serviço.
+
+Caso desista da contratação dentro desse período, você poderá solicitar a devolução do valor pago, conforme o Art. 49 do Código de Defesa do Consumidor (CDC).
+
+💰 **DESCONTOS EXCLUSIVOS**
+
+- **Contratação mensal:** 30% OFF no primeiro mês (Cupom: `WHAZING`).
+- **Contratação recorrente:** 10% OFF todos os meses, a partir do segundo mês (Cupom: `WHAZING10`).
+
+👉 **Contrate seu servidor VPS:**
+https://hostear.com.br/whazing
+
+⚠️ **Importante:** Para garantir o desconto recorrente de 10%, lembre-se de aplicar o cupom `WHAZING10` no momento do pagamento, conforme as condições da oferta.
+
+**Hostear & Whazing: Potência brasileira ao seu alcance!** ⚡
 
 💎 **Versão Premium**
 
